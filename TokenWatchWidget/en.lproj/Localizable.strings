@@ -1,0 +1,25 @@
+/* The widget gallery. What is in a widget comes from the app, in its language. */
+"Limit" = "Limit";
+"Limits" = "Limits";
+"Today" = "Today";
+"Token Activity" = "Token Activity";
+"One limit as a ring." = "One limit as a ring.";
+"How busy every day was." = "How busy every day was.";
+"Switcher" = "Switcher";
+"Cost" = "Cost";
+"Cost History" = "Cost History";
+"Pace" = "Pace";
+"Pace of Two Limits" = "Pace of Two Limits";
+"The limits of one account or of all." = "The limits of one account or of all.";
+"One account at a time, with buttons to switch." = "One account at a time, with buttons to switch.";
+"Today, the last 30 days or the credits left." = "Today, the last 30 days or the credits left.";
+"What every day cost, with totals." = "What every day cost, with totals.";
+"A limit next to an even pace." = "A limit next to an even pace.";
+"Both limits of an account next to an even pace." = "Both limits of an account next to an even pace.";
+"Account" = "Account";
+"Provider" = "Provider";
+"Figure" = "Figure";
+"All" = "All";
+"30 Days" = "30 Days";
+"Credits Left" = "Credits Left";
+"Switch Account" = "Switch Account";

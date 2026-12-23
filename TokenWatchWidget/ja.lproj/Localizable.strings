@@ -1,0 +1,25 @@
+/* The widget gallery. What is in a widget comes from the app, in its language. */
+"Limit" = "上限";
+"Limits" = "上限の一覧";
+"Today" = "今日";
+"Token Activity" = "トークンの利用状況";
+"One limit as a ring." = "上限を1つリングで表示します。";
+"How busy every day was." = "毎日の使用状況を表示します。";
+"Switcher" = "切り替え";
+"Cost" = "料金";
+"Cost History" = "料金の履歴";
+"Pace" = "ペース";
+"Pace of Two Limits" = "2つの上限のペース";
+"The limits of one account or of all." = "1つまたはすべてのアカウントの上限を表示します。";
+"One account at a time, with buttons to switch." = "アカウントを1つずつ表示し、ボタンで切り替えます。";
+"Today, the last 30 days or the credits left." = "今日、過去30日間、または残りクレジットを表示します。";
+"What every day cost, with totals." = "毎日の料金と合計を表示します。";
+"A limit next to an even pace." = "上限を一定のペースと比べて表示します。";
+"Both limits of an account next to an even pace." = "アカウントの2つの上限を一定のペースと比べて表示します。";
+"Account" = "アカウント";
+"Provider" = "提供元";
+"Figure" = "表示する値";
+"All" = "すべて";
+"30 Days" = "30日間";
+"Credits Left" = "残りクレジット";
+"Switch Account" = "アカウントを切り替え";

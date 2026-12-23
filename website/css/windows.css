@@ -1,0 +1,24 @@
+/* The Insights windows drawn by js/features.js, on the homepages and the features pages */
+:root{--sub:#6e6e73;--card:rgba(0,0,0,.03);--track:rgba(0,0,0,.07);--pill:rgba(0,0,0,.06);--thumb:#fff;--claude:#d97757;--claude2:#efb9a5;--codex:#0a7aff;--codex2:#9cc8ff;--gray:rgba(0,0,0,.3);--green:52,199,89}
+.win{direction:ltr;text-align:left;width:100%;max-width:520px;background:#fff;border-radius:16px;padding:18px 16px;box-shadow:0 12px 36px rgba(0,0,0,.12);font-size:12px;line-height:15px;font-variant-numeric:tabular-nums}
+.t{font-size:13px;font-weight:500;padding:0 12px 7px}.card{background:var(--card);border-radius:12px;padding:12px}.card+.card{margin-top:10px}.hint{font-size:10.5px;color:var(--sub);padding:7px 12px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.s{color:var(--sub)}.big{font-size:22px;font-weight:600;line-height:28px}
+.tile b{display:block;font-size:13px;font-weight:500;line-height:18px}.tile span{font-size:11px;color:var(--sub)}.tiles{display:flex}.tiles>*{flex:1;min-width:0}
+hr{border:0;border-top:1px solid var(--line);margin:11px 0}
+.bar{height:5px;border-radius:3px;background:var(--track);display:flex;gap:2px;overflow:hidden;margin-top:6px}.bar i{height:100%;min-width:2px}.item+.item{margin-top:12px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:4px;margin-right:6px}
+.seg{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--pill);border-radius:13px;padding:3px;margin-bottom:13px}
+.seg button{font:500 12px/20px -apple-system,"Segoe UI",sans-serif;color:var(--sub);background:none;border:0;border-radius:10px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--thumb);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.16)}button:focus-visible{outline:2px solid var(--codex)}
+.chip{display:inline-block;background:var(--pill);border-radius:10px;padding:2px 8px;margin:0 5px 5px 0}.btn{background:var(--pill);border-radius:10px;padding:3px 10px;font-weight:500}
+.win svg{display:block;width:100%;overflow:visible}.win svg text{font-size:10px;fill:var(--sub);font-family:inherit}.win svg text.n{font-size:12px;fill:var(--ink)}
+.heat{display:grid;gap:3px}.heat i{border-radius:3px;height:13px;background:var(--track)}
+/* The picture to share, and what may be on it */
+.shot{border:1px solid var(--line);border-radius:10px;padding:18px 22px;background:#fff}.shot b{font-size:13px;font-weight:600}.shot strong{display:block;font-size:42px;font-weight:600;line-height:46px;letter-spacing:-.03em}
+.shot .heat{grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin:14px 0 12px}.shot .heat i{height:auto;aspect-ratio:1;border-radius:2px}
+.shot .models{width:140px}.shot:not(.models) .models,.shot:not(.cost) .cost{display:none}
+.shot.dark{background:#19191b;color:#f5f5f7;--sub:#98989d;--track:rgba(255,255,255,.09)}
+.switches{display:flex;justify-content:center;gap:22px;margin:16px 0}.switches label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.switches input{appearance:none;width:28px;height:16px;margin:0;border-radius:8px;background:rgba(0,0,0,.16);cursor:pointer}.switches input::before{content:"";display:block;width:12px;height:12px;margin:2px;border-radius:6px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.switches input:checked{background:var(--codex)}.switches input:checked::before{transform:translateX(12px)}
+@media(max-width:560px){.win{padding:16px 10px}.shot{padding:14px}.shot .models{width:112px}.shot strong{font-size:32px;line-height:36px}}

@@ -1,0 +1,28 @@
+/* legal.html and privacy.html. The landing page has site.css. */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Hiragino Sans', 'Noto Sans CJK SC', sans-serif;
+}
+
+.legal-content {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: #6B7280;
+}
+
+.legal-content h2 {
+  font-size: 1.125rem;
+  color: #374151;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.tab-btn {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn.active {
+  color: #111827;
+  border-color: #111827;
+}

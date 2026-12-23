@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امکانات TokenWatch</title>
+<meta name="description" content="امکانات TokenWatch: سقف‌های Claude و Codex توی نوار منو، و اینکه مصرفت خرج چی شده.">
+<link rel="canonical" href="https://sirpooya.github.io/osx-token-watch/features.fa.html">
+<link rel="alternate" hreflang="en" href="https://sirpooya.github.io/osx-token-watch/features.html">
+<link rel="alternate" hreflang="ja" href="https://sirpooya.github.io/osx-token-watch/features.ja.html">
+<link rel="alternate" hreflang="ko" href="https://sirpooya.github.io/osx-token-watch/features.ko.html">
+<link rel="alternate" hreflang="zh-CN" href="https://sirpooya.github.io/osx-token-watch/features.zh-cn.html">
+<link rel="alternate" hreflang="zh-TW" href="https://sirpooya.github.io/osx-token-watch/features.zh-tw.html">
+<link rel="alternate" hreflang="fa" href="https://sirpooya.github.io/osx-token-watch/features.fa.html">
+<link rel="alternate" hreflang="x-default" href="https://sirpooya.github.io/osx-token-watch/features.html">
+<link rel="icon" type="image/png" href="favicon.ico">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/windows.css">
+<link rel="stylesheet" href="css/features.css">
+</head>
+<body>
+<header>
+<a class="brand" href="index.fa.html"><img src="images/icon.png" alt="">TokenWatch</a>
+<div class="site-nav">
+    <a href="features.fa.html" aria-current="page">امکانات</a>
+    <details class="lang-menu">
+      <summary aria-label="زبان">فارسی<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 8.5L12 15.5 5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <nav>
+        <a href="features.html" onclick="localStorage.setItem('languageSelected', 'true')">English</a>
+        <a href="features.ja.html" onclick="localStorage.setItem('languageSelected', 'true')">日本語</a>
+        <a href="features.ko.html" onclick="localStorage.setItem('languageSelected', 'true')">한국어</a>
+        <a href="features.zh-cn.html" onclick="localStorage.setItem('languageSelected', 'true')">简体中文</a>
+        <a href="features.zh-tw.html" onclick="localStorage.setItem('languageSelected', 'true')">繁體中文</a>
+        <a href="features.fa.html" aria-current="page" onclick="localStorage.setItem('languageSelected', 'true')">فارسی</a>
+      </nav>
+    </details>
+    </div>
+</header>
+<main>
+<div class="hero">
+<h1>همه‌ی امکانات</h1>
+<p>چقدر از سقفت مونده، و مصرفت خرج چی شده. عددها و اسم‌های این صفحه نمونه‌ان.</p>
+</div>
+
+<h2 class="part">سقف‌ها</h2>
+
+<section class="feature"><h3>نوار منو</h3><p class="what">الان کجای سقفم؟</p><p class="doc">سقف ۵ ساعته و هفتگی <bdi>Claude</bdi> و <bdi>Codex</bdi> همیشه جلوی چشمته. حلقه، عدد، یا نوارهای کوچیک؛ خودت انتخاب می‌کنی.</p>
+      <div class="showcase">
+        <div class="tabs" role="group" aria-label="حالت‌های نوار منو">
+          <button type="button" data-view="limits" data-note="هر ترکیبی رو می‌تونی نشون بدی. هر سقف شکل و رنگ خودش رو داره.">سقف‌ها</button>
+          <button type="button" data-view="mono" data-note="یه رنگ، مثل بقیه‌ی نوار منو. شکل‌ها فرق دارن، پس باز هم راحت شناخته میشن.">تک‌رنگ</button>
+          <button type="button" data-view="usage" data-note="تا وقتی جا داری آبی، از ۷۰٪ کهربایی و از ۹۰٪ قرمز.">بر اساس مصرف</button>
+          <button type="button" data-view="numbers" data-note="فقط عددها، بدون حلقه.">عدد</button>
+          <button type="button" data-view="stacked" data-note="تا سه عدد روی هم، تا جای کمتری بگیره.">روی هم</button>
+          <button type="button" data-view="bars" data-note="تا سه نوار کوچیک روی هم برای هر حساب.">نوار</button>
+          <button type="button" data-view="remaining" data-note="به جای مصرف‌شده، باقی‌مونده رو نشون میده؛ مثل باتری.">باقی‌مونده</button>
+          <button type="button" data-view="marker" data-note="خط کوچیک میگه چقدر از زمان گذشته. اگه حلقه ازش رد شده باشه، داری تند مصرف می‌کنی.">نشانگر زمان</button>
+        </div>
+        <div class="stage">
+          <ul>
+          <li><span data-rings="five" aria-hidden="true"></span>۵ ساعته</li>
+          <li><span data-rings="weekly" aria-hidden="true"></span>هفتگی</li>
+          <li><span data-rings="extra" aria-hidden="true"></span>مصرف اضافه</li>
+          <li><span data-rings="opus" aria-hidden="true"></span>هفتگی Opus</li>
+          <li><span data-rings="sonnet" aria-hidden="true"></span>هفتگی Sonnet</li>
+          </ul>
+        </div>
+        <p class="note" aria-live="polite">هر ترکیبی رو می‌تونی نشون بدی. هر سقف شکل و رنگ خودش رو داره.</p>
+      </div>
+</section>
+
+<section class="feature"><h3>پنل جزئیات</h3><p class="what">کی دوباره پر میشه؟</p><p class="doc">با یه کلیک، همه‌ی سقف‌ها با زمان باقی‌مونده. اگه چند اکانت داری، همه رو با هم می‌بینی و لازم نیست بینشون جابه‌جا بشی. ترتیبشون رو هم با کشیدن خودت می‌چینی، و هر کدوم رو بدون خروج از حساب خاموش می‌کنی.</p>
+<div class="stage" role="img" aria-label="پنل TokenWatch"><div data-panel="both"></div></div></section>
+
+<section class="feature"><h3>مدل لیست</h3><p class="what">تا پر شدن دوباره کم نمیاره؟</p><p class="doc">سه مدل داری: معمولی، فشرده با یه خط برای هر سقف، و کامل. مدل کامل میگه چقدر مصرف شده، کی دوباره پر میشه و با این سرعت تا اون موقع چقدر می‌مونه. اگه زودتر تموم بشه، میگه کی.</p>
+<div class="stage" role="img" aria-label="لیست کامل توی پنل TokenWatch"><div data-panel="detailed"></div></div></section>
+
+<section class="feature"><h3><bdi>Cursor</bdi>، <bdi>Gemini</bdi> و <bdi>GitHub Copilot</bdi></h3><p class="what">بقیه‌ی ابزارهام چی؟</p><p class="doc">هر کدوم از همون ورودی استفاده می‌کنه که روی همین مک داره، پس لازم نیست جایی وارد بشی. هر کدوم رو که داری روشن کن تا سقف‌هاش بیاد توی نوار منو و پنل. از ورودی‌هایی که خوندنشون رمز می‌خواد استفاده نمیشه، مثل <bdi>Copilot</bdi> توی <bdi>VS Code</bdi>.</p>
+<div class="stage" role="img" aria-label="سقف‌های Cursor، Gemini و GitHub Copilot توی پنل TokenWatch"><span data-rings="tools"></span><div data-panel="tools"></div></div></section>
+
+<section class="feature"><h3>وضعیت سرویس</h3><p class="what">مشکل از منه یا <bdi>Claude</bdi> قطعه؟</p><p class="doc">وقتی <bdi>Claude</bdi> یا <bdi>Codex</bdi> قطع باشه، یه علامت قرمز کوچیک کنار حلقه‌ها می‌بینی. اگه فقط کند باشه، پنل بهت میگه. از تنظیمات می‌تونی خاموشش کنی.</p>
+<div class="stage"><span data-rings="status" aria-hidden="true"></span><div data-panel="status"></div></div></section>
+
+<section class="feature"><h3>ویجت‌های دسکتاپ</h3><p class="what">میشه بدون باز کردن چیزی ببینمش؟</p><p class="doc">هشت ویجت <bdi>Claude</bdi> و <bdi>Codex</bdi> برای دسکتاپ یا <bdi>Notification Center</bdi>: سقف‌ها، هر بار یه حساب با دکمه برای جابه‌جایی، خرج هر روز، مقایسه‌ی مصرفت با سرعت یکنواخت و فعالیت توکن. برای <bdi>macOS 14</bdi> به بالا.</p>
+<div class="stage"><div data-widgets></div></div></section>
+
+<section class="feature"><h3>حالت تیره</h3><p class="what">شب‌ها هم چشم رو اذیت نمی‌کنه؟</p><p class="doc">پنل، تنظیمات و ویجت‌ها با حالت روشن یا تیره‌ی مک هماهنگ میشن. اینجا هر دو رو امتحان کن.</p>
+<div data-appearance>
+<div class="tabs" role="group" aria-label="ظاهر"><button type="button" aria-pressed="false">روشن</button><button type="button" aria-pressed="true">تیره</button></div>
+<div class="stage dark"><span data-rings="both" aria-hidden="true"></span><div data-panel="both"></div><div data-widgets="few"></div></div>
+</div></section>
+
+<h2 class="part">مصرف</h2>
+
+<section class="feature"><h3>تب <bdi>Usage</bdi></h3><p class="what">امروز چقدر خرج شد؟</p><p class="doc">امروز، دیروز یا ۳۰ روز گذشته، همون‌جا توی پنل. انتخاب کن فقط <bdi>Claude</bdi>، فقط <bdi>Codex</bdi> یا هر دو با هم. پایینش سشن‌هات هستن: تا وقتی سشن گرمه، پیام بعدی ارزونه؛ وقتی سرد بشه، کل مکالمه از اول خونده میشه.</p>
+<div class="stage"><div data-usage></div></div></section>
+
+<section class="feature"><h3>نمودار هزینه</h3><p class="what">هر روز چقدر، با کدوم سرویس و کدوم مدل؟</p><p class="doc">امروز، ۷ روز، ۳۰ روز، ۹۰ روز یا این ماه. روی هر ستون کلیک کنی، سشن‌های همون روز باز میشن. قیمت‌ها به نرخ <bdi>API</bdi> هستن؛ اشتراکت این‌جوری حساب نمیشه.</p>
+<div class="stage"><div class="win"><div class="card"><div class="row" style="flex-wrap:wrap"><div><span class="big">$84.20</span> <span class="s">197M tokens · +18%</span></div><div class="seg" id="split" style="margin:0"></div></div><div id="chart"></div><hr><div class="tiles"><div class="tile"><b>$12.03</b><span>Daily Average</span></div><div class="tile"><b>38</b><span>Sessions</span></div><div class="tile"><b>412</b><span>Prompts</span></div><div class="tile"><b>5,120</b><span>Replies</span></div></div></div><div class="hint">What this would cost at API prices. Your plan is not billed this way.</div></div></div></section>
+
+<section class="feature"><h3>تاریخچه‌ی سقف‌ها</h3><p class="what">کدوم روزها نزدیک بود به سقف بخورم؟</p><p class="doc">بیشترین درصد هر روز، یا هر ساعتِ امروز، برای هر کدوم از سقف‌های <bdi>Claude</bdi>. روی همین مک ذخیره میشه، تا ۹۰ روز.</p>
+<div class="stage"><div class="win"><div class="t">Claude Limits</div><div class="card" id="limits"></div></div></div></section>
+
+<section class="feature"><h3>به تفکیک</h3><p class="what">پول کجا رفته؟</p><p class="doc">بر اساس پروژه، برنچ، مدل، نوع کار و ساب‌ایجنت. نارنجی <bdi>Claude</bdi> و آبی <bdi>Codex</bdi>. هر مدل باز میشه و ریزش رو نشون میده.</p>
+<div class="stage"><div class="win"><div class="card"><div class="seg" id="groupTabs"></div><div id="groups"></div></div></div></div></section>
+
+<section class="feature"><h3>هزینه‌ی توکن‌ها</h3><p class="what">پول جواب‌ها رو میدم یا دوباره خوندن حرف‌های قبلی؟</p><p class="doc">معمولاً بیشترش <bdi>Cache read</bdi> هست: توی سشن طولانی، با هر جواب کل گفتگو از اول خونده میشه.</p>
+<div class="stage"><div class="win"><div class="t">What the Tokens Cost</div><div class="card" id="tokens"></div></div></div></section>
+
+<section class="feature"><h3>از مدل به پروژه</h3><p class="what">کدوم مدل خرج کدوم پروژه شده؟</p><p class="doc">هرچی نوار پهن‌تر، هزینه بیشتر. موس رو روی یه نوار ببر تا عددش رو ببینی.</p>
+<div class="stage"><div class="win"><div class="t">From Model to Project</div><div class="card" id="flow"></div></div></div></section>
+
+<section class="feature"><h3>چی عوض شده</h3><p class="what">چرا این هفته بیشتر شد؟</p><p class="doc">پروژه‌ها و مدل‌هایی که نسبت به دوره‌ی قبل بیشترین تغییر رو داشتن. اگه لاگ دوره‌ی قبل کامل نباشه، این کارت نشون داده نمیشه.</p>
+<div class="stage"><div class="win"><div class="t">What Changed</div><div class="card" id="changes"></div><div class="hint">Compared with the 7 days before.</div></div></div></section>
+
+<section class="feature"><h3>ابزارها، اسکیل‌ها و دستورها</h3><p class="what">چی بیشتر از همه صدا زده میشه؟</p><p class="doc">تعداد دفعات هر ابزار، هر سرور <bdi>MCP</bdi>، هر اسکیل و هر دستور ترمینال.</p>
+<div class="stage"><div class="win"><div class="card"><div class="seg" id="countTabs"></div><div id="counts"></div></div></div></div></section>
+
+<section class="feature"><h3>ساعت‌های شلوغ</h3><p class="what">کدوم ساعت‌ها بیشتر خرج می‌کنم؟</p><p class="doc">هر خونه یه ساعت از هفته‌ست. پررنگ‌تر یعنی هزینه‌ی بیشتر.</p>
+<div class="stage"><div class="win"><div class="t">Busy Hours</div><div class="card" id="hours"></div></div></div></section>
+
+<section class="feature"><h3>فعالیت توکن</h3><p class="what">توی یه سال چند روز کار کردم؟</p><p class="doc">هر خونه یه روزه. این‌ها رو برنامه خودش نگه می‌داره، پس با پاک شدن لاگ‌های قدیمی از بین نمیرن.</p>
+<div class="stage"><div class="win"><div class="t">Token Activity</div><div class="card" id="year"></div></div></div></section>
+
+<section class="feature"><h3>اشتراک‌گذاری عکس</h3><p class="what">چطور به بقیه نشونش بدم؟</p><p class="doc">یه عکس از مصرفت، برای کپی یا ذخیره. اسم پروژه‌ها هیچ‌وقت توش نیست و هزینه هم فقط اگه خودت روشنش کنی دیده میشه.</p>
+<div class="stage"><div class="win" style="max-width:480px"><div id="share"></div></div></div></section>
+
+<h2 class="part">سشن‌ها</h2>
+
+<section class="feature"><h3>سشن‌های زنده</h3><p class="what">کدومشون منتظر منه؟</p><p class="doc">همه‌ی سشن‌های باز <bdi>Claude Code</bdi> و <bdi>Codex</bdi>، توی یه تب جدا از پنل: مشغول کار، بیکار یا منتظر تو. اگه یکی منتظرت باشه، یه نقطه‌ی نارنجی روی تب می‌بینی. روی هر سشن بزنی، پنجره‌اش میاد جلو.</p>
+<div class="stage"><div data-live></div></div></section>
+
+<section class="feature"><h3>سشن‌های پرمصرف</h3><p class="what">کدوم گفتگو این‌قدر خرج برداشت، و چرا؟</p><p class="doc">جستجو کن یا مرتبشون کن. هر سشن باز میشه: هزینه در طول زمان، دلیل اصلی به زبان ساده، گرون‌ترین پرامپت‌ها، مدل‌ها و توکن‌ها.</p>
+<div class="stage"><div class="win"><div class="card" id="session"></div></div></div></section>
+
+<h2 class="part">نتیجه</h2>
+
+<section class="feature"><h3>کار چطور پیش رفت</h3><p class="what">چقدرش بار اول درست شد؟</p><p class="doc">یه نمره از <bdi>A</bdi> تا <bdi>F</bdi>، بیشتر بر اساس اینکه فایل‌ها بعد از تست دوباره عوض شدن یا نه. کنارش هزینه‌ی هر پرامپت و هر کامیت.</p>
+<div class="stage"><div class="win"><div class="t">How the Work Went</div><div class="card" id="work"></div></div></div></section>
+
+<section class="feature"><h3>خوبه بدونی</h3><p class="what">چیزی هست که از دستم در رفته باشه؟</p><p class="doc">یکی دو جمله، فقط وقتی چیز مهمی هست؛ مثلاً کار ساده‌ای که با مدل گرون انجام شده.</p>
+<div class="stage"><div class="win"><div class="t">Worth Knowing</div><div class="card">Chat, Git and research on the big models cost $21.40. With Sonnet 5.6 the same tokens cost $10.70.</div></div></div></section>
+
+<section class="feature"><h3>کار آخرش کجا رسید</h3><p class="what">چقدر از خرج به کد نهایی رسید؟</p><p class="doc">فایل‌های هر سشن با کامیت‌های <bdi>git</bdi> مقایسه میشن: رسیده به برنچ اصلی، روی یه برنچ دیگه، کامیت‌نشده یا برگردونده‌شده.</p>
+<div class="stage"><div class="win"><div class="t">Where the Work Ended Up</div><div class="card" id="ended"></div></div></div></section>
+
+<h2 class="part">هدررفت</h2>
+
+<section class="feature"><h3>چی بی‌خودی توکن می‌سوزونه</h3><p class="what">چی رو می‌تونم کم کنم؟</p><p class="doc">گفتگوهای خیلی طولانی، ادامه دادن بعد از یه وقفه‌ی بلند، <bdi>CLAUDE.md</bdi> بلند، فایل‌هایی که دوباره خونده شدن، و اسکیل‌ها و سرورهایی که هیچ‌وقت استفاده نشدن. برنامه خودش چیزی رو عوض نمی‌کنه، فقط دستور آماده میده که کپی کنی.</p>
+<div class="stage"><div class="win" id="waste"></div></div></section>
+
+<p class="source">هزینه، سشن‌ها، نتیجه‌ها و هدررفت از لاگ‌های <bdi>Claude Code</bdi> و <bdi>Codex</bdi> روی همین مک خونده میشن و لاگ‌ها جایی فرستاده نمیشن. زبان خود برنامه فعلاً فارسی نداره.</p>
+</main>
+
+  <footer>
+    <a href="https://github.com/sirpooya/osx-token-watch">GitHub</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/releases">دانلود</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/issues">گزارش مشکل</a>
+    <a href="https://ko-fi.com/pooya">Ko-fi</a>
+    <a href="legal.html#fa">اطلاعات حقوقی</a>
+    <a href="privacy.html?lang=fa">حریم خصوصی</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/blob/main/LICENSE">مجوز MIT</a>
+  </footer>
+
+<script src="js/mock.js"></script>
+<script src="js/features.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

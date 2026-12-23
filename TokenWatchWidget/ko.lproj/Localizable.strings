@@ -1,0 +1,25 @@
+/* The widget gallery. What is in a widget comes from the app, in its language. */
+"Limit" = "한도";
+"Limits" = "한도 목록";
+"Today" = "오늘";
+"Token Activity" = "토큰 활동";
+"One limit as a ring." = "한도 하나를 링으로 표시합니다.";
+"How busy every day was." = "날마다 얼마나 사용했는지 표시합니다.";
+"Switcher" = "계정 전환";
+"Cost" = "비용";
+"Cost History" = "비용 기록";
+"Pace" = "사용 속도";
+"Pace of Two Limits" = "두 한도의 사용 속도";
+"The limits of one account or of all." = "계정 하나 또는 모든 계정의 한도를 표시합니다.";
+"One account at a time, with buttons to switch." = "계정을 하나씩 표시하고 버튼으로 전환합니다.";
+"Today, the last 30 days or the credits left." = "오늘, 지난 30일 또는 남은 크레딧을 표시합니다.";
+"What every day cost, with totals." = "날마다의 비용과 합계를 표시합니다.";
+"A limit next to an even pace." = "한도를 일정한 속도와 비교해 표시합니다.";
+"Both limits of an account next to an even pace." = "계정의 두 한도를 일정한 속도와 비교해 표시합니다.";
+"Account" = "계정";
+"Provider" = "제공자";
+"Figure" = "표시할 값";
+"All" = "전체";
+"30 Days" = "30일";
+"Credits Left" = "남은 크레딧";
+"Switch Account" = "계정 전환";

@@ -1,0 +1,25 @@
+/* The widget gallery. What is in a widget comes from the app, in its language. */
+"Limit" = "Limite";
+"Limits" = "Limites";
+"Today" = "Aujourd’hui";
+"Token Activity" = "Activité en tokens";
+"One limit as a ring." = "Une limite sous forme d’anneau.";
+"How busy every day was." = "L’activité de chaque jour.";
+"Switcher" = "Sélecteur";
+"Cost" = "Coût";
+"Cost History" = "Historique des coûts";
+"Pace" = "Rythme";
+"Pace of Two Limits" = "Rythme de deux limites";
+"The limits of one account or of all." = "Les limites d’un compte ou de tous.";
+"One account at a time, with buttons to switch." = "Un compte à la fois, avec des boutons pour changer.";
+"Today, the last 30 days or the credits left." = "Aujourd’hui, les 30 derniers jours ou les crédits restants.";
+"What every day cost, with totals." = "Le coût de chaque jour, avec les totaux.";
+"A limit next to an even pace." = "Une limite comparée à un rythme régulier.";
+"Both limits of an account next to an even pace." = "Les deux limites d’un compte comparées à un rythme régulier.";
+"Account" = "Compte";
+"Provider" = "Fournisseur";
+"Figure" = "Valeur";
+"All" = "Tous";
+"30 Days" = "30 jours";
+"Credits Left" = "Crédits restants";
+"Switch Account" = "Changer de compte";

@@ -1,0 +1,1962 @@
+/* The landing page, the same file for every language. The panel and rings are drawn by js/mock.js. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:root {
+  --ink: #1d1d1f;
+  --soft: #6e6e73;
+  --line: rgba(0, 0, 0, 0.1);
+  --fill: #f5f5f7;
+}
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Hiragino Sans", "PingFang SC", "PingFang TC", "Apple SD Gothic Neo", Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One column, 680 wide */
+header,
+main,
+footer {
+  max-width: 720px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.brand img {
+  width: 32px;
+  height: 32px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.site-nav > a:hover,
+.site-nav > a[aria-current] {
+  color: var(--ink);
+}
+
+.lang-menu {
+  position: relative;
+}
+
+.lang-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--soft);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.lang-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-menu .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.lang-menu nav {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: -8px;
+  top: 30px;
+  min-width: 130px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.lang-menu nav a {
+  display: block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  color: var(--soft);
+}
+
+.lang-menu nav a:hover {
+  background: var(--fill);
+}
+
+.lang-menu nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hero {
+  padding: 88px 0 76.8px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: min(48px, 7vw);
+  white-space: nowrap;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  margin-top: 14px;
+  font-size: 17px;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+  background: var(--fill);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+
+.button:hover {
+  background: #ebebed;
+}
+
+.button.primary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.button.primary:hover {
+  background: #3a3a3d;
+}
+
+.button .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* An apple looks lower than the text beside it */
+.button.primary .icon {
+  width: 15px;
+  height: 15px;
+  margin-top: -2px;
+}
+
+.hero small {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 20px 40px;
+  background: var(--fill);
+  border-radius: 20px;
+  --ring: 24px;
+}
+
+.stage [data-panel] {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px 40px;
+  padding: 64px 0;
+}
+
+.features h2 {
+  margin: 8px 0 2px;
+  font-size: 16px;
+}
+
+.features p {
+  color: var(--soft);
+}
+
+footer a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.menubar {
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.menubar h2 {
+  font-size: 20px;
+}
+
+/* Buttons that switch one preview. js/mock.js draws what each one shows. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.tabs button {
+  height: 32px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--soft);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs button[aria-pressed="true"] {
+  background: var(--fill);
+  color: var(--ink);
+}
+
+.showcase .stage {
+  justify-content: center;
+  min-height: 200px;
+  margin-top: 16px;
+  padding: 24px 20px;
+}
+
+.showcase .note {
+  min-height: 48px;
+  margin-top: 14px;
+  color: var(--soft);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.showcase ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 32px;
+  --ring: 44px;
+}
+
+.showcase [hidden] {
+  display: none;
+}
+
+.showcase li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.showcase li .mock-rings {
+  color: var(--ink);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 112px;
+  padding-bottom: 48px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 52px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 48px 0;
+  }
+}
+
+/* The app's panel, drawn by js/mock.js. 1em is 10pt of the real 320pt wide panel, at any width. */
+.mock-panel {
+  container-type: inline-size;
+  background: #fff;
+  text-align: left;
+}
+
+.mock-panel > div {
+  font-size: calc(100cqw / 32);
+  padding: 1.8em 1.6em 1.3em;
+  color: #272727;
+}
+
+.mock-panel b {
+  font-weight: 500;
+}
+
+.mock-panel span {
+  color: #808080;
+}
+
+.mock-head {
+  display: flex;
+  align-items: center;
+  height: 2em;
+  margin-bottom: 1.4em;
+}
+
+.mock-head img {
+  width: 1.8em;
+  height: 1.8em;
+  margin-right: 0.8em;
+}
+
+.mock-head b,
+.mock-head span {
+  font-size: 1.3em;
+}
+
+.mock-head b {
+  font-weight: 600;
+  margin-right: 0.3em;
+}
+
+.mock-head svg {
+  width: 1.8em;
+  height: 1.8em;
+  color: #808080;
+  margin-left: 1em;
+}
+
+.mock-head .mock-refresh {
+  margin-left: auto;
+}
+
+.mock-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 0.5em;
+  line-height: 1.5em;
+}
+
+.mock-row + .mock-row {
+  margin-top: 1.4em;
+}
+
+.mock-row p,
+.mock-row > span {
+  font-size: 1.2em;
+  line-height: 1.25em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-bar {
+  grid-column: 1 / -1;
+  height: 0.5em;
+  border-radius: 1em;
+  background: rgba(0, 0, 0, 0.09);
+}
+
+.mock-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 1em;
+}
+
+.mock-panel hr {
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  margin: 1.7em 0 1.8em;
+}
+
+/* A service that is slow or down, under its title in the panel */
+.mock-status {
+  display: flex;
+  align-items: center;
+  height: 3.1em;
+  margin: -0.2em 0 1.4em;
+  padding: 0 1em;
+  border-radius: 0.9em;
+  background: rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+}
+
+.mock-status i,
+.mock-live i {
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.7em;
+  border-radius: 50%;
+  background: #ff9500;
+}
+
+.mock-status i {
+  background: #ff3b30;
+}
+
+.mock-status b,
+.mock-status span {
+  font-size: 1.2em;
+}
+
+.mock-status b {
+  font-weight: 400;
+}
+
+.mock-status span {
+  margin-left: auto;
+  padding-left: 0.6em;
+}
+
+/* The panel's tabs, with the refresh and settings buttons beside them */
+.mock-tabs {
+  display: flex;
+  align-items: center;
+  height: 2.6em;
+  margin: -0.4em 0 1.8em;
+}
+
+.mock-tabs > div {
+  display: flex;
+  margin-right: auto;
+  padding: 0.3em;
+  border-radius: 1.3em;
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.mock-tabs > div > b,
+.mock-mac .mock-tabs > div > button {
+  display: flex;
+  align-items: center;
+  height: 1.67em;
+  padding: 0 1em;
+  border-radius: 1em;
+  color: #808080;
+  font-size: 1.2em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mock-tabs > div > b.on,
+.mock-mac .mock-tabs > div > button.on {
+  background: #fff;
+  color: #272727;
+  box-shadow: 0 0.5px 2px rgba(0, 0, 0, 0.16);
+}
+
+.mock-tabs > div i {
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.4em;
+  border-radius: 50%;
+  background: #ff9500;
+}
+
+.mock-tabs svg {
+  width: 1.8em;
+  height: 1.8em;
+  margin-left: 1em;
+  color: #808080;
+}
+
+.mock-tabs > button {
+  display: flex;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.mock-tabs > button:hover svg {
+  color: var(--ink);
+}
+
+.mock-tabs + .mock-live {
+  margin-top: -0.4em;
+}
+
+/* The open sessions */
+.stage [data-live],
+.stage [data-usage] {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+}
+
+.mock-live > span {
+  font-size: 1.2em;
+}
+
+.mock-live {
+  display: flex;
+  align-items: center;
+  margin-top: 1.1em;
+  line-height: 1.4em;
+  white-space: nowrap;
+}
+
+.mock-live img {
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.9em;
+}
+
+.mock-live p {
+  flex: 1;
+  min-width: 0;
+}
+
+.mock-live p b,
+.mock-live p span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mock-live p b {
+  font-size: 1.2em;
+}
+
+.mock-live p span {
+  font-size: 1.1em;
+}
+
+.mock-live i {
+  width: 0.6em;
+  height: 0.6em;
+  margin: 0 0.5em 0 0.8em;
+}
+
+.mock-live .state-1 {
+  background: #34c759;
+}
+
+.mock-live .state-2 {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* The Usage tab */
+.mock-sum {
+  display: flex;
+  align-items: center;
+  height: 2.8em;
+  margin-bottom: 1.2em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-sum strong {
+  margin-right: 0.25em;
+  font: 600 2.4em / 1 ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.mock-sum > span {
+  margin: 0.6em auto 0 0;
+  font-size: 1.2em;
+}
+
+.mock-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 0.2em;
+  padding: 0.2em 0.45em;
+  border-radius: 1em;
+  color: #808080;
+  font-size: 1.3em;
+}
+
+.mock-menu:last-child {
+  margin-right: -0.45em;
+}
+
+.mock-menu:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.mock-menu:has(:focus-visible) {
+  outline: 2px solid #007aff;
+}
+
+.mock-menu svg {
+  width: 0.62em;
+  height: 0.92em;
+  margin-left: 0.4em;
+}
+
+.mock-menu select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mock-chart {
+  display: flex;
+  height: 7.4em;
+  margin-bottom: 1.2em;
+}
+
+.mock-chart > div {
+  flex: 1;
+  text-align: center;
+}
+
+.mock-chart p {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 2.4em;
+  height: 5.6em;
+  margin: 0 auto 0.4em;
+  opacity: 0.35;
+}
+
+.mock-chart u:first-child {
+  border-radius: 0.4em 0.4em 0 0;
+}
+
+.mock-chart span {
+  display: block;
+  font-size: 1em;
+  line-height: 1.3em;
+}
+
+.mock-chart .now p {
+  opacity: 1;
+}
+
+.mock-chart .now span {
+  color: #272727;
+}
+
+.mock-chart.month {
+  height: 5.6em;
+}
+
+.mock-chart.month p {
+  width: 0.5em;
+}
+
+.mock-chart.month u:first-child {
+  border-radius: 0.2em 0.2em 0 0;
+}
+
+.mock-split + .mock-split {
+  margin-top: 1em;
+}
+
+.mock-split p {
+  display: flex;
+  align-items: center;
+  margin-top: 0.42em;
+  font-size: 1.2em;
+  line-height: 1.25em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-split .on ~ p {
+  padding-left: 1.08em;
+}
+
+.mock-split i {
+  width: 0.58em;
+  height: 0.58em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+}
+
+.mock-split p > :nth-last-child(2) {
+  margin-left: auto;
+}
+
+.mock-split .on > :nth-last-child(2) {
+  margin: 0 auto 0 0;
+}
+
+.mock-split span:last-child {
+  width: 5em;
+  text-align: right;
+}
+
+.mock-hint {
+  margin-top: 1.2em;
+  color: #808080;
+  font-size: 1em;
+  line-height: 1.3em;
+}
+
+.mock-panel .mock-hint + hr {
+  margin: 1.4em 0 1em;
+}
+
+.mock-title {
+  display: block;
+  font-size: 1.2em;
+  line-height: 1.25em;
+}
+
+.mock-live > svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+/* The app in dark mode, switched by the buttons above the stage */
+[data-appearance] .stage,
+[data-appearance] .mock-panel,
+[data-appearance] .mock-widget {
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.stage.dark {
+  --fill: #111113;
+  --bar: #111113;
+  color: #fff;
+}
+
+.stage.dark .mock-panel {
+  background: #1e1e1e;
+}
+
+.stage.dark .mock-panel > div {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.stage.dark .mock-panel span,
+.stage.dark .mock-head svg,
+.stage.dark .mock-tabs svg {
+  color: #9a9a9a;
+}
+
+.stage.dark .mock-bar,
+.stage.dark .mock-tabs > div {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.stage.dark .mock-tabs > div > .on {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  box-shadow: none;
+}
+
+.stage.dark .mock-panel hr {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.stage.dark .mock-widget {
+  --w-fill: #1e1e1e;
+  --w-ink: #fff;
+  --w-soft: rgba(255, 255, 255, 0.55);
+  --w-track: rgba(255, 255, 255, 0.12);
+  --w-pick: rgba(255, 255, 255, 0.24);
+}
+
+/* The desktop widgets. 1em is 10pt of the real ones, which are 164, 344 and 344 by 364pt. */
+.mock-widgets {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 560px;
+}
+
+.mock-widgets > div {
+  display: grid;
+  grid-template-columns: 164fr 344fr;
+  gap: 1.6em;
+  font-size: calc(100cqw / 52.4);
+}
+
+.mock-widget {
+  --w-fill: #fff;
+  --w-ink: #272727;
+  --w-soft: #808080;
+  --w-track: rgba(0, 0, 0, 0.1);
+  --w-pick: rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  height: 16.4em;
+  min-width: 0;
+  padding: 1.6em;
+  border-radius: 2.2em;
+  background: var(--w-fill);
+  color: var(--w-ink);
+  box-shadow: 0 0.6em 2.4em rgba(0, 0, 0, 0.1);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-widget.size-l {
+  height: 36.4em;
+}
+
+.mock-widget h4 {
+  display: flex;
+  align-items: center;
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.mock-widget h4 img {
+  width: 1.25em;
+  height: 1.25em;
+  margin-right: 0.5em;
+}
+
+.mock-widget h4 span {
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--w-soft);
+}
+
+.mock-widget svg {
+  width: 8em;
+  height: 8em;
+  margin: auto;
+}
+
+.mock-widget text {
+  font-size: 20px;
+  font-weight: 600;
+  fill: currentColor;
+}
+
+.mock-widget svg + p {
+  font-size: 1.1em;
+  text-align: center;
+}
+
+.mock-widget p {
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--w-soft);
+}
+
+.mock-widget strong {
+  margin-top: auto;
+  font-size: 2.8em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mock-widget strong + p {
+  font-size: 1.2em;
+}
+
+.mock-widget .mock-row + .mock-row {
+  margin-top: 1em;
+}
+
+.mock-widget .mock-row b {
+  font-weight: 500;
+  color: var(--w-ink);
+}
+
+.mock-widget .mock-row p,
+.mock-widget .mock-row > span {
+  overflow: hidden;
+  font-size: 1.15em;
+  text-overflow: ellipsis;
+  color: var(--w-soft);
+}
+
+.mock-widget .mock-bar {
+  background: var(--w-track);
+}
+
+/* One account to a column */
+.mock-columns {
+  flex: 1;
+  display: grid;
+  gap: 2.4em 2.2em;
+}
+
+.mock-columns.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.mock-columns > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mock-columns > div > p {
+  margin-top: 0.2em;
+  font-size: 1.1em;
+}
+
+/* The first limits of both are at the same height, also when one has more */
+.mock-columns > div > div {
+  margin-top: 1.4em;
+}
+
+.size-s .mock-columns > div > div {
+  margin-top: auto;
+}
+
+.size-l .mock-columns {
+  align-content: start;
+}
+
+/* The buttons that switch the account */
+.mock-widget .mock-pick {
+  display: flex;
+  margin: -0.25em -0.25em -0.25em auto;
+  padding: 0.17em;
+  border-radius: 1em;
+  background: var(--w-track);
+}
+
+.mock-pick i {
+  display: flex;
+  padding: 0.17em 0.42em;
+  border-radius: 1em;
+  cursor: pointer;
+}
+
+.mock-pick .on {
+  background: var(--w-pick);
+}
+
+.mock-widget .mock-pick img {
+  width: 1.08em;
+  height: 1.08em;
+  margin: 0;
+}
+
+.switcher h4 + div {
+  margin: auto 0 0;
+}
+
+.switcher.size-m h4 + div,
+.switcher.size-l h4 + div {
+  margin-bottom: auto;
+}
+
+.switcher.size-l .mock-days {
+  flex: none;
+  height: 12em;
+}
+
+/* What every day cost */
+.mock-days {
+  flex: 1;
+  display: flex;
+  gap: 0.4em;
+  min-height: 0;
+  margin-bottom: 0.8em;
+}
+
+.mock-days i {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.mock-days .none {
+  height: 0.15em;
+  background: var(--w-track);
+}
+
+.mock-days u:first-child {
+  border-radius: 0.25em 0.25em 0 0;
+}
+
+.mock-widget .total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25em;
+  font-size: 1.2em;
+}
+
+.mock-widget p b {
+  font-weight: 500;
+  color: var(--w-ink);
+}
+
+.size-l .total {
+  margin-top: 0.45em;
+}
+
+.history hr {
+  margin: 0.8em 0 0.3em;
+  border: 0;
+  border-top: 1px solid var(--w-track);
+}
+
+.total i {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+}
+
+/* A limit next to an even pace */
+.mock-next {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.6em;
+}
+
+.pace2 .mock-next {
+  align-items: center;
+  margin-top: 0.8em;
+}
+
+.mock-next > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mock-next > div {
+  flex: 1;
+}
+
+.pace .mock-next p + p {
+  font-size: 1.15em;
+}
+
+.pace2 .mock-next p {
+  font-size: 1.1em;
+}
+
+.pace2 .mock-next p:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2em;
+}
+
+.mock-widget .mock-pace {
+  flex: none;
+  margin: 0;
+  overflow: visible;
+}
+
+.mock-widget .mock-squares {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.3em;
+  margin-top: 0.8em;
+}
+
+.mock-squares i {
+  border-radius: 0.3em;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.mock-squares [data-level="1"] {
+  background: rgba(52, 199, 89, 0.28);
+}
+
+.mock-squares [data-level="2"] {
+  background: rgba(52, 199, 89, 0.48);
+}
+
+.mock-squares [data-level="3"] {
+  background: rgba(52, 199, 89, 0.7);
+}
+
+.mock-squares [data-level="4"] {
+  background: rgba(52, 199, 89, 0.95);
+}
+
+/* Two small ones side by side, the wide ones under them */
+@container (max-width: 460px) {
+  .mock-widgets > div {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: dense;
+    font-size: calc(100cqw / 34.4);
+  }
+
+  .mock-widgets .size-m {
+    grid-column: span 2;
+  }
+
+  /* It would stand alone there */
+  [data-widgets="few"] .size-s {
+    display: none;
+  }
+}
+
+/* The widgets section, wider than the page: the text beside the Mac's widget gallery, or above it */
+.widgets .spread {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  width: min(760px, 100vw - 40px);
+  margin-inline: calc(50% - min(380px, 50vw - 20px));
+}
+
+.widgets h2 {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.widgets .about {
+  max-width: 520px;
+}
+
+.widgets .about p {
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+.widgets .about small {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #86868b;
+  text-wrap: balance;
+}
+
+.widgets:lang(ja) {
+  word-break: auto-phrase;
+}
+
+@media (min-width: 1080px) {
+  .widgets .spread {
+    grid-template-columns: 1fr 744px;
+    align-items: center;
+    gap: 40px;
+    width: 1040px;
+    margin-inline: calc(50% - 520px);
+  }
+
+  .widgets h2 {
+    font-size: 40px;
+  }
+
+  .widgets .about {
+    text-align: end;
+  }
+}
+
+.mock-gallery {
+  width: 100%;
+  min-width: 0;
+  border-radius: 16px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.32), 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.mock-gallery > div {
+  display: grid;
+  grid-template: 1fr auto / 20% 1fr;
+  height: 480px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: linear-gradient(#3a3a3c, #2a2a2c);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.mock-gallery aside {
+  padding: 14px 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.mock-gallery aside > * {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+}
+
+.mock-gallery aside p {
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.mock-gallery aside svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  opacity: 0.6;
+}
+
+.mock-gallery aside span {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.mock-gallery aside span + span {
+  margin-top: 2px;
+}
+
+.mock-gallery aside span svg,
+.mock-gallery aside img {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.mock-gallery .on {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.mock-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mock-pane h3 {
+  padding: 16px 20px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* The last row fades out behind the footer */
+.mock-pane::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 0 0;
+  height: 56px;
+  background: linear-gradient(rgba(44, 44, 46, 0), #2c2c2e 90%);
+  pointer-events: none;
+}
+
+.mock-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  padding: 2px 14px 48px 20px;
+}
+
+.mock-scroll > div {
+  container-type: inline-size;
+}
+
+.mock-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mock-scroll::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .mock-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+  }
+}
+
+/* A small, a medium and a large one fill a row */
+.mock-scroll > div > div > div {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: calc((100cqw - 32px) / 85.2);
+}
+
+.mock-scroll > div > div > div + div {
+  margin-top: 22px;
+}
+
+.mock-gallery figure {
+  flex: none;
+  width: 34.4em;
+  min-width: 0;
+}
+
+.mock-gallery .tile-s {
+  width: 16.4em;
+}
+
+.mock-gallery figcaption {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.mock-gallery figcaption b,
+.mock-gallery figcaption span {
+  display: block;
+}
+
+.mock-gallery figcaption b {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mock-gallery figcaption span {
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.mock-gallery .mock-widget {
+  --w-fill: #1e1e1e;
+  --w-ink: #fff;
+  --w-soft: rgba(255, 255, 255, 0.55);
+  --w-track: rgba(255, 255, 255, 0.12);
+  --w-pick: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 0.4em 1.6em rgba(0, 0, 0, 0.24);
+}
+
+.mock-gallery .mock-squares [data-level="0"] {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mock-gallery footer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: none;
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #2a2a2c;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+}
+
+.mock-gallery footer b {
+  padding: 4px 16px;
+  border-radius: 12px;
+  background: #0a84ff;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Too narrow for three in a row: two small ones side by side, the wide ones under them */
+@container (max-width: 460px) {
+  .mock-scroll > div > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: dense;
+    gap: 22px 1.6em;
+    font-size: calc(100cqw / 34.4);
+  }
+
+  .mock-scroll > div > div > div {
+    display: contents;
+    font-size: inherit;
+  }
+
+  .mock-gallery figure {
+    grid-column: span 2;
+    width: auto;
+  }
+
+  .mock-gallery .tile-s {
+    grid-column: auto;
+    width: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .mock-gallery > div {
+    grid-template-columns: 1fr;
+    height: 540px;
+  }
+
+  .mock-gallery aside {
+    display: none;
+  }
+
+  .mock-pane h3 {
+    text-align: center;
+  }
+}
+
+/* The menu bar rings, drawn by js/mock.js. --ring is the size of one. */
+.mock-rings {
+  direction: ltr;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--ring) / 9);
+  vertical-align: middle;
+}
+
+.mock-rings svg {
+  overflow: visible;
+  width: var(--ring);
+  height: var(--ring);
+  flex: none;
+}
+
+.mock-rings svg.bars {
+  width: calc(var(--ring) * 24 / 18);
+}
+
+.mock-rings text {
+  font-size: 7.2px;
+  font-weight: 600;
+}
+
+.mock-rings i {
+  width: calc(var(--ring) / 6);
+  height: calc(var(--ring) / 6);
+  margin: 0 calc(var(--ring) / 9);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.mock-rings b {
+  font-size: calc(var(--ring) * 13 / 18);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  margin: 0 calc(var(--ring) / 18);
+}
+
+.mock-rings span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(var(--ring) / 12);
+}
+
+.mock-rings span b {
+  font-size: calc(var(--ring) / 2);
+  line-height: 0.8;
+}
+
+.mock-rings span.three b {
+  font-size: calc(var(--ring) * 7 / 18);
+}
+
+/* A light and a dark menu bar */
+.mock-bars {
+  direction: ltr;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+  --ring: 27px;
+}
+
+.mock-bars > div {
+  --bar: #fff;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--bar);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.mock-bars > div + div {
+  --bar: #1d1d1f;
+  color: #fff;
+}
+
+.mock-bars strong {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+/* The menu bar and panel to click through */
+.menubar + .menubar {
+  margin-top: 56px;
+}
+
+/* The Insights windows lie on top of each other, so the page does not move between them */
+.dashboard .stage {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 32px 20px;
+}
+
+.dashboard .stage > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.dashboard .off {
+  visibility: hidden;
+}
+
+:lang(ko) {
+  word-break: keep-all;
+}
+
+/* What it works with */
+.providers ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+  text-align: start;
+}
+
+.providers li {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--fill);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.providers img {
+  width: 24px;
+  height: 24px;
+}
+
+.providers h3 {
+  margin: 10px 0 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.providers li p {
+  color: var(--soft);
+}
+
+.providers .soon-title {
+  margin-top: 32px;
+}
+
+.providers .soon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.providers .soon li {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 18px;
+  direction: ltr;
+}
+
+.providers .soon img {
+  width: 18px;
+  height: 18px;
+}
+
+.providers small {
+  margin-top: auto;
+  padding-top: 10px;
+  color: #6e6e73;
+  font-size: 12px;
+}
+
+.providers > p {
+  margin-top: 8px;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+.mock-mac {
+  direction: ltr;
+  width: 100%;
+  max-width: 400px;
+  text-align: left;
+}
+
+.mock-mac button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mock-mac :focus-visible {
+  outline: 2px solid #007aff;
+  outline-offset: 2px;
+}
+
+.mock-macbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
+  --ring: 21px;
+}
+
+.mock-macbar > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mock-macbar strong {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.mock-macbar button {
+  display: flex;
+  padding: 4px 7px;
+  border-radius: 7px;
+  --bar: #fff;
+}
+
+.mock-macbar button:hover,
+.mock-macbar button[aria-expanded="true"] {
+  background: #ececee;
+  --bar: #ececee;
+}
+
+.mock-drop {
+  display: grid;
+  width: 100%;
+  max-width: 350px;
+  margin: 8px auto 0;
+}
+
+.mock-drop .mock-panel {
+  grid-area: 1 / 1;
+  align-self: start;
+  max-width: none;
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+}
+
+.mock-drop .mock-panel[aria-hidden],
+.mock-drop .closed {
+  visibility: hidden;
+}
+
+.mock-head button {
+  display: flex;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.mock-head button + button {
+  margin-left: 1em;
+}
+
+.mock-head button:first-of-type {
+  margin-left: auto;
+}
+
+.mock-head button svg {
+  margin: 0;
+}
+
+.mock-head button:hover svg,
+.mock-head button[aria-pressed="true"] svg {
+  color: var(--ink);
+}
+
+.mock-mac .mock-list {
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mock-bar {
+  position: relative;
+}
+
+.mock-bar u {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  height: 100%;
+  margin-left: -0.75px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* The compact list: one grid for all rows, so the bars line up */
+.mock-list:has(.mock-line) {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  column-gap: 1em;
+}
+
+.mock-line {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  font-size: 1.2em;
+  line-height: 1.35em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-line + .mock-line {
+  margin-top: 0.65em;
+}
+
+.mock-line .mock-bar {
+  grid-column: auto;
+  height: 0.42em;
+}
+
+.mock-line > span:first-child {
+  min-width: 3.2em;
+}
+
+.mock-line b {
+  min-width: 2.8em;
+  text-align: right;
+  font-weight: 600;
+}
+
+.mock-line > span:last-child {
+  min-width: 4em;
+  text-align: right;
+}
+
+/* The detailed list: a card per service, text on both sides of the bar */
+.mock-card {
+  margin: 0 -0.8em 0.8em;
+  padding: 1.2em;
+  border-radius: 1.2em;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.mock-card:last-child {
+  margin-bottom: -0.5em;
+}
+
+.mock-card .mock-head {
+  margin-bottom: 1.2em;
+}
+
+.mock-detail + .mock-detail {
+  margin-top: 1.4em;
+}
+
+.mock-detail p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 1.1em;
+  line-height: 1.35em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-detail p b {
+  font-size: 1.09em;
+}
+
+.mock-detail .mock-bar {
+  margin: 0.6em 0;
+}
+
+.mock-detail .mock-bar u {
+  top: -0.3em;
+  width: 2px;
+  height: 1.1em;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.busy .mock-bar {
+  animation: breathe 0.7s ease-in-out 2 alternate;
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.4;
+  }
+}
+
+.mock-settings {
+  padding-bottom: 0.5em;
+}
+
+.mock-settings > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  height: 4em;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.mock-settings > label,
+.mock-settings > div {
+  font-size: 1.2em;
+  height: 3.3em;
+  cursor: pointer;
+}
+
+.mock-settings span {
+  display: flex;
+  padding: 2px;
+  border-radius: 1em;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.mock-settings span button {
+  padding: 0.2em 0.8em;
+  border-radius: 1em;
+  color: var(--soft);
+}
+
+.mock-settings span button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.mock-settings .mock-menu {
+  font-size: 1em;
+}
+
+.mock-settings input {
+  appearance: none;
+  width: 2.6em;
+  height: 1.5em;
+  border-radius: 1em;
+  background: radial-gradient(circle at 0.75em 50%, #fff 0.6em, transparent 0.64em) rgba(0, 0, 0, 0.16);
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.mock-settings input:checked {
+  background: radial-gradient(circle at 1.85em 50%, #fff 0.6em, transparent 0.64em) #007aff;
+}
+
+@media (max-width: 560px) {
+  .showcase .stage {
+    min-height: 220px;
+  }
+
+  .showcase ul {
+    max-width: 280px;
+  }
+
+  .showcase .note {
+    min-height: 72px;
+  }
+
+  .mock-bars {
+    --ring: min(27px, 5.8vw);
+  }
+
+  .mock-bars > div {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .mock-bars strong {
+    display: none;
+  }
+
+  .mock-bars .mock-rings {
+    margin-left: auto;
+  }
+
+  .dashboard .stage {
+    padding: 20px 10px;
+  }
+
+  .providers ul {
+    grid-template-columns: 1fr;
+  }
+
+  .mock-macbar {
+    gap: 8px;
+    padding: 0 10px;
+  }
+}

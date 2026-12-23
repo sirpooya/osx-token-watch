@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TokenWatch - 在 Mac 選單列查看 AI 程式開發工具的 token 用量</title>
+  <meta name="description" content="在 macOS 選單列查看 Claude、Codex、Cursor、Gemini 與 GitHub Copilot 的限制，還能看到 Claude 與 Codex 的用量花在哪裡。開放原始碼，完全在本機執行。">
+  <meta name="keywords" content="Claude, Codex, Cursor, Gemini, GitHub Copilot, 使用監控, macOS, 選單列">
+
+  <link rel="canonical" href="https://sirpooya.github.io/osx-token-watch/index.zh-tw.html">
+  <link rel="alternate" hreflang="en" href="https://sirpooya.github.io/osx-token-watch/">
+  <link rel="alternate" hreflang="zh-CN" href="https://sirpooya.github.io/osx-token-watch/index.zh-cn.html">
+  <link rel="alternate" hreflang="ja" href="https://sirpooya.github.io/osx-token-watch/index.ja.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://sirpooya.github.io/osx-token-watch/index.zh-tw.html">
+  <link rel="alternate" hreflang="ko" href="https://sirpooya.github.io/osx-token-watch/index.ko.html">
+  <link rel="alternate" hreflang="fa" href="https://sirpooya.github.io/osx-token-watch/index.fa.html">
+  <link rel="alternate" hreflang="x-default" href="https://sirpooya.github.io/osx-token-watch/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TokenWatch">
+  <meta property="og:title" content="TokenWatch - 在 Mac 選單列查看 AI 程式開發工具的 token 用量">
+  <meta property="og:description" content="在 macOS 選單列查看 Claude、Codex、Cursor、Gemini 與 GitHub Copilot 的限制，還能看到 Claude 與 Codex 的用量花在哪裡。開放原始碼，完全在本機執行。">
+  <meta property="og:url" content="https://sirpooya.github.io/osx-token-watch/index.zh-tw.html">
+  <meta property="og:image" content="https://sirpooya.github.io/osx-token-watch/images/og-image.png">
+  <meta property="og:image:width" content="1224">
+  <meta property="og:image:height" content="1292">
+  <meta property="og:image:alt" content="TokenWatch 應用程式截圖">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TokenWatch - 在 Mac 選單列查看 AI 程式開發工具的 token 用量">
+  <meta name="twitter:description" content="Claude、Codex、Cursor、Gemini 與 GitHub Copilot 的限制，始終顯示在 macOS 選單列。">
+  <meta name="twitter:image" content="https://sirpooya.github.io/osx-token-watch/images/og-image.png">
+
+  <link rel="icon" type="image/png" href="favicon.ico">
+  <link rel="apple-touch-icon" href="images/icon.png">
+
+  <link href="css/site.css" rel="stylesheet">
+  <link href="css/windows.css" rel="stylesheet">
+
+  <script>
+    // First visit: open the page in the browser's language, until a language is picked by hand
+    (function() {
+      if (localStorage.getItem('languageSelected')) return;
+      const pages = { zh: 'index.zh-cn', 'zh-tw': 'index.zh-tw', 'zh-hk': 'index.zh-tw', ja: 'index.ja', ko: 'index.ko', fa: 'index.fa' };
+      const language = navigator.language.toLowerCase();
+      const target = pages[language] || pages[language.split('-')[0]];
+      const current = window.location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+      if (target && current !== target) window.location.replace(target + '.html');
+    })();
+  </script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.zh-tw.html"><img src="images/icon.png" alt="">TokenWatch</a>
+    <div class="site-nav">
+    <a href="features.zh-tw.html">功能</a>
+    <details class="lang-menu">
+      <summary aria-label="語言">繁體中文<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 8.5L12 15.5 5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <nav>
+        <a href="index.html" onclick="localStorage.setItem('languageSelected', 'true')">English</a>
+        <a href="index.ja.html" onclick="localStorage.setItem('languageSelected', 'true')">日本語</a>
+        <a href="index.ko.html" onclick="localStorage.setItem('languageSelected', 'true')">한국어</a>
+        <a href="index.zh-cn.html" onclick="localStorage.setItem('languageSelected', 'true')">简体中文</a>
+        <a href="index.zh-tw.html" aria-current="page" onclick="localStorage.setItem('languageSelected', 'true')">繁體中文</a>
+        <a href="index.fa.html" onclick="localStorage.setItem('languageSelected', 'true')">فارسی</a>
+      </nav>
+    </details>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>追蹤 token 用量</h1>
+      <p>在 Mac 選單列查看 AI 程式開發工具的 token 用量</p>
+      <div class="buttons">
+        <a class="button primary" href="https://github.com/sirpooya/osx-token-watch/releases/latest"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>下載 macOS 版</a>
+        <a class="button" href="https://github.com/sirpooya/osx-token-watch"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>在 GitHub 上查看</a>
+      </div>
+      <small>免費開源 · macOS 14+</small>
+    </section>
+
+    <div class="stage" role="group" aria-label="顯示 Claude 與 Codex 限制的 TokenWatch 面板"><div data-try></div></div>
+
+    <ul class="features">
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M7.783 3H16.218C19.166 3 21 5.081 21 8.027V15.974C21 18.92 19.166 21 16.217 21H7.783C4.835 21 3 18.92 3 15.974V8.027C3 5.081 4.844 3 7.783 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.834 10.392V16.566M12.034 7.438V16.566M16.165 13.655V16.566" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>所有限制</h2><p>5 小時、每日、每週、每月、各模型和額外用量。看形狀和顏色，一眼就能認出。</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M10.709 3.843C7.606 3.843 5.09 6.359 5.09 9.463 5.09 12.566 7.606 15.082 10.709 15.082 13.813 15.082 16.329 12.566 16.329 9.463 16.329 6.359 13.813 3.843 10.709 3.843Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.072 5.03C14.072 5.03 11.74 8.933 16.329 9.462" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.739 11.955C15.739 11.955 14.12 11.844 13.225 11.382 12.872 11.2 12.5 10.895 12.176 10.588 11.737 10.172 10.975 10.299 10.762 10.865 10.373 11.901 10.287 13.026 10.513 14.109L10.691 14.961" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.399 13.016L7.458 12.049C8.128 11.437 8.399 10.501 8.16 9.625L8.1 9.405C7.817 8.37 8.337 7.285 9.322 6.858 10.224 6.467 10.747 5.515 10.594 4.544L10.483 3.843" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.479 15.698C7.92 19.139 13.499 19.139 16.94 15.698 20.381 12.257 20.381 6.678 16.94 3.237" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.71 18.296V20.763" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.52 20.762H6.896" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>常用工具，一處查看</h2><p>Claude、Codex、Cursor、Gemini 與 GitHub Copilot 都在一處。數據直接來自服務本身，因此其他裝置上的用量也包含在內。多個 Claude 或 Codex 帳戶會並排顯示。</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M10.385 21L8.605 18.523 11.069 16.753" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.326 5.172L6.36 4.852 6.678 7.868" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.674 6.996L19.397 9.766 16.642 8.496" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.078 13.422C18.914 13.941 18.688 14.456 18.406 14.952 16.452 18.399 12.331 19.829 8.736 18.522" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.612 16.476C5.243 16.077 4.906 15.625 4.615 15.136 2.587 11.732 3.383 7.442 6.298 4.965" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.791 3.171C10.323 3.057 10.883 3 11.453 3 15.415 3 18.693 5.879 19.33 9.651" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>智慧更新</h2><p>使用時每 3 分鐘更新一次，閒置時逐步降至每 15 分鐘。您也可以自行設定間隔。</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M18.564 17.694C20.001 17.045 21 15.599 21 13.92 21 11.324 19.17 9.781 16.897 9.78 16.897 8.147 15.617 4.881 12 4.881 8.383 4.881 7.103 8.147 7.103 9.78 4.833 9.799 3 11.324 3 13.92 3 15.599 3.999 17.045 5.436 17.694" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.004 19.029V19.119" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.004 15.611V12.01 16.117" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>服務狀態</h2><p>Claude 或 Codex 變慢或無法使用時，圓環旁會出現一個小警告標誌。</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M7.783 3H16.218C19.166 3 21 5.081 21 8.026V15.974C21 18.92 19.166 21 16.217 21H7.783C4.835 21 3 18.92 3 15.974V8.026C3 5.081 4.844 3 7.783 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.719 15.191H16.023" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.979 9.871L10.351 12.243 7.979 14.615" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>執行中的工作階段</h2><p>哪些 Claude Code 與 Codex 工作階段正在執行，哪一個在等您，一目了然。按一下即可前往。</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M20.051 11.418C20.051 6.77 16.282 3.001 11.633 3.001 6.984 3.001 3.215 6.77 3.215 11.418 3.215 16.068 6.984 19.837 11.633 19.837 16.282 19.837 20.051 16.068 20.051 11.418Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.36 17.583L20.785 20.999" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.547 13.545L10.099 10.228 13.01 12.514 15.508 9.29" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>用量花在哪裡</h2><p>面板直接顯示今天的費用，Claude 與 Codex 可以一起看，也可以只看一個。「洞察」分頁按專案、分支、模型和工作類型細分用量，並列出最貴的工作階段和浪費。資料讀取自您 Mac 上的記錄檔。</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M3 6.5C3 3.875 3.028 3 6.5 3 9.972 3 10 3.875 10 6.5 10 9.125 10.011 10 6.5 10 2.989 10 3 9.125 3 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6.5C14 3.875 14.028 3 17.5 3 20.972 3 21 3.875 21 6.5 21 9.125 21.011 10 17.5 10 13.989 10 14 9.125 14 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17.5C3 14.875 3.028 14 6.5 14 9.972 14 10 14.875 10 17.5 10 20.125 10.011 21 6.5 21 2.989 21 3 20.125 3 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 17.5C14 14.875 14.028 14 17.5 14 20.972 14 21 14.875 21 17.5 21 20.125 21.011 21 17.5 21 13.989 21 14 20.125 14 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>桌面小工具</h2><p>在桌面或通知中心查看 Claude 與 Codex 的限制、今天的用量與 Token 活動。</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M12.33 3C14.868 3.006 17.447 3.832 19.114 5.831 20.759 7.805 21.61 11.041 20.046 13.296 19.052 14.73 17.371 15.441 15.681 15.63 14.012 15.818 13.412 16.926 14.147 18.569 14.688 19.78 14.158 20.862 12.641 20.976 7.117 21.394 2.421 16.222 3.216 10.729 3.899 6.008 7.524 2.988 12.33 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.204 7.441V7.494M9.421 7.452C9.421 7.572 9.323 7.67 9.203 7.67 9.083 7.67 8.985 7.572 8.985 7.452 8.985 7.332 9.083 7.234 9.203 7.234 9.323 7.234 9.421 7.332 9.421 7.452Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.821 6.349V6.402M14.038 6.36C14.038 6.48 13.94 6.578 13.82 6.578 13.7 6.578 13.602 6.48 13.602 6.36 13.602 6.24 13.7 6.143 13.82 6.143 13.94 6.143 14.038 6.24 14.038 6.36Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.343 9.976V10.029M17.559 9.987C17.559 10.107 17.462 10.205 17.342 10.205 17.221 10.205 17.124 10.107 17.124 9.987 17.124 9.867 17.221 9.77 17.342 9.77 17.462 9.77 17.559 9.867 17.559 9.987Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.659 11.544V11.598M6.876 11.556C6.876 11.676 6.778 11.773 6.658 11.773 6.538 11.773 6.44 11.676 6.44 11.556 6.44 11.435 6.538 11.338 6.658 11.338 6.778 11.338 6.876 11.435 6.876 11.556Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>隨心自訂</h2><p>三種主題：單色、多彩和用量。選單列用圓環或數字，面板列表用標準、緊湊或詳細樣式，顯示哪些限制，都由您決定。支援 7 種語言：英語、德語、法語、日語、韓語、簡體中文、繁體中文。</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M17.526 2.999V9.091" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.117 5.418L17.525 2.999 19.933 5.418" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.006 15.579L6.955 12.713C8.418 11.65 10.416 11.747 11.771 12.937L19.465 19.84" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 15.481C20.161 14.71 18.855 13.482 17.08 14.438 16.163 14.934 15.355 15.452 14.906 15.754" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 10.957V15.979C21 18.924 19.156 21.001 16.212 21.001H7.778C4.833 21.001 3 18.924 3 15.979V8.032C3 5.088 4.843 3.011 7.778 3.011H11.337" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>以圖片分享</h2><p>把用量做成一張圖片來分享，不含專案名稱。</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M16.561 9.448L16.561 7.301C16.561 4.788 14.523 2.75 12.01 2.75 9.497 2.739 7.451 4.767 7.44 7.281L7.44 7.301 7.44 9.448" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.82 21.25L8.179 21.25C6.085 21.25 4.387 19.553 4.387 17.458L4.387 13.169C4.387 11.074 6.085 9.377 8.179 9.377L15.82 9.377C17.914 9.377 19.612 11.074 19.612 13.169L19.612 17.458C19.612 19.553 17.914 21.25 15.82 21.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14.203L12 16.424" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>安全隱私</h2><p>所有資料只儲存在您的 Mac 上，登入資訊存放在 Keychain 中。程式碼完全開放，任何人都可以檢查。</p></li>
+    </ul>
+
+    <section class="menubar" id="menu-bar">
+      <h2>選單列</h2>
+      <div class="showcase">
+        <div class="tabs" role="group" aria-label="選單列檢視">
+          <button type="button" data-view="limits" data-note="可以顯示任意組合。每種限制都有自己的形狀和顏色。">限制</button>
+          <button type="button" data-view="mono" data-note="只用一種顏色，與選單列融為一體。形狀不同，仍能輕鬆識別。">單色</button>
+          <button type="button" data-view="usage" data-note="餘量充足時為藍色，70% 起為琥珀色，90% 起為紅色。">用量</button>
+          <button type="button" data-view="numbers" data-note="只顯示數字，不顯示圓環。">數字</button>
+          <button type="button" data-view="stacked" data-note="最多三個數字疊成一欄，更省空間。">疊放</button>
+          <button type="button" data-view="bars" data-note="每個帳號最多三條小進度條，上下疊放。">進度條</button>
+          <button type="button" data-view="remaining" data-note="像電池一樣，顯示剩餘量而不是已用量。">剩餘</button>
+          <button type="button" data-view="marker" data-note="小標記表示這個週期已經過去多少。圓環超過標記，代表用得偏快。">時間標記</button>
+        </div>
+        <div class="stage">
+          <ul>
+          <li><span data-rings="five" aria-hidden="true"></span>5 小時</li>
+          <li><span data-rings="weekly" aria-hidden="true"></span>每週</li>
+          <li><span data-rings="extra" aria-hidden="true"></span>額外</li>
+          <li><span data-rings="opus" aria-hidden="true"></span>每週 Opus</li>
+          <li><span data-rings="sonnet" aria-hidden="true"></span>每週 Sonnet</li>
+          </ul>
+        </div>
+        <p class="note" aria-live="polite">可以顯示任意組合。每種限制都有自己的形狀和顏色。</p>
+      </div>
+    </section>
+
+    <section class="menubar" id="dashboard">
+      <h2>儀表板</h2>
+      <div class="showcase dashboard">
+        <div class="tabs" role="group" aria-label="儀表板">
+          <button type="button" data-note="每天的費用與 token，可依服務或模型查看。">用量</button>
+          <button type="button" data-note="哪段對話花費最多，以及原因。">工作階段</button>
+          <button type="button" data-note="一次做對的比例，以及每次提交的費用。">結果</button>
+          <button type="button" data-note="哪些 token 被白白消耗，並附上可用來解決的指令。">浪費</button>
+        </div>
+        <div class="stage">
+          <div class="win"><div class="card"><div class="row" style="flex-wrap:wrap"><div><span class="big">$84.20</span> <span class="s">197M tokens · +18%</span></div><div class="seg" id="split" style="margin:0"></div></div><div id="chart"></div><hr><div class="tiles"><div class="tile"><b>$12.03</b><span>Daily Average</span></div><div class="tile"><b>38</b><span>Sessions</span></div><div class="tile"><b>412</b><span>Prompts</span></div><div class="tile"><b>5,120</b><span>Replies</span></div></div></div><div class="card"><div class="seg" id="groupTabs"></div><div id="groups"></div></div><div class="hint">What this would cost at API prices. Your plan is not billed this way.</div></div>
+          <div class="win"><div class="card" id="session"></div></div>
+          <div class="win"><div class="t">How the Work Went</div><div class="card" id="work"></div><div class="t" style="padding-top:14px">Where the Work Ended Up</div><div class="card" id="ended"></div></div>
+          <div class="win" id="waste"></div>
+        </div>
+        <p class="note" aria-live="polite">每天的費用與 token，可依服務或模型查看。</p>
+      </div>
+    </section>
+
+    <section class="menubar widgets" id="widgets">
+      <div class="spread">
+        <div class="about">
+          <h2>小工具</h2>
+          <p>限制還有多久重置、花了多少、用得有多快，在桌面或通知中心就能看到。</p>
+          <small>小、中、大三種尺寸，淺色與深色隨 Mac 變化。需要 macOS 14 或以上版本。</small>
+        </div>
+        <div data-gallery role="img" aria-label="Mac 的小工具庫，內有八種 TokenWatch 小工具：限額、所有限額、帳戶切換、費用、費用歷史、使用速度、兩項限額的使用速度和 Token 活動"></div>
+      </div>
+    </section>
+
+    <section class="menubar providers" id="providers">
+      <h2>支援的服務</h2>
+      <p>直接使用各工具在 Mac 上既有的登入資訊。Claude 與 Codex 也可以透過瀏覽器登入。</p>
+      <ul>
+        <li><img src="images/claude-mark.svg" alt=""><h3>Claude</h3><p>5 小時、每週與各模型限制，額外用量</p><small>Claude Code 登入</small></li>
+        <li><img src="images/codex-mark.svg" alt=""><h3>Codex</h3><p>5 小時與每週限制，點數</p><small>Codex 登入</small></li>
+        <li><img src="images/claude-mark.svg" alt=""><h3>Claude API</h3><p>本月支出與剩餘點數</p><small>Console 工作階段金鑰</small></li>
+        <li><img src="images/providers/cursor.svg" alt=""><h3>Cursor</h3><p>每個帳單週期的方案內用量與額外用量</p><small>Cursor 登入</small></li>
+        <li><img src="images/providers/gemini.svg" alt=""><h3>Gemini</h3><p>每日 Pro 與 Flash 限制，Antigravity 為 5 小時與每週限制</p><small>Gemini 或 Antigravity CLI 登入</small></li>
+        <li><img src="images/providers/copilot.svg" alt=""><h3>GitHub Copilot</h3><p>每月的進階請求與聊天</p><small>Copilot 登入</small></li>
+      </ul>
+      <h3 class="soon-title">即將支援</h3>
+      <ul class="soon">
+        <li><img src="images/providers/grok.svg" alt="">Grok</li>
+        <li><img src="images/providers/amp.svg" alt="">Amp</li>
+        <li><img src="images/providers/openrouter.svg" alt="">OpenRouter</li>
+        <li><img src="images/providers/openai.svg" alt="">OpenAI API</li>
+        <li><img src="images/providers/zai.svg" alt="">z.ai</li>
+        <li><img src="images/providers/kimi.svg" alt="">Kimi</li>
+        <li><img src="images/providers/opencode.svg" alt="">OpenCode Go</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/sirpooya/osx-token-watch">GitHub</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/releases">下載</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/issues">問題回報</a>
+    <a href="https://ko-fi.com/pooya">Ko-fi</a>
+    <a href="legal.html">特定商取引法表記</a>
+    <a href="privacy.html?lang=zh-TW">隱私政策</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/blob/main/LICENSE">MIT 授權</a>
+  </footer>
+
+  <script src="js/mock.js"></script>
+  <script src="js/features.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

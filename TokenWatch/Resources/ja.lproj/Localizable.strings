@@ -1,0 +1,816 @@
+/* 
+  Localizable.strings (Japanese)
+  TokenWatch
+ 
+*/
+
+// MARK: - Menu Items
+"menu.general_settings" = "一般設定";
+"menu.auth_settings" = "認証情報";
+"menu.settings" = "設定";
+"menu.check_updates" = "アップデートを確認";
+"menu.about" = "このアプリについて";
+"menu.claude_status" = "Claudeステータス";
+"menu.codex_status" = "OpenAIステータス";
+"menu.coffee" = "Buy Me A Coffee";
+"menu.quit" = "終了";
+"menu.account" = "アカウント";
+"menu.account_prefix" = "アカウント:";
+
+// MARK: - Usage Detail View
+"usage.title" = "Claude";
+"usage.not_started" = "使用開始後に表示";
+"usage.reset_in" = "リセットまで";
+"usage.remaining" = "残り時間";
+"usage.available" = "残量";
+"usage.loading" = "読み込み中...";
+"usage.not_configured" = "認証情報が未設定";
+"usage.go_to_settings" = "設定へ";
+"usage.sign_in_prompt" = "サインインすると Claude の使用状況が表示されます";
+"usage.reset_time" = "リセット時刻";
+"usage.used" = "使用済";
+"usage.five_hour_limit" = "5時間制限";
+"usage.seven_day_limit" = "7日間制限";
+"usage.five_hour_limit_short" = "5h";
+"usage.seven_day_limit_short" = "7d";
+"usage.extra_usage_short" = "追加";
+"usage.reset_date" = "リセット日";
+"usage.refresh" = "更新";
+"usage.refresh_cooldown" = "少々お待ちください";
+"usage.run_diagnostic" = "診断を実行";
+"usage.codex_title" = "Codex";
+"usage.codex_relogin" = "再ログイン";
+"usage.login_expired" = "ログインの有効期限が切れました";
+"usage.stale_notice" = "更新できません · %@ 時点のデータ";
+"usage.stale_notice_unknown" = "更新できません · キャッシュされたデータ";
+
+// MARK: - Settings - Tabs
+"settings.tab.general" = "一般";
+"settings.tab.auth" = "アカウント";
+"settings.tab.about" = "情報";
+
+// MARK: - Settings - General
+"settings.general.launch_section" = "ログイン時に起動";
+"settings.general.launch_at_login" = "ログイン時に起動";
+"settings.general.launch_hint" = "有効にすると、システムログイン時にアプリが自動的に起動されます";
+"settings.general.display_section" = "表示";
+"settings.general.menubar_icon" = "メニューバーアイコン";
+"settings.general.menubar_hint" = "メニューバーに表示する内容を選択";
+"settings.general.menubar_theme" = "メニューバーテーマ";
+"settings.general.display_content" = "表示内容";
+"settings.general.monochrome_no_icon_hint" = "モノクロームテーマではアイコン表示に対応していません";
+"settings.general.refresh_section" = "更新";
+"settings.general.refresh_mode" = "更新モード";
+"settings.general.refresh_interval" = "間隔";
+"settings.general.refresh_hint_smart" = "使用状況に応じて更新頻度を自動調整（アクティブ時1分、アイドル時最大10分）";
+"settings.general.refresh_hint_fixed" = "固定の時間間隔でデータを更新";
+"settings.general.language_section" = "言語";
+"settings.general.interface_language" = "インターフェース言語";
+"settings.general.language_hint" = "表示言語を変更";
+"settings.general.reset_button" = "デフォルトに戻す";
+"icon_style.color_translucent" = "カラー透明";
+"icon_style.color_with_background" = "カラー背景付き";
+"icon_style.monochrome" = "モノクローム";
+"icon_style.color_translucent_desc" = "カラーリング、背景透明、ほとんどのメニューバースタイルに適しています";
+"icon_style.color_with_background_desc" = "カラーリングと半透明の白い背景、ダークな壁紙でカラー透明のパフォーマンスが悪い場合に最適";
+"icon_style.monochrome_desc" = "システムメニューバースタイルに自動適応、シンプルでエレガント";
+
+// MARK: - Settings - Authentication
+"settings.auth.how_to_title" = "Claude認証情報の取得方法";
+"settings.auth.step1" = "1. ブラウザでclaude.aiにアクセスしてログイン";
+"settings.auth.step2" = "2. ブラウザの開発者ツールを開く（F12またはCmd+Option+I）";
+"settings.auth.step3" = "3. Networkタブに切り替え";
+"settings.auth.step4" = "4. ページを更新して usage リクエストを見つける";
+"settings.auth.step5" = "5. HeadersのCookieでsessionKeyを見つける";
+"settings.auth.step6" = "6. sessionKeyの値をコピーして上に貼り付ける";
+"settings.auth.open_browser" = "ブラウザでClaude使用状況ページを開く";
+"settings.auth.session_key_label" = "Session Key";
+"settings.auth.session_key_placeholder" = "Session Keyを貼り付け";
+"settings.auth.session_key_hint" = "完全な sessionKey Cookie 値を貼り付け（通常は sk-ant-sid で始まります）";
+"settings.auth.configured" = "認証情報が設定済み";
+"settings.auth.not_configured" = "Session Keyを入力してください";
+"settings.auth.credentials_title" = "認証情報";
+"settings.auth.ready_to_use" = "アプリを使用できます";
+"settings.auth.need_credentials" = "Session Keyを入力してください";
+"settings.auth.show_password" = "表示";
+"settings.auth.hide_password" = "非表示";
+"settings.auth.manual_input_claude_only_help" = "Claude 専用: Codex は Session Key の手動入力に対応していません。";
+
+// MARK: - Settings - About
+"settings.about.version" = "バージョン %@";
+"settings.about.developer" = "開発者";
+"settings.about.license" = "ライセンス";
+"settings.about.license_value" = "MIT License";
+"settings.about.github" = "GitHubリポジトリを表示";
+"settings.about.coffee" = "Buy Me A Coffee";
+"settings.about.report_issue" = "問題を報告";
+"settings.about.copyright" = "© 2026 Pooya Kamel";
+
+// MARK: - Welcome View
+"welcome.title" = "TokenWatchへようこそ";
+"welcome.subtitle" = "使い始める前に認証情報を設定してください";
+"welcome.tagline" = "AI コーディングツールのトークン使用量を、Mac のメニューバーで";
+"welcome.sign_in" = "サインイン";
+"welcome.opens_browser" = "ブラウザが開きます";
+"welcome.setup_button" = "認証情報を設定";
+"welcome.later_button" = "後で設定";
+
+// MARK: - Update
+"update.ok_button" = "OK";
+
+// MARK: - Update Notification
+"update.notification.available" = "新しいバージョンがあります！";
+"update.notification.badge_menu" = "🎉 新しいバージョンがあります！";
+"update.notification.badge_short" = "🎉 新!";
+
+// MARK: - Icon Display Mode
+"display.percentage_only" = "パーセンテージのみ";
+"display.icon_only" = "アイコンのみ";
+"display.both" = "アイコンとパーセンテージ";
+"display.none" = "表示しない";
+"display.show_icon" = "アイコンを表示";
+"display.show_percentage" = "パーセンテージを表示";
+"display.show_remaining" = "残量を表示";
+"display.show_remaining_desc" = "使用済みパーセンテージの代わりに残量を表示します（macOSのバッテリーのように）";
+"display.pace_aware_colors" = "ペース対応バーカラー";
+"display.pace_aware_colors_desc" = "現在の使用量ではなく予測ペースに基づいてバーを色分けします。期間の終わりまでにリミットに達するかを予測します。";
+"display.show_time_marker" = "タイムマーカーを表示";
+"display.show_time_marker_desc" = "期間のどこまで進んでいるかを示す目印をバーに表示します";
+"display.menu_bar_style" = "メニューバーのスタイル";
+"display.menu_bar_style_rings" = "リング";
+"display.menu_bar_style_inline" = "数字";
+"display.menu_bar_style_stacked" = "数字（縦並び）";
+"display.menu_bar_style_bars" = "バー";
+"display.list_style" = "リストのスタイル";
+"display.list_style_standard" = "標準";
+"display.list_style_compact" = "コンパクト";
+"display.list_style_detailed" = "詳細";
+"display.section_details" = "詳細パネル";
+
+/* The three mutually exclusive bar / icon coloring modes */
+"display.color_mode" = "テーマ";
+"display.color_mode_type" = "カラフル";
+"display.color_mode_usage" = "使用量";
+"display.color_mode_monochrome" = "モノクロ";
+"display.color_mode_type_desc" = "各上限が固有の色を保つため、色はそのバーがどの上限かを示します。";
+"display.color_mode_usage_desc" = "予測ペースに応じて青、オレンジ、赤と変化し、時間の経過より使用が速いときにバーが警告します。";
+"display.color_mode_monochrome_desc" = "ステータスカラーの代わりに、メニューバーに合わせた単一の適応色を使います。";
+
+// MARK: - Refresh Interval
+"refresh.smart_mode" = "アダプティブ";
+"refresh.fixed_mode" = "固定頻度";
+"refresh.manual" = "手動";
+"refresh.minutes" = "%d分";
+
+// MARK: - Language Names
+"language.english" = "English";
+"language.japanese" = "日本語";
+"language.chinese" = "中文（簡体字）";
+"language.chinese_traditional" = "中文（繁體字）";
+"language.korean" = "한국어";
+"language.french" = "Français";
+"language.german" = "Deutsch";
+
+// MARK: - Window Titles
+"window.settings_title" = "設定";
+"window.welcome_title" = "ようこそ";
+"window.login_title" = "ログイン";
+
+// MARK: - Usage Data Formatting
+"usage_data.not_started_reset" = "使用開始後にリセット時刻を表示";
+"usage_data.resetting_soon" = "まもなくリセット";
+"usage_data.resets_in_hours" = "残り約%d時間%d分";
+"usage_data.resets_in_minutes" = "残り約%d分";
+"usage_data.resets_in_days" = "残り約%d日%d時間";
+"usage_data.unknown" = "不明";
+"usage_data.today" = "今日";
+"usage_data.detail_today" = "今日";
+"usage_data.tomorrow" = "明日";
+
+// MARK: - Error Messages
+"error.invalid_url" = "無効なURL";
+"error.no_data" = "データを受信できません";
+"error.session_expired" = "セッションが期限切れです。設定で再設定してください";
+"error.cloudflare_blocked" = "リクエストがセキュリティシステムによってブロックされました。ブラウザでclaude.aiにアクセスしてロボットではないことを確認し、再試行してください。";
+"error.no_credentials" = "まず設定で認証情報を設定してください";
+"error.network_failed" = "ネットワークリクエストが失敗しました。インターネット接続を確認してください。";
+"error.decoding_failed" = "レスポンスデータの解析に失敗しました。認証情報が正しいか確認してください。";
+"error.no_organizations_found" = "組織が見つかりませんでした";
+"error.unauthorized" = "認証に失敗しました。認証情報を確認してください";
+"error.rate_limited" = "リクエストが多すぎます。しばらくしてから再試行してください";
+
+// MARK: - Launch at Login
+"launch.status.enabled" = "有効";
+"launch.status.disabled" = "無効";
+"launch.status.requires_approval" = "認可待ち";
+"launch.status.not_found" = "見つかりません";
+"launch.error.title" = "起動設定エラー";
+"launch.error.enable" = "自動起動の有効化に失敗しました";
+"launch.error.disable" = "自動起動の無効化に失敗しました";
+
+// MARK: - Diagnostics
+"diagnostic.section_title" = "接続診断";
+"diagnostic.section_description" = "APIへの接続をテストし、問題を診断します。レポート内の機密情報はすべて自動的に編集されます。";
+"diagnostic.test_button" = "接続テスト";
+"diagnostic.view_details_button" = "詳細を表示";
+"diagnostic.export_button" = "レポートをエクスポート";
+"diagnostic.testing_connection" = "接続をテスト中...";
+"diagnostic.test_completed" = "テスト完了";
+"diagnostic.test_success" = "接続テスト成功";
+"diagnostic.test_failed" = "接続テスト失敗";
+"diagnostic.result_success" = "接続成功";
+"diagnostic.result_failed" = "接続失敗";
+"diagnostic.http_status" = "HTTPステータス";
+"diagnostic.response_time" = "応答時間";
+"diagnostic.response_type" = "応答タイプ";
+"diagnostic.cloudflare_detected" = "Cloudflareチャレンジを検出";
+"diagnostic.diagnosis" = "診断結果";
+"diagnostic.suggestions" = "推奨事項";
+"diagnostic.privacy_notice" = "すべての機密データは自動的に編集されます";
+"diagnostic.detailed_report_title" = "詳細診断レポート";
+"diagnostic.no_report_available" = "レポートがありません。まずテストを実行してください。";
+"diagnostic.copy_to_clipboard" = "クリップボードにコピー";
+"diagnostic.export_title" = "診断レポートのエクスポート";
+"diagnostic.export_message" = "このレポートには機密情報は含まれておらず、安全に共有できます。";
+"diagnostic.export_success_title" = "エクスポート成功";
+"diagnostic.export_success_message" = "診断レポートが保存されました:";
+"diagnostic.export_error_title" = "エクスポート失敗";
+
+// Diagnosis messages
+"diagnostic.diagnosis_success" = "接続は正常に動作しています。APIから有効な使用状況データが返されました。";
+"diagnostic.diagnosis_cloudflare" = "Cloudflareセキュリティシステムによってリクエストがブロックされました。IPレピュテーションまたはネットワーク設定が原因の可能性があります。";
+"diagnostic.diagnosis_decoding" = "サーバーからデータが返されましたが、解析できませんでした。通常、認証情報が間違っているか一致していないことを意味します。";
+"diagnostic.diagnosis_network" = "ネットワーク接続に失敗しました。インターネット接続を確認してください。";
+"diagnostic.diagnosis_no_credentials" = "認証情報が設定されていません。";
+"diagnostic.diagnosis_invalid_url" = "組織IDの形式が無効です。";
+"diagnostic.diagnosis_unknown" = "不明なエラーが発生しました。このレポートをエクスポートして開発者に共有してください。";
+
+// Suggestion messages
+"diagnostic.suggestion_success" = "すべて正常に動作しています。操作は不要です。";
+"diagnostic.suggestion_visit_browser" = "ブラウザでclaude.aiにアクセスし、セキュリティチャレンジを完了してください";
+"diagnostic.suggestion_wait_and_retry" = "5〜10分待ってから再試行してください";
+"diagnostic.suggestion_check_vpn" = "VPNまたはプロキシが接続に影響していないか確認してください";
+"diagnostic.suggestion_use_smart_mode" = "スマート更新モードを使用してリクエスト頻度を減らしてください";
+"diagnostic.suggestion_verify_credentials" = "組織IDとセッションキーが正しいことを確認してください";
+"diagnostic.suggestion_update_session_key" = "セッションキーが期限切れの可能性があります。ブラウザから更新してください";
+"diagnostic.suggestion_check_browser" = "ブラウザでclaude.ai/settings/usageにアクセスできることを確認してください";
+"diagnostic.suggestion_check_internet" = "インターネット接続を確認してください";
+"diagnostic.suggestion_check_firewall" = "ファイアウォールまたはアンチウイルス設定を確認してください";
+"diagnostic.suggestion_retry_later" = "後でもう一度お試しください";
+"diagnostic.suggestion_configure_auth" = "上記のフィールドに組織IDとセッションキーを設定してください";
+"diagnostic.suggestion_check_org_id" = "組織IDの形式が正しいか確認してください(UUID形式である必要があります)";
+"diagnostic.suggestion_export_and_share" = "この診断レポートをエクスポートしてGitHub Issuesで共有してください";
+"diagnostic.suggestion_contact_support" = "github.com/sirpooya/osx-token-watch/issuesで開発者にお問い合わせください";
+"diagnostic.open_log_folder" = "ログフォルダを開く";
+
+// MARK: - Limit Types (v2.0.0)
+"five_hour_limit" = "5時間制限";
+"seven_day_limit" = "週間全モデル";
+"opus_weekly_limit" = "週間Fable";
+"sonnet_weekly_limit" = "週間Sonnet";
+"extra_usage" = "追加使用量";
+"codex_primary_limit" = "Codex 5時間制限";
+"codex_secondary_limit" = "Codex 7日制限";
+"codex_extra_usage" = "Codex 追加使用量";
+
+// MARK: - Detail Row Labels
+"detail_row.five_hour_limit" = "5時間制限";
+"detail_row.seven_day_limit" = "週間全モデル";
+"detail_row.opus_weekly_limit" = "週間Fable";
+"detail_row.sonnet_weekly_limit" = "週間Sonnet";
+"detail_row.weekly_model" = "週間%@";
+"detail_row.extra_usage" = "追加使用量";
+"detail_row.used" = "%d%% 使用済み";
+"detail_row.left" = "残り%d%%";
+"detail_row.resets_in" = "%@後にリセット";
+"detail_row.left_at_reset" = "リセット時に約%d%%残る見込み";
+"detail_row.spare" = "余裕は約%d%%";
+"detail_row.limit_in" = "%@後に上限";
+"detail_row.limit_reached" = "上限に到達";
+
+// MARK: - Display Options (v2.0.0)
+"display_options" = "表示オプション";
+"smart_display" = "スマート表示";
+"smart_display_description" = "データのある制限タイプを自動的に表示";
+"custom_display" = "上限タイプのカスタム表示";
+"custom_display_description" = "表示する制限を手動で選択";
+"display_mode_label" = "表示する上限";
+"display_mode.smart_short" = "スマート";
+"display_mode.custom_short" = "カスタム";
+"select_limit_types" = "表示する制限タイプを選択";
+"circular_icon_constraint" = "少なくとも1つの円形制限を選択する必要があります";
+"colored_theme_unavailable" = "カラーテーマは、他のタイプなしで1〜2個の円形アイコンを表示する場合のみ利用可能です";
+
+// MARK: - Theme Selection (v2.0.0)
+"theme_selection" = "テーマ";
+"monochrome_theme" = "モノクロテーマ";
+"colored_theme" = "カラーテーマ";
+"colored_theme_unavailable_reason" = "利用不可：2つ以下の円形インジケーターを表示する場合のみサポート";
+
+// MARK: - Credentials Configuration (v2.0.0)
+"credentials" = "認証情報";
+"session_key_hint" = "ブラウザのDevTools → Application → Cookies → claude.aiで確認";
+"session_key_help" = "セッションキーはmacOSキーチェーンに安全に保存されます";
+"session_key_required" = "セッションキーが必要です";
+"fetching" = "取得中...";
+"refetch" = "再取得";
+"configuring" = "設定中...";
+"credentials_saved" = "認証情報を保存しました";
+"save" = "保存";
+"back" = "戻る";
+"continue" = "続ける";
+
+// MARK: - Welcome Flow (v2.0.0)
+"welcome_credentials_title" = "Claudeアクセス設定";
+"welcome_credentials_subtitle" = "セッションキーを入力してください。組織IDは自動的に取得されます";
+"welcome_display_title" = "表示オプションを選択";
+"welcome_display_subtitle" = "メニューバーに表示する使用量制限を選択してください";
+"preview" = "プレビュー";
+"welcome.skip" = "スキップ";
+"welcome.finish" = "完了";
+"welcome.authentication_setup" = "認証設定";
+"welcome.session_key" = "セッションキー";
+"welcome.manual_session_key" = "Session Key を手動入力";
+"welcome.session_key_placeholder" = "セッションキーをここに貼り付けてください";
+"welcome.session_key_hint" = "完全な sessionKey Cookie 値を貼り付けてください";
+"welcome.valid_format" = "形式が正しい";
+"welcome.invalid_format" = "セッションキーは20〜500文字である必要があります";
+"welcome.select_limits" = "制限を選択";
+"welcome.smart_mode_recommended" = "スマートモード（推奨）";
+"welcome.custom_selection" = "カスタム選択";
+"welcome.display_title" = "表示オプション";
+"welcome.display_subtitle" = "表示する制限タイプを選択してください";
+"welcome.preview" = "プレビュー";
+"welcome.back" = "戻る";
+"welcome.continue" = "続ける";
+"welcome.how_to_get_session_key" = "Session Key の取得方法は？";
+"welcome.configuring" = "設定中...";
+"welcome.fetch_org_id_failed" = "Organization ID を取得できませんでした。後で設定で再試行してください";
+"welcome.menubar_icon_not_visible" = "メニューバーアイコンが見えませんか？";
+"welcome.multi_account_hint" = "複数アカウントが必要ですか？セットアップ後、設定で追加できます。";
+
+// MARK: - Detail Window - Date/Time Formats (v2.0.0)
+"today" = "今日";
+"today_time" = "今日 %@";
+"month_day" = "%d月%d日";
+"extra_usage_format" = "$%d/$%d";
+
+// MARK: - Detail Window - Remaining Time (v2.0.0)
+"extra_usage_remaining" = "残り$%@";
+"remaining_days_hours" = "残り%d日%d時間";
+"remaining_hours_minutes" = "残り%d時間%d分";
+"remaining_minutes" = "残り%d分";
+
+// MARK: - Settings Window (v2.0.0)
+"settings" = "設定";
+
+// MARK: - General (v2.0.0)
+"unknown" = "不明";
+
+// MARK: - Usage Data - Compact Remaining Formats
+"usage_data.compact_resetting_soon" = "まもなくリセット";
+"usage_data.compact_remaining_minutes" = "残り%d分";
+"usage_data.compact_remaining_hours" = "残り%d時間%d分";
+"usage_data.compact_remaining_days" = "残り%d日%d時間";
+"usage_data.compact_remaining_hours_only" = "残り%d時間";
+"usage_data.compact_remaining_days_only" = "残り%d日";
+"usage_data.compact_remaining_days_with_minutes" = "残り%d日%d時間%d分";
+"usage_data.time_minutes" = "%d分";
+"usage_data.time_hours" = "%d時間%d分";
+"usage_data.time_days" = "%d日%d時間";
+"usage_data.time_hours_only" = "%d時間";
+"usage_data.time_days_only" = "%d日";
+
+// MARK: - Extra Usage
+"extra_usage.not_enabled" = "未有効";
+"extra_usage.unlimited" = "無制限";
+"extra_usage.limit_reached" = "上限に到達";
+"extra_usage.usage_amount" = "%@%.2f/%@%.0f";
+"extra_usage.remaining_amount" = "残り%@%.2f";
+"extra_usage.credits_balance" = "残高 %d クレジット";
+"extra_usage.credits_remaining" = "残り %d クレジット";
+"extra_usage.detail_credits_balance" = "%d クレジット";
+"extra_usage.detail_credits_remaining" = "残り %d クレジット";
+
+// MARK: - Loading Animation
+"loading_animation.rainbow" = "レインボーグラデーション";
+"loading_animation.dashed" = "破線回転";
+"loading_animation.pulse" = "パルス効果";
+"loading_animation.current" = "読み込みアニメーション: %@";
+
+// MARK: - Time Format
+"time_format.system" = "システムに従う";
+"time_format.twelve_hour" = "12時間制（午後 2:30）";
+"time_format.twenty_four_hour" = "24時間制（14:30）";
+"settings.general.time_format_section" = "時刻形式";
+"settings.general.time_format_hint" = "アプリ内の時刻表示形式を選択";
+"settings.general.time_format_preview" = "プレビュー";
+
+// MARK: - Appearance
+"appearance.system" = "システムに従う";
+"appearance.light" = "ライト";
+"appearance.dark" = "ダーク";
+"settings.general.appearance_section" = "外観";
+"settings.general.appearance_hint" = "アプリの配色を選択、またはシステム設定に従います";
+
+// MARK: - Account Management
+"account.list_title" = "アカウント一覧";
+"account.no_accounts" = "アカウントが設定されていません\nアカウントを追加して開始してください";
+"account.add_account" = "アカウントを追加";
+"account.add_new_account" = "新しいアカウントを追加";
+"account.current_account" = "現在の Claude アカウント";
+"account.alias" = "エイリアス";
+"account.alias_optional" = "エイリアス（任意）";
+"account.alias_placeholder" = "例: パーソナルPro、仕事チーム";
+"account.clear_alias" = "エイリアスをクリア";
+"account.organization_id" = "Organization ID";
+"account.copy_org_id" = "Organization IDをコピー";
+"account.delete_account" = "このアカウントを削除";
+"account.delete_confirm_title" = "アカウントを削除";
+"account.delete_confirm_message" = "このアカウントを削除してもよろしいですか？この操作は元に戻せません。";
+"account.delete" = "削除";
+"account.cancel" = "キャンセル";
+"account.validate_and_add" = "検証して追加";
+"account.multi_org_added" = "%d 個の組織が見つかりました。各組織のアカウントが自動作成されました。アカウント詳細でエイリアスを設定できます。";
+
+// MARK: - Usage Notifications
+"notification.section" = "通知";
+"notification.hint" = "使用量がしきい値に達した時やリセット時に通知";
+"notification.enable" = "通知";
+"notification.description" = "いずれかの制限が90%に達した時、または使用量がリセットされた時にシステム通知を送信します。";
+"notification.warning_title" = "使用量警告";
+"notification.warning_body" = "%@が%d%%の使用量に達しました";
+"notification.reset_title" = "使用量リセット";
+"notification.reset_body" = "%@の使用量がリセットされました";
+"notification.codex_session_expired_title" = "Codex セッションの期限切れ";
+"notification.codex_session_expired_body" = "Codex の使用量を確認するには、再ログインしてください。";
+
+// MARK: - Web Login (v2.2.0)
+"weblogin.window_title" = "Claude にサインイン";
+"weblogin.browser_login" = "ブラウザログイン";
+"weblogin.browser_login_recommended" = "ブラウザでログイン";
+"weblogin.manual_input" = "手動入力";
+"weblogin.or_manual_input" = "または Session Key を手動入力";
+"weblogin.loading" = "ログインページを読み込み中...";
+"weblogin.waiting_for_login" = "Claude アカウントにサインインしてください";
+"weblogin.validating" = "認証情報を確認中...";
+"weblogin.success" = "アカウントを追加しました：%@";
+"weblogin.success_title" = "アカウントを追加しました";
+"weblogin.cloudflare_blocked" = "ページが読み込めない場合は、手動入力をご利用ください。";
+"weblogin.privacy_notice" = "ログイン情報はローカルでのみ使用され、システムの Keychain に安全に保存されます。";
+"weblogin.codex_window_title" = "Codex にサインイン";
+"weblogin.codex_waiting_for_login" = "ChatGPT アカウントにサインインしてください";
+
+// MARK: - Codex Account (v2.7.0)
+"account.claude_accounts" = "Claude アカウント";
+"account.codex_accounts" = "Codex アカウント";
+"account.add_codex_account" = "Codex アカウントを追加";
+"account.codex_current_account" = "現在の Codex アカウント";
+
+/* Codex OAuth Login (system browser) */
+"weblogin.codex_oauth_preparing" = "サインインを準備しています…";
+"weblogin.codex_oauth_waiting_browser" = "ブラウザでサインインを続けてください";
+"weblogin.codex_oauth_waiting_hint" = "ブラウザでサインインを完了してください。完了すると自動的に戻ります。";
+"weblogin.codex_oauth_exchanging" = "サインインを完了しています…";
+"weblogin.codex_oauth_failed" = "サインインに失敗しました。もう一度お試しください。";
+"weblogin.codex_oauth_timeout" = "サインインがタイムアウトしました。もう一度お試しください。";
+"weblogin.codex_oauth_port_busy" = "ローカルポート 1455/1457 が使用中のため、サインインのコールバックを受信できません。使用中のアプリを終了して再試行してください。";
+"weblogin.codex_oauth_reopen_browser" = "ブラウザを再度開く";
+"weblogin.copy_link" = "ログインリンクをコピー";
+"weblogin.link_copied" = "コピーしました";
+"weblogin.copy_link_hint" = "別のアカウントを使う場合は、別のブラウザまたはプライベートウインドウでリンクを開いてください。";
+"weblogin.codex_oauth_retry" = "再試行";
+"weblogin.claude_oauth_port_busy" = "ローカルのサインインコールバックサーバーを起動できませんでした。しばらくしてからもう一度お試しください。";
+"weblogin.claude_oauth_manual_hint" = "自動的に戻らない場合";
+"weblogin.claude_oauth_manual_prompt" = "ブラウザのアドレスバーのリンクを貼り付けてください（http://localhost で始まります）";
+"weblogin.claude_oauth_manual_submit" = "このリンクでサインイン";
+"weblogin.claude_oauth_manual_invalid" = "認証コードが見つかりませんでした。ブラウザのアドレスバーの完全なリンクをコピーして、もう一度お試しください。";
+
+/* MARK: - CLI Account Sync */
+"cli_sync.title" = "CLI Account";
+"cli_sync.hint" = "Uses the account Claude Code is already signed in to on this Mac. Nothing to paste, and the token stays in your keychain.";
+"cli_sync.status_synced" = "同期済み";
+"cli_sync.status_syncing" = "Syncing";
+"cli_sync.status_available" = "未同期";
+"cli_sync.status_unavailable" = "見つかりません";
+"cli_sync.status_available_detail" = "この Mac で Claude Code を検出しました";
+"cli_sync.status_unavailable_detail" = "claude コマンドでサインインしてから再試行してください";
+"cli_sync.status_failed" = "同期に失敗しました";
+"cli_sync.last_synced" = "%@前に同期";
+"cli_sync.access_token" = "Access Token";
+"cli_sync.subscription" = "Subscription";
+"cli_sync.scopes" = "Scopes";
+"cli_sync.resync" = "再同期";
+"cli_sync.remove" = "Remove";
+"cli_sync.sync_now" = "Sync from Claude Code";
+"cli_sync.refresh" = "更新";
+"cli_sync.advanced_title" = "Credentials source";
+"cli_sync.keychain_entry" = "キーチェーン項目";
+"cli_sync.automatic" = "自動（デフォルト）";
+"cli_sync.advanced_hint" = "Leave this on Automatic unless you use several CLAUDE_CONFIG_DIRs and want to pin one of them.";
+"cli_sync.error_no_credentials" = "Claude Code のログイン情報を読み取れませんでした。claude コマンドでログインしてから再試行してください。";
+"cli_sync.error_no_refresh_token" = "Claude Code のログイン情報が不完全です。claude コマンドで再度ログインしてください。";
+"cli_sync.default_account_name" = "Claude Code";
+
+/* MARK: - Credentials Navigation */
+"credentials_nav.section_credentials" = "CREDENTIALS";
+"credentials_nav.section_tools" = "TOOLS";
+"credentials_nav.claude_ai" = "Claude";
+"credentials_nav.codex" = "Codex";
+"credentials_nav.diagnostics" = "Diagnostics";
+"credentials_nav.connected" = "Connected";
+"credentials_nav.not_connected" = "Not Connected";
+"credentials_nav.cli_pane_title" = "CLI Account";
+"credentials_nav.cli_pane_subtitle" = "Sync the account Claude Code is signed in to";
+"credentials_nav.claude_pane_title" = "Claude";
+"credentials_nav.claude_pane_subtitle" = "使用状況を取得するアカウント";
+"credentials_nav.codex_pane_title" = "Codex Usage";
+"credentials_nav.codex_pane_subtitle" = "Track your Codex usage and limits";
+"credentials_nav.diagnostics_subtitle" = "Check credentials and API connectivity";
+"icon_style.monochrome_toggle_hint" = "Uses adaptive color that matches the menu bar, instead of the green, orange and red status colors.";
+
+/* MARK: - API Console */
+"credentials_nav.api_console" = "API Console";
+"api_console.pane_title" = "API Billing";
+"api_console.pane_subtitle" = "Monitor API usage and spending";
+"api_console.configuration" = "Configuration";
+"api_console.step_enter_key" = "Enter Key";
+"api_console.step_select_org" = "Organization";
+"api_console.step_confirm" = "Confirm";
+"api_console.sign_in_hint" = "Sign in to the Anthropic Console, then copy your session key from it.";
+"api_console.open_console" = "Anthropic Console を開く";
+"api_console.row_hint" = "API の利用料金";
+"api_console.or" = "OR";
+"api_console.manual_key_title" = "API Session Key";
+"api_console.manual_key_hint" = "console.anthropic.com の Session Key を貼り付けてください";
+"api_console.fetch_organizations" = "Fetch Organizations";
+"api_console.select_org_hint" = "対象の組織を選択してください。";
+"api_console.organization" = "Organization";
+"api_console.back" = "Back";
+"api_console.connect" = "接続";
+"api_console.current_period" = "Billing Period";
+"api_console.current_spend" = "現在の利用額";
+"api_console.prepaid_credits" = "プリペイド残高";
+"api_console.error_invalid_key" = "このキーは拒否されました。console.anthropic.com から新しいものをコピーして再試行してください。";
+"api_console.error_no_organizations" = "このキーは有効ですが、組織が見つかりません。";
+"api_console.about_title" = "About API Billing";
+"api_console.about_point_1" = "Shows pay as you go spend and prepaid credits, which subscription limits do not cover.";
+"api_console.about_point_2" = "Independent of the other login methods, so it can be connected on its own.";
+"api_console.about_point_3" = "Console session keys expire, so expect to paste a new one occasionally.";
+
+/* MARK: - Claude.ai pane */
+"claude_ai_pane.sign_in" = "Sign in to Claude.ai";
+"claude_ai_pane.sign_in_hint" = "Sign in to extract your session key automatically.";
+"claude_ai_pane.manual_key_hint" = "claude.ai の sessionKey Cookie を貼り付けてください";
+"claude_ai_pane.test_connection" = "Test Connection";
+"claude_ai_pane.error_invalid_key" = "この Session Key は拒否されました。claude.ai から新しいものをコピーして再試行してください。";
+
+/* MARK: - Claude account */
+"claude_account.use_another" = "別のアカウントを使用";
+"claude_account.cli_available_hint" = "この Mac の %@ のログインを使用します。";
+"claude_account.source_cli" = "%@ ログイン";
+"claude_account.source_browser" = "ブラウザログイン";
+"claude_account.browser" = "ブラウザ";
+"claude_account.sign_in_again" = "ログインの期限切れ。もう一度追加してください";
+"claude_account.expired" = "%@の期限切れ。もう一度追加してください";
+"claude_account.local_added" = "%@ ログイン（追加済み）";
+"claude_account.local_resync" = "%@ ログインを再同期";
+"claude_account.local_missing" = "%@ ログイン（未検出）";
+"claude_account.sign_in_claude" = "Claude にログイン";
+"claude_account.sign_in_codex" = "Codex にログイン";
+"claude_account.log_out" = "ログアウト";
+"claude_account.log_out_hint" = "このアプリからのみログアウトします。%@ のログインは維持されます。";
+"claude_account.advanced" = "詳細設定";
+
+/* MARK: - CLI Account extras */
+"cli_sync.account_details" = "Account Details";
+"cli_sync.account_details_subtitle" = "Your synced CLI credentials";
+"cli_sync.configuration" = "Configuration";
+"cli_sync.ready_hint" = "Claude Code is signed in on this Mac. Sync it to use that account here, with nothing to paste.";
+"cli_sync.not_found_hint" = "No Claude Code credentials were found. Sign in with the claude command in Terminal, then refresh.";
+"cli_sync.about_title" = "About CLI Account Sync";
+"cli_sync.about_point_1" = "Reuses the login Claude Code already holds, so there is no key to paste.";
+"cli_sync.about_point_2" = "The token stays in your keychain and is re-read on every refresh.";
+"cli_sync.about_point_3" = "Removing the sync here leaves your Claude Code login untouched.";
+"account.switch_to" = "使用";
+"cli_sync.advanced_subtitle" = "Pin this app to a specific Claude Code keychain entry (multi account setups).";
+"claude_ai_pane.accounts_subtitle" = "Your claude.ai logins";
+"api_console.current_period_subtitle" = "Spend so far this billing period";
+
+// MARK: - History tab
+"history.api_billing" = "API請求";
+"history.range.7d" = "7日間";
+"history.range.30d" = "30日間";
+
+/* Insights */
+"settings.tab.insights" = "分析";
+"insights.usage" = "使用量";
+"insights.sessions" = "セッション";
+"insights.waste" = "無駄";
+"insights.today" = "今日";
+"insights.limits" = "Claude の制限";
+"insights.highest" = "最高";
+"insights.reading" = "セッションを読み込み中...";
+"insights.no_usage" = "この期間のセッションはありません";
+"insights.tokens" = "%@ トークン";
+"insights.about_tokens" = "約 %@ トークン";
+"insights.price_hint" = "API 料金で計算した場合の金額です。プランの請求額ではありません。";
+"insights.activity" = "トークンの利用状況";
+"insights.daily" = "日別";
+"insights.weekly" = "週別";
+"insights.last_year" = "トークン（過去1年）";
+"insights.week_of" = "%@の週";
+"insights.activity_less" = "少";
+"insights.activity_more" = "多";
+"insights.project" = "プロジェクト";
+"insights.all_projects" = "すべてのプロジェクト";
+"insights.branch" = "ブランチ";
+"insights.model" = "モデル";
+"insights.no_branches" = "この期間のブランチはありません";
+"insights.show_all" = "すべて表示 (%d)";
+"insights.show_less" = "表示を減らす";
+"insights.search_sessions" = "検索";
+"insights.clear_search" = "検索を消去";
+"insights.no_results" = "セッションが見つかりません";
+"insights.most_expensive" = "費用の高い順";
+"insights.newest" = "新しい順";
+"insights.untitled" = "無題のセッション";
+"insights.subagents" = "うちサブエージェント";
+"insights.input" = "入力";
+"insights.output" = "出力";
+"insights.cache_read" = "キャッシュ読み取り";
+"insights.cache_write" = "キャッシュ書き込み";
+"insights.replies" = "応答数";
+"insights.started" = "開始";
+"insights.from_cache" = "キャッシュ利用";
+"insights.home_folder" = "ホームフォルダ";
+"insights.days90" = "90日間";
+"insights.daily_average" = "1日平均";
+"insights.kind" = "作業";
+"insights.tools" = "ツール";
+"insights.commands" = "コマンド";
+"insights.changes" = "変化";
+"insights.compared_days" = "その前の%d日間との比較。";
+"insights.compared_yesterday" = "昨日の同じ時刻までとの比較。";
+"insights.busy_hours" = "よく使う時間帯";
+"insights.work" = "作業の進み方";
+"insights.prompts" = "プロンプト";
+"insights.first_try" = "一回で成功";
+"insights.first_try.help" = "編集があり、確認後に同じファイルを編集し直さなかったプロンプト。";
+"insights.first_edit" = "最初の編集まで";
+"insights.first_edit.help" = "セッションの最初のプロンプトから最初のファイル編集まで。半分のセッションはこれより速い。";
+"insights.per_commit" = "コミットあたり";
+"insights.per_commit.help" = "全使用量を、これらのセッションの%d件のコミットで割った値。";
+"insights.most_edited" = "編集の多いファイル";
+"insights.file_edits" = "編集%1$d回 · %2$dセッション";
+"insights.active_days" = "利用%d日";
+"insights.streak" = "連続%d日";
+"insights.kind.chat" = "会話";
+"insights.kind.coding" = "コーディング";
+"insights.kind.feature" = "新機能";
+"insights.kind.debugging" = "デバッグ";
+"insights.kind.refactoring" = "リファクタリング";
+"insights.kind.testing" = "テスト";
+"insights.kind.git" = "Git";
+"insights.kind.build" = "ビルドとデプロイ";
+"insights.kind.research" = "調査";
+"insights.kind.planning" = "計画";
+"insights.kind.delegation" = "サブエージェント";
+"insights.kind.ideas" = "アイデア";
+"insights.no_waste" = "無駄は見つかりませんでした";
+"insights.more" = "ほか %d 件";
+"insights.copy_command" = "コマンドをコピー";
+"insights.copy_prompt" = "プロンプトをコピー";
+"insights.waste.rereads" = "二度読まれたファイル";
+"insights.waste.rereads.detail" = "同じセッションで、変更がないのに再度読まれました。";
+"insights.waste.generatedFolders" = "生成フォルダの読み取り";
+"insights.waste.generatedFolders.detail" = "ビルド結果やパッケージで、自分のコードではありません。";
+"insights.waste.unusedServers" = "未使用の MCP サーバー";
+"insights.waste.unusedServers.detail" = "毎回のセッションに読み込まれますが、呼ばれていません。";
+"insights.waste.unusedSkills" = "未使用のスキル";
+"insights.waste.unusedSkills.detail" = "毎回のセッションに含まれますが、使われていません。";
+"insights.waste.unusedAgents" = "未使用のエージェント";
+"insights.waste.unusedAgents.detail" = "毎回のセッションに含まれますが、使われていません。";
+"insights.waste.longInstructions" = "長い CLAUDE.md";
+"insights.waste.longInstructions.detail" = "プロジェクトのすべてのセッションに読み込まれます。";
+"insights.results" = "結果";
+"insights.month" = "今月";
+"insights.compared_month" = "先月の同じ日までとの比較。";
+"insights.agents" = "サブエージェント";
+"insights.agent_without_type" = "種類なし";
+"insights.none_in_period" = "この期間にはありません";
+"insights.skills" = "スキル";
+"insights.token_cost" = "トークンの内訳";
+"insights.flow" = "モデルからプロジェクトへ";
+"insights.by_provider" = "提供元別";
+"insights.by_model" = "モデル別";
+"insights.other" = "その他";
+"insights.most_tokens" = "トークンの多い順";
+"insights.most_prompts" = "プロンプトの多い順";
+"insights.duration" = "時間";
+"insights.usual" = "通常比";
+"insights.usual.help" = "この期間の中央のセッションとの比較。";
+"insights.top_prompts" = "費用の高いプロンプト";
+"insights.redone" = "やり直し";
+"insights.redone.help" = "確認後に同じファイルを再編集するのに使った費用。";
+"insights.per_prompt" = "プロンプトあたり";
+"insights.grade.help" = "一回での成功が最も重く、次にキャッシュ、次にやり直しの少なさです。";
+"insights.notes" = "知っておきたいこと";
+"insights.outcomes" = "作業の行き先";
+"insights.outcome.main" = "メインブランチに反映";
+"insights.outcome.main.help" = "編集したファイルが後でメインブランチにコミットされました。";
+"insights.outcome.branch" = "別のブランチ";
+"insights.outcome.branch.help" = "コミット済みですが、まだメインブランチにはありません。";
+"insights.outcome.uncommitted" = "未コミット";
+"insights.outcome.uncommitted.help" = "編集したファイルはまだどれもコミットされていません。";
+"insights.outcome.reverted" = "取り消し済み";
+"insights.outcome.reverted.help" = "コミット後に git revert で取り消されました。";
+"insights.outcome.noEdits" = "編集なし";
+"insights.outcome.noEdits.help" = "質問、調査、コマンドのみ。";
+"insights.outcome.noGit" = "Git の管理外";
+"insights.outcome.noGit.help" = "編集したファイルは git リポジトリにありません。";
+"insights.session_count_one" = "1セッション";
+"insights.session_count" = "%dセッション";
+"insights.one_prompt" = "プロンプト%1$dだけで%2$@、セッションの%3$@です。";
+"insights.rereading" = "%1$@（%2$@）は応答ごとに会話を読み直す費用でした。新しいセッションならゼロから始まります。";
+"insights.note.today" = "今日はいつもの%2$@の%1$@です。";
+"insights.note.session" = "1つのセッションが全体の%2$@を占めています：%1$@";
+"insights.note.cache" = "キャッシュからは%@だけです。長い休憩や指示の変更で消えます。";
+"insights.note.again" = "編集を伴うプロンプトの%@で、ファイルの再修正が必要でした。";
+"insights.note.simple" = "大きなモデルでの会話、Git、調査の費用は%1$@。同じトークンでも%3$@なら%2$@です。";
+"insights.waste.unusedCommands" = "未使用のコマンド";
+"insights.waste.unusedCommands.detail" = "毎回のセッションに含まれますが、使われていません。";
+"insights.waste.fullContext" = "とても長い会話";
+"insights.waste.fullContext.detail" = "20万トークン以上を読み直した応答。新しい作業では /⁠clear、または /⁠compact を使います。";
+"insights.waste.longBreaks" = "長い休憩後の再開";
+"insights.waste.longBreaks.detail" = "1時間でキャッシュが消え、会話全体が再び全額かかります。離れる前に /⁠compact を使います。";
+"insights.waste.longPrompts" = "長いコンテキストの割増料金";
+"insights.waste.longPrompts.detail" = "一度にこれだけ送るとトークン単価が上がります。会話が短ければ超えません。";
+
+/* Service status and live sessions */
+"service_status.title" = "サービス状況";
+"service_status.slow" = "%@ が遅延中";
+"service_status.down" = "%@ が停止中";
+"service_status.since" = "%@ から";
+"live_sessions.title" = "実行中のセッション";
+"live_sessions.limits_tab" = "制限";
+"live_sessions.working" = "作業中";
+"live_sessions.waiting" = "確認待ち";
+"live_sessions.idle" = "待機中";
+"live_sessions.minutes" = "%d分";
+"live_sessions.hours" = "%d時間";
+"live_sessions.days" = "%d日";
+
+/* Desktop widgets and the share card */
+"widget.empty" = "TokenWatch を開いてください";
+"widget.credits_left" = "残りクレジット";
+"widget.over_pace" = "ペースより%d%%多い";
+"widget.under_pace" = "ペースより%d%%少ない";
+"widget.on_pace" = "ペースどおり";
+"share.title" = "画像で共有";
+"share.tokens" = "トークン";
+"share.cost" = "API 料金換算 %@";
+"share.prompts" = "%@プロンプト";
+"share.streak" = "%d日連続";
+"share.models" = "モデル";
+"share.cost_option" = "料金";
+"share.dark" = "ダーク";
+"share.copy" = "画像をコピー";
+"share.copied" = "コピーしました";
+"share.save" = "保存…";
+"share.close" = "閉じる";
+
+/* Usage in the panel, and the logins the welcome window finds */
+"panel_usage.title" = "コストとキャッシュ";
+"panel_usage.all" = "すべて";
+"panel_usage.yesterday" = "昨日";
+"panel_usage.cache" = "キャッシュ";
+"panel_usage.cache_hint" = "セッションが温かいうちは次のメッセージが安く済みます。冷めると会話全体が通常料金で読み直されます。";
+"panel_usage.warm" = "%@まで有効";
+"panel_usage.cold" = "期限切れ、%@を再読込";
+"panel_usage.from_cache" = "キャッシュ利用 %@";
+"welcome.found" = "この Mac で %d 件見つかりました";
+"welcome.signed_in_with" = "%@ でサインイン済み";
+"welcome.track" = "%d 件のアカウントを追跡";
+"welcome.track_one" = "1 件のアカウントを追跡";
+"welcome.track_none" = "アカウントを選択";
+"tools.title" = "その他のツール";
+"tools.hint" = "各アプリがこの Mac ですでに使っているログインを利用します。";
+"tools.signed_in" = "この Mac でサインイン済み";
+"tools.not_signed_in" = "この Mac ではサインインしていません";
+"tools.expired" = "ログインの期限切れ。%@ を開くと更新されます";
+"tools.unavailable" = "使用量を読み込めませんでした";
+"tools.no_limits" = "このプランには表示する制限がありません";
+"tools.included" = "プラン内の使用量";
+"tools.daily" = "1日の%@";
+"tools.premium" = "プレミアムリクエスト";
+"provider.show" = "%@ を表示";
+"provider.updated" = "更新：%@";
+"provider.off" = "オフ";
+"provider.active" = "有効";
+"provider.inactive" = "無効";
+"provider.not_signed_in" = "サインインしていません";
+"provider.account_count" = "%d 件のアカウント";
+"provider.last_one" = "少なくとも 1 つはオンにしておく必要があります。";
+"provider.smart_hint" = "メニューバーには使用中の上限、パネルにはすべての上限が表示されます。";
+"provider.auto_limits" = "上限を自動で表示";

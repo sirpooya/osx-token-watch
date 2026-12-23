@@ -1,0 +1,25 @@
+/* The widget gallery. What is in a widget comes from the app, in its language. */
+"Limit" = "限额";
+"Limits" = "所有限额";
+"Today" = "今天";
+"Token Activity" = "Token 活动";
+"One limit as a ring." = "用圆环显示一项限额。";
+"How busy every day was." = "显示每天的使用情况。";
+"Switcher" = "账户切换";
+"Cost" = "费用";
+"Cost History" = "费用历史";
+"Pace" = "使用速度";
+"Pace of Two Limits" = "两项限额的使用速度";
+"The limits of one account or of all." = "显示一个或所有账户的限额。";
+"One account at a time, with buttons to switch." = "一次显示一个账户，用按钮切换。";
+"Today, the last 30 days or the credits left." = "显示今天、最近 30 天的费用或剩余点数。";
+"What every day cost, with totals." = "显示每天的费用和总计。";
+"A limit next to an even pace." = "将一项限额与匀速使用对比。";
+"Both limits of an account next to an even pace." = "将一个账户的两项限额与匀速使用对比。";
+"Account" = "账户";
+"Provider" = "提供商";
+"Figure" = "数值";
+"All" = "全部";
+"30 Days" = "30 天";
+"Credits Left" = "剩余点数";
+"Switch Account" = "切换账户";

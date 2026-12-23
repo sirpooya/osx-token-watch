@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- macOS only loads a widget that is sandboxed -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!--
+	  The app writes the figures into this one file and the widget reads them. An app group would need a
+	  provisioning profile, which the ad hoc signed builds from GitHub do not have.
+	-->
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-only</key>
+	<array>
+		<string>/Library/Application Support/in.pooya.tokenwatch/widget.json</string>
+	</array>
+</dict>
+</plist>

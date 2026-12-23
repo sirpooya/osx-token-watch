@@ -1,0 +1,816 @@
+/*
+  Localizable.strings (French)
+  TokenWatch
+
+*/
+
+// MARK: - Menu Items
+"menu.general_settings" = "Réglages généraux";
+"menu.auth_settings" = "Réglages d'authentification";
+"menu.settings" = "Réglages";
+"menu.check_updates" = "Vérifier les mises à jour";
+"menu.about" = "À propos";
+"menu.claude_status" = "Statut Claude";
+"menu.codex_status" = "Statut OpenAI";
+"menu.coffee" = "Offrir un café";
+"menu.quit" = "Quitter";
+"menu.account" = "Compte";
+"menu.account_prefix" = "Compte :";
+
+// MARK: - Usage Detail View
+"usage.title" = "Claude";
+"usage.not_started" = "S'affichera après le début de l'utilisation";
+"usage.reset_in" = "Réinitialisation dans";
+"usage.remaining" = "Restant";
+"usage.available" = "Disponible";
+"usage.loading" = "Chargement…";
+"usage.not_configured" = "Authentification non configurée";
+"usage.go_to_settings" = "Aller aux réglages";
+"usage.sign_in_prompt" = "Connectez-vous pour voir votre usage de Claude";
+"usage.reset_time" = "Heure de réinitialisation";
+"usage.used" = "Utilisé";
+"usage.five_hour_limit" = "Limite 5 heures";
+"usage.seven_day_limit" = "Limite 7 jours";
+"usage.five_hour_limit_short" = "5h";
+"usage.seven_day_limit_short" = "7j";
+"usage.extra_usage_short" = "Extra";
+"usage.reset_date" = "Date de réinitialisation";
+"usage.refresh" = "Actualiser";
+"usage.refresh_cooldown" = "Veuillez patienter un instant";
+"usage.run_diagnostic" = "Lancer le diagnostic";
+"usage.codex_title" = "Codex";
+"usage.codex_relogin" = "Se reconnecter";
+"usage.login_expired" = "Session expirée";
+"usage.stale_notice" = "Échec de l'actualisation · données de %@";
+"usage.stale_notice_unknown" = "Échec de l'actualisation · données en cache";
+
+// MARK: - Settings - Tabs
+"settings.tab.general" = "Général";
+"settings.tab.auth" = "Comptes";
+"settings.tab.about" = "À propos";
+
+// MARK: - Settings - General
+"settings.general.launch_section" = "Lancement au démarrage";
+"settings.general.launch_at_login" = "Lancer à l'ouverture de session";
+"settings.general.launch_hint" = "Lorsque cette option est activée, l'application se lancera automatiquement à la connexion au système";
+"settings.general.display_section" = "Affichage";
+"settings.general.menubar_icon" = "Icône de la barre des menus";
+"settings.general.menubar_hint" = "Choisir ce qui s'affiche dans la barre des menus";
+"settings.general.menubar_theme" = "Thème de la barre des menus";
+"settings.general.display_content" = "Contenu affiché";
+"settings.general.monochrome_no_icon_hint" = "L'affichage de l'icône n'est pas disponible avec le thème monochrome";
+"settings.general.refresh_section" = "Actualisation";
+"settings.general.refresh_mode" = "Mode d'actualisation";
+"settings.general.refresh_interval" = "Intervalle";
+"settings.general.refresh_hint_smart" = "Ajuste automatiquement la fréquence d'actualisation selon l'utilisation (1 min en activité, jusqu'à 10 min au repos)";
+"settings.general.refresh_hint_fixed" = "Actualiser les données à intervalles fixes";
+"settings.general.language_section" = "Langue";
+"settings.general.interface_language" = "Langue de l'interface";
+"settings.general.language_hint" = "Changer la langue d'affichage de l'interface";
+"settings.general.reset_button" = "Réinitialiser par défaut";
+"icon_style.color_translucent" = "Couleur translucide";
+"icon_style.color_with_background" = "Couleur avec fond";
+"icon_style.monochrome" = "Monochrome";
+"icon_style.color_translucent_desc" = "Anneaux colorés sur fond transparent, adapté à la plupart des styles de barre des menus";
+"icon_style.color_with_background_desc" = "Anneaux colorés sur fond blanc translucide, idéal lorsque le mode translucide rend mal sur les fonds sombres";
+"icon_style.monochrome_desc" = "S'adapte automatiquement au style de la barre des menus, sobre et élégant";
+
+// MARK: - Settings - Authentication
+"settings.auth.how_to_title" = "Comment obtenir les informations d'authentification";
+"settings.auth.step1" = "1. Rendez-vous sur claude.ai dans votre navigateur et connectez-vous";
+"settings.auth.step2" = "2. Ouvrez les outils de développement (F12 ou Cmd+Option+I)";
+"settings.auth.step3" = "3. Allez dans l'onglet Réseau (Network)";
+"settings.auth.step4" = "4. Rechargez la page et trouvez la requête usage";
+"settings.auth.step5" = "5. Trouvez sessionKey dans les Cookies sous Headers";
+"settings.auth.step6" = "6. Copiez la valeur de sessionKey et collez-la ci-dessus";
+"settings.auth.open_browser" = "Ouvrir la page d'utilisation de Claude dans le navigateur";
+"settings.auth.session_key_label" = "Clé de session";
+"settings.auth.session_key_placeholder" = "Collez la clé de session";
+"settings.auth.session_key_hint" = "Collez la valeur complète du cookie sessionKey (commence généralement par sk-ant-sid)";
+"settings.auth.configured" = "Authentification configurée";
+"settings.auth.not_configured" = "Veuillez saisir la clé de session";
+"settings.auth.credentials_title" = "Identifiants d'authentification";
+"settings.auth.ready_to_use" = "Prêt à utiliser l'application";
+"settings.auth.need_credentials" = "Veuillez saisir la clé de session";
+"settings.auth.show_password" = "Afficher";
+"settings.auth.hide_password" = "Masquer";
+"settings.auth.manual_input_claude_only_help" = "Claude uniquement : la saisie manuelle de la clé de session n'est pas prise en charge pour Codex.";
+
+// MARK: - Settings - About
+"settings.about.version" = "Version %@";
+"settings.about.developer" = "Développeur";
+"settings.about.license" = "Licence";
+"settings.about.license_value" = "Licence MIT";
+"settings.about.github" = "Visiter le dépôt GitHub";
+"settings.about.coffee" = "Offrir un café";
+"settings.about.report_issue" = "Signaler un problème";
+"settings.about.copyright" = "© 2026 Pooya Kamel";
+
+// MARK: - Welcome View
+"welcome.title" = "Bienvenue dans TokenWatch";
+"welcome.subtitle" = "Veuillez configurer vos informations d'authentification avant de commencer";
+"welcome.tagline" = "L'utilisation de tokens de vos outils de code IA, dans la barre des menus du Mac";
+"welcome.sign_in" = "Se connecter";
+"welcome.opens_browser" = "Via navigateur";
+"welcome.setup_button" = "Configurer l'authentification";
+"welcome.later_button" = "Configurer plus tard";
+
+// MARK: - Update
+"update.ok_button" = "OK";
+
+// MARK: - Update Notification
+"update.notification.available" = "Nouvelle version disponible !";
+"update.notification.badge_menu" = "🎉 Nouvelle version disponible !";
+"update.notification.badge_short" = "🎉 Nouveau !";
+
+// MARK: - Icon Display Mode
+"display.percentage_only" = "Pourcentage uniquement";
+"display.icon_only" = "Icône uniquement";
+"display.both" = "Icône et pourcentage";
+"display.none" = "Ne rien afficher";
+"display.show_icon" = "Afficher l'icône";
+"display.show_percentage" = "Afficher le pourcentage";
+"display.show_remaining" = "Afficher le restant";
+"display.show_remaining_desc" = "Afficher la capacité restante au lieu du pourcentage utilisé (comme la batterie macOS)";
+"display.pace_aware_colors" = "Couleurs selon le rythme";
+"display.pace_aware_colors_desc" = "Colorer les barres selon le rythme projeté au lieu de l'utilisation actuelle. Prévoit si les limites seront atteintes avant la fin de la période.";
+"display.show_time_marker" = "Afficher le repère de temps";
+"display.show_time_marker_desc" = "Affiche sur les barres un repère indiquant où vous en êtes dans la période";
+"display.menu_bar_style" = "Style de la barre des menus";
+"display.menu_bar_style_rings" = "Anneaux";
+"display.menu_bar_style_inline" = "Chiffres";
+"display.menu_bar_style_stacked" = "Chiffres empilés";
+"display.menu_bar_style_bars" = "Barres";
+"display.list_style" = "Style de liste";
+"display.list_style_standard" = "Standard";
+"display.list_style_compact" = "Compact";
+"display.list_style_detailed" = "Détaillé";
+"display.section_details" = "Panneau de détails";
+
+/* The three mutually exclusive bar / icon coloring modes */
+"display.color_mode" = "Thème";
+"display.color_mode_type" = "Coloré";
+"display.color_mode_usage" = "Usage";
+"display.color_mode_monochrome" = "Mono";
+"display.color_mode_type_desc" = "Chaque limite garde sa propre couleur, si bien que la couleur indique de quelle limite il s'agit.";
+"display.color_mode_usage_desc" = "Bleu, orange puis rouge selon le rythme projeté, pour qu'une barre alerte quand vous êtes en avance sur l'horloge.";
+"display.color_mode_monochrome_desc" = "Une couleur adaptative assortie à la barre de menus, au lieu des couleurs d'état.";
+
+// MARK: - Refresh Interval
+"refresh.smart_mode" = "Adaptatif";
+"refresh.fixed_mode" = "Fréquence fixe";
+"refresh.manual" = "Manuel";
+"refresh.minutes" = "%d min";
+
+// MARK: - Language Names
+"language.english" = "English";
+"language.japanese" = "日本語";
+"language.chinese" = "中文（简体）";
+"language.chinese_traditional" = "中文（繁體）";
+"language.korean" = "한국어";
+"language.french" = "Français";
+"language.german" = "Deutsch";
+
+// MARK: - Window Titles
+"window.settings_title" = "Réglages";
+"window.welcome_title" = "Bienvenue";
+"window.login_title" = "Connexion";
+
+// MARK: - Usage Data Formatting
+"usage_data.not_started_reset" = "L'heure de réinitialisation s'affichera après le début de l'utilisation";
+"usage_data.resetting_soon" = "Réinitialisation imminente";
+"usage_data.resets_in_hours" = "Environ %dh %dmin restantes";
+"usage_data.resets_in_minutes" = "Environ %dmin restantes";
+"usage_data.resets_in_days" = "Environ %dj %dh restantes";
+"usage_data.unknown" = "Inconnu";
+"usage_data.today" = "Aujourd'hui";
+"usage_data.detail_today" = "Auj.";
+"usage_data.tomorrow" = "Demain";
+
+// MARK: - Error Messages
+"error.invalid_url" = "URL invalide";
+"error.no_data" = "Aucune donnée reçue";
+"error.session_expired" = "Session expirée, veuillez reconfigurer dans les réglages";
+"error.cloudflare_blocked" = "Requête bloquée par le système de sécurité. Veuillez visiter claude.ai dans votre navigateur pour confirmer que vous n'êtes pas un robot, puis réessayez.";
+"error.no_credentials" = "Veuillez d'abord configurer les informations d'authentification dans les réglages";
+"error.network_failed" = "Échec de la requête réseau. Veuillez vérifier votre connexion Internet.";
+"error.decoding_failed" = "Échec de l'analyse des données de réponse. Veuillez vérifier si vos identifiants sont corrects.";
+"error.no_organizations_found" = "Aucune organisation trouvée";
+"error.unauthorized" = "Échec de l'authentification, veuillez vérifier vos identifiants";
+"error.rate_limited" = "Trop de requêtes, veuillez réessayer plus tard";
+
+// MARK: - Launch at Login
+"launch.status.enabled" = "Activé";
+"launch.status.disabled" = "Désactivé";
+"launch.status.requires_approval" = "En attente d'autorisation";
+"launch.status.not_found" = "Introuvable";
+"launch.error.title" = "Erreur de lancement au démarrage";
+"launch.error.enable" = "Impossible d'activer le lancement au démarrage";
+"launch.error.disable" = "Impossible de désactiver le lancement au démarrage";
+
+// MARK: - Diagnostics
+"diagnostic.section_title" = "Diagnostic de connexion";
+"diagnostic.section_description" = "Testez votre connexion à l'API Claude et diagnostiquez les problèmes. Toutes les informations sensibles sont automatiquement masquées dans les rapports.";
+"diagnostic.test_button" = "Tester la connexion";
+"diagnostic.view_details_button" = "Voir les détails";
+"diagnostic.export_button" = "Exporter le rapport";
+"diagnostic.testing_connection" = "Test de connexion en cours…";
+"diagnostic.test_completed" = "Test terminé";
+"diagnostic.test_success" = "Test de connexion réussi";
+"diagnostic.test_failed" = "Échec du test de connexion";
+"diagnostic.result_success" = "Connexion réussie";
+"diagnostic.result_failed" = "Échec de la connexion";
+"diagnostic.http_status" = "Statut HTTP";
+"diagnostic.response_time" = "Temps de réponse";
+"diagnostic.response_type" = "Type de réponse";
+"diagnostic.cloudflare_detected" = "Défi Cloudflare détecté";
+"diagnostic.diagnosis" = "Diagnostic";
+"diagnostic.suggestions" = "Suggestions";
+"diagnostic.privacy_notice" = "Toutes les données sensibles sont automatiquement masquées pour la confidentialité";
+"diagnostic.detailed_report_title" = "Rapport de diagnostic détaillé";
+"diagnostic.no_report_available" = "Aucun rapport disponible. Veuillez d'abord lancer un test.";
+"diagnostic.copy_to_clipboard" = "Copier dans le presse-papiers";
+"diagnostic.export_title" = "Exporter le rapport de diagnostic";
+"diagnostic.export_message" = "Ce rapport ne contient aucune information sensible et peut être partagé en toute sécurité.";
+"diagnostic.export_success_title" = "Export réussi";
+"diagnostic.export_success_message" = "Le rapport de diagnostic a été enregistré dans :";
+"diagnostic.export_error_title" = "Échec de l'export";
+
+// Diagnosis messages
+"diagnostic.diagnosis_success" = "La connexion fonctionne correctement. L'API a renvoyé des données d'utilisation valides.";
+"diagnostic.diagnosis_cloudflare" = "La requête a été bloquée par le système de sécurité Cloudflare. Cela peut être dû à la réputation de l'IP ou à la configuration réseau.";
+"diagnostic.diagnosis_decoding" = "Le serveur a renvoyé des données mais elles n'ont pas pu être analysées. Cela signifie généralement que les identifiants sont incorrects ou ne correspondent pas.";
+"diagnostic.diagnosis_network" = "Échec de la connexion réseau. Veuillez vérifier votre connexion Internet.";
+"diagnostic.diagnosis_no_credentials" = "Les identifiants d'authentification ne sont pas configurés.";
+"diagnostic.diagnosis_invalid_url" = "Format de l'identifiant d'organisation invalide.";
+"diagnostic.diagnosis_unknown" = "Une erreur inconnue s'est produite. Veuillez exporter et partager ce rapport avec les développeurs.";
+
+// Suggestion messages
+"diagnostic.suggestion_success" = "Tout fonctionne correctement. Aucune action requise.";
+"diagnostic.suggestion_visit_browser" = "Rendez-vous sur claude.ai dans votre navigateur et complétez les défis de sécurité";
+"diagnostic.suggestion_wait_and_retry" = "Attendez 5 à 10 minutes et réessayez";
+"diagnostic.suggestion_check_vpn" = "Vérifiez si un VPN ou un proxy affecte la connexion";
+"diagnostic.suggestion_use_smart_mode" = "Utilisez le mode d'actualisation intelligent pour réduire la fréquence des requêtes";
+"diagnostic.suggestion_verify_credentials" = "Vérifiez que l'identifiant d'organisation et la clé de session sont corrects";
+"diagnostic.suggestion_update_session_key" = "Votre clé de session a peut-être expiré. Veuillez la mettre à jour depuis le navigateur";
+"diagnostic.suggestion_check_browser" = "Vérifiez que vous pouvez accéder à claude.ai/settings/usage dans le navigateur";
+"diagnostic.suggestion_check_internet" = "Vérifiez votre connexion Internet";
+"diagnostic.suggestion_check_firewall" = "Vérifiez les réglages du pare-feu ou de l'antivirus";
+"diagnostic.suggestion_retry_later" = "Réessayez plus tard";
+"diagnostic.suggestion_configure_auth" = "Veuillez configurer l'identifiant d'organisation et la clé de session dans les champs ci-dessus";
+"diagnostic.suggestion_check_org_id" = "Vérifiez que le format de l'identifiant d'organisation est correct (doit être un UUID)";
+"diagnostic.suggestion_export_and_share" = "Exportez ce rapport de diagnostic et partagez-le sur GitHub Issues";
+"diagnostic.suggestion_contact_support" = "Contactez le développeur pour obtenir de l'aide sur github.com/sirpooya/osx-token-watch/issues";
+"diagnostic.open_log_folder" = "Ouvrir le dossier des journaux";
+
+// MARK: - Limit Types (v2.0.0)
+"five_hour_limit" = "Limite 5 heures";
+"seven_day_limit" = "Hebdo Tous Modèles";
+"opus_weekly_limit" = "Hebdo Fable";
+"sonnet_weekly_limit" = "Hebdo Sonnet";
+"extra_usage" = "Utilisation supplémentaire";
+"codex_primary_limit" = "Limite Codex 5 heures";
+"codex_secondary_limit" = "Limite Codex 7 jours";
+"codex_extra_usage" = "Utilisation supplémentaire Codex";
+
+// MARK: - Detail Row Labels
+"detail_row.five_hour_limit" = "Limite 5 h";
+"detail_row.seven_day_limit" = "Hebdo Tous Modèles";
+"detail_row.opus_weekly_limit" = "Hebdo Fable";
+"detail_row.sonnet_weekly_limit" = "Hebdo Sonnet";
+"detail_row.weekly_model" = "Hebdo %@";
+"detail_row.extra_usage" = "Usage en plus";
+"detail_row.used" = "%d%% utilisés";
+"detail_row.left" = "%d%% restants";
+"detail_row.resets_in" = "Réinit. dans %@";
+"detail_row.left_at_reset" = "~%d%% restants à la réinit.";
+"detail_row.spare" = "~%d%% de marge";
+"detail_row.limit_in" = "Limite dans %@";
+"detail_row.limit_reached" = "Limite atteinte";
+
+// MARK: - Display Options (v2.0.0)
+"display_options" = "Options d'affichage";
+"smart_display" = "Affichage intelligent";
+"smart_display_description" = "Afficher automatiquement tous les types de limites avec des données";
+"custom_display" = "Affichage personnalisé des types de limite";
+"custom_display_description" = "Sélectionner manuellement les limites à afficher";
+"display_mode_label" = "Limites visibles";
+"display_mode.smart_short" = "Intelligent";
+"display_mode.custom_short" = "Personnalisé";
+"select_limit_types" = "Sélectionner les types de limites à afficher";
+"circular_icon_constraint" = "Au moins une limite circulaire doit être sélectionnée";
+"colored_theme_unavailable" = "Les thèmes colorés ne sont disponibles qu'avec 1 à 2 icônes circulaires sans autre type";
+
+// MARK: - Theme Selection (v2.0.0)
+"theme_selection" = "Thème";
+"monochrome_theme" = "Thème monochrome";
+"colored_theme" = "Thème coloré";
+"colored_theme_unavailable_reason" = "Non disponible : uniquement avec 2 indicateurs circulaires ou moins";
+
+// MARK: - Credentials Configuration (v2.0.0)
+"credentials" = "Identifiants";
+"session_key_hint" = "Trouvez dans DevTools du navigateur → Application → Cookies → claude.ai";
+"session_key_help" = "Votre clé de session sera stockée de manière sécurisée dans le trousseau macOS";
+"session_key_required" = "La clé de session est requise";
+"fetching" = "Récupération…";
+"refetch" = "Récupérer à nouveau";
+"configuring" = "Configuration…";
+"credentials_saved" = "Identifiants enregistrés avec succès";
+"save" = "Enregistrer";
+"back" = "Retour";
+"continue" = "Continuer";
+
+// MARK: - Welcome Flow (v2.0.0)
+"welcome_credentials_title" = "Configurer l'accès à Claude";
+"welcome_credentials_subtitle" = "Saisissez votre clé de session — nous récupérerons automatiquement votre identifiant d'organisation";
+"welcome_display_title" = "Choisir les options d'affichage";
+"welcome_display_subtitle" = "Sélectionnez les limites d'utilisation à afficher dans la barre des menus";
+"preview" = "Aperçu";
+"welcome.skip" = "Passer";
+"welcome.finish" = "Terminer";
+"welcome.authentication_setup" = "Configuration de l'authentification";
+"welcome.session_key" = "Clé de session";
+"welcome.manual_session_key" = "Clé de session manuelle";
+"welcome.session_key_placeholder" = "Collez votre clé de session ici";
+"welcome.session_key_hint" = "Collez la valeur complète du cookie sessionKey";
+"welcome.valid_format" = "Format valide";
+"welcome.invalid_format" = "La clé de session doit contenir entre 20 et 500 caractères";
+"welcome.select_limits" = "Sélectionner les limites";
+"welcome.smart_mode_recommended" = "Mode intelligent (recommandé)";
+"welcome.custom_selection" = "Sélection personnalisée";
+"welcome.display_title" = "Options d'affichage";
+"welcome.display_subtitle" = "Choisissez les types de limites à afficher";
+"welcome.preview" = "Aperçu";
+"welcome.back" = "Retour";
+"welcome.continue" = "Continuer";
+"welcome.how_to_get_session_key" = "Comment obtenir la clé de session ?";
+"welcome.configuring" = "Configuration…";
+"welcome.fetch_org_id_failed" = "Impossible de récupérer l'identifiant d'organisation, veuillez réessayer dans les Réglages";
+"welcome.menubar_icon_not_visible" = "L'icône de la barre des menus n'est pas visible ?";
+"welcome.multi_account_hint" = "Besoin de plusieurs comptes ? Vous pourrez en ajouter d'autres dans les Réglages après la configuration.";
+
+// MARK: - Detail Window - Date/Time Formats (v2.0.0)
+"today" = "Aujourd'hui";
+"today_time" = "Aujourd'hui %@";
+"month_day" = "%d/%d";
+"extra_usage_format" = "%d $/%d $";
+
+// MARK: - Detail Window - Remaining Time (v2.0.0)
+"extra_usage_remaining" = "%@ $ restants";
+"remaining_days_hours" = "%d jours %d heures restants";
+"remaining_hours_minutes" = "%d heures %d minutes restantes";
+"remaining_minutes" = "%d minutes restantes";
+
+// MARK: - Settings Window (v2.0.0)
+"settings" = "Réglages";
+
+// MARK: - General (v2.0.0)
+"unknown" = "Inconnu";
+
+// MARK: - Usage Data - Compact Remaining Formats
+"usage_data.compact_resetting_soon" = "Bientôt";
+"usage_data.compact_remaining_minutes" = "%dmin";
+"usage_data.compact_remaining_hours" = "%dh %dmin";
+"usage_data.compact_remaining_days" = "%dj %dh";
+"usage_data.compact_remaining_hours_only" = "%dh";
+"usage_data.compact_remaining_days_only" = "%dj";
+"usage_data.compact_remaining_days_with_minutes" = "%dj %dh %dmin";
+"usage_data.time_minutes" = "%dmin";
+"usage_data.time_hours" = "%dh %dmin";
+"usage_data.time_days" = "%dj %dh";
+"usage_data.time_hours_only" = "%dh";
+"usage_data.time_days_only" = "%dj";
+
+// MARK: - Extra Usage
+"extra_usage.not_enabled" = "Non activé";
+"extra_usage.unlimited" = "Illimité";
+"extra_usage.limit_reached" = "Limite atteinte";
+"extra_usage.usage_amount" = "%@%.2f/%@%.0f";
+"extra_usage.remaining_amount" = "%@%.2f restants";
+"extra_usage.credits_balance" = "Solde %d crédits";
+"extra_usage.credits_remaining" = "%d crédits restants";
+"extra_usage.detail_credits_balance" = "%d crédits";
+"extra_usage.detail_credits_remaining" = "%d crédits restants";
+
+// MARK: - Loading Animation
+"loading_animation.rainbow" = "Dégradé arc-en-ciel";
+"loading_animation.dashed" = "Rotation en pointillés";
+"loading_animation.pulse" = "Effet de pulsation";
+"loading_animation.current" = "Animation de chargement : %@";
+
+// MARK: - Time Format
+"time_format.system" = "Suivre le système";
+"time_format.twelve_hour" = "12 heures (2:30 PM)";
+"time_format.twenty_four_hour" = "24 heures (14:30)";
+"settings.general.time_format_section" = "Format de l'heure";
+"settings.general.time_format_hint" = "Choisir le format d'affichage de l'heure dans l'application";
+"settings.general.time_format_preview" = "Aperçu";
+
+// MARK: - Appearance
+"appearance.system" = "Système";
+"appearance.light" = "Clair";
+"appearance.dark" = "Sombre";
+"settings.general.appearance_section" = "Apparence";
+"settings.general.appearance_hint" = "Choisir le thème de couleur de l'application, ou suivre les réglages système";
+
+// MARK: - Account Management (v2.1.0)
+"account.list_title" = "Comptes";
+"account.no_accounts" = "Aucun compte configuré. Ajoutez un compte pour commencer.";
+"account.add_account" = "Ajouter un compte";
+"account.add_new_account" = "Ajouter un nouveau compte";
+"account.current_account" = "Compte actuel";
+"account.alias" = "Alias";
+"account.alias_optional" = "Alias (facultatif)";
+"account.alias_placeholder" = "ex. Pro perso, Équipe travail";
+"account.clear_alias" = "Effacer l'alias";
+"account.organization_id" = "Identifiant d'organisation";
+"account.copy_org_id" = "Copier l'identifiant d'organisation";
+"account.delete_account" = "Supprimer ce compte";
+"account.delete_confirm_title" = "Supprimer le compte";
+"account.delete_confirm_message" = "Êtes-vous sûr de vouloir supprimer ce compte ? Cette action est irréversible.";
+"account.delete" = "Supprimer";
+"account.cancel" = "Annuler";
+"account.validate_and_add" = "Valider et ajouter";
+"account.multi_org_added" = "%d organisations trouvées. Des comptes ont été créés pour chacune. Vous pouvez définir des alias dans les détails du compte.";
+
+// MARK: - Usage Notifications
+"notification.section" = "Notifications";
+"notification.hint" = "Être notifié lorsque l'utilisation atteint un seuil ou est réinitialisée";
+"notification.enable" = "Notifications";
+"notification.description" = "Recevoir une notification lorsqu'une limite atteint 90 %, ou lorsque l'utilisation est réinitialisée.";
+"notification.warning_title" = "Avertissement d'utilisation";
+"notification.warning_body" = "%@ a atteint %d %% d'utilisation";
+"notification.reset_title" = "Réinitialisation de l'utilisation";
+"notification.reset_body" = "L'utilisation de %@ a été réinitialisée";
+"notification.codex_session_expired_title" = "Session Codex expirée";
+"notification.codex_session_expired_body" = "Veuillez vous reconnecter pour continuer à surveiller votre utilisation Codex.";
+
+// MARK: - Web Login (v2.2.0)
+"weblogin.window_title" = "Se connecter à Claude";
+"weblogin.browser_login" = "Connexion via le navigateur";
+"weblogin.browser_login_recommended" = "Se connecter via le navigateur";
+"weblogin.manual_input" = "Saisie manuelle";
+"weblogin.or_manual_input" = "ou saisir la clé de session manuellement";
+"weblogin.loading" = "Chargement de la page de connexion…";
+"weblogin.waiting_for_login" = "Veuillez vous connecter à votre compte Claude";
+"weblogin.validating" = "Vérification des identifiants…";
+"weblogin.success" = "Compte ajouté avec succès : %@";
+"weblogin.success_title" = "Compte ajouté";
+"weblogin.cloudflare_blocked" = "Si la page ne se charge pas, veuillez utiliser la saisie manuelle.";
+"weblogin.privacy_notice" = "Vos identifiants sont utilisés uniquement en local et stockés de manière sécurisée dans le trousseau système.";
+"weblogin.codex_window_title" = "Se connecter à Codex";
+"weblogin.codex_waiting_for_login" = "Veuillez vous connecter à votre compte ChatGPT";
+
+// MARK: - Codex Account (v2.7.0)
+"account.claude_accounts" = "Comptes Claude";
+"account.codex_accounts" = "Comptes Codex";
+"account.add_codex_account" = "Ajouter un compte Codex";
+"account.codex_current_account" = "Compte Codex actuel";
+
+/* Codex OAuth Login (system browser) */
+"weblogin.codex_oauth_preparing" = "Préparation de la connexion…";
+"weblogin.codex_oauth_waiting_browser" = "Continuez dans votre navigateur";
+"weblogin.codex_oauth_waiting_hint" = "Terminez la connexion dans votre navigateur. Vous reviendrez ici automatiquement.";
+"weblogin.codex_oauth_exchanging" = "Finalisation de la connexion…";
+"weblogin.codex_oauth_failed" = "Échec de la connexion. Veuillez réessayer.";
+"weblogin.codex_oauth_timeout" = "Délai de connexion dépassé. Veuillez réessayer.";
+"weblogin.codex_oauth_port_busy" = "Le port local 1455/1457 est occupé ; le rappel de connexion ne peut pas être reçu. Fermez l'application concernée et réessayez.";
+"weblogin.codex_oauth_reopen_browser" = "Rouvrir le navigateur";
+"weblogin.copy_link" = "Copier le lien de connexion";
+"weblogin.link_copied" = "Copié";
+"weblogin.copy_link_hint" = "Pour un autre compte, ouvrez le lien dans un autre navigateur ou une fenêtre privée.";
+"weblogin.codex_oauth_retry" = "Réessayer";
+"weblogin.claude_oauth_port_busy" = "Impossible de démarrer le serveur de rappel de connexion local. Veuillez réessayer dans un instant.";
+"weblogin.claude_oauth_manual_hint" = "Pas de retour automatique ?";
+"weblogin.claude_oauth_manual_prompt" = "Collez le lien depuis la barre d'adresse de votre navigateur (commence par http://localhost)";
+"weblogin.claude_oauth_manual_submit" = "Se connecter avec ce lien";
+"weblogin.claude_oauth_manual_invalid" = "Aucun code d'autorisation trouvé. Copiez le lien complet depuis la barre d'adresse et réessayez.";
+
+/* MARK: - CLI Account Sync */
+"cli_sync.title" = "CLI Account";
+"cli_sync.hint" = "Uses the account Claude Code is already signed in to on this Mac. Nothing to paste, and the token stays in your keychain.";
+"cli_sync.status_synced" = "Synchronisé";
+"cli_sync.status_syncing" = "Syncing";
+"cli_sync.status_available" = "Non synchronisé";
+"cli_sync.status_unavailable" = "Introuvable";
+"cli_sync.status_available_detail" = "Claude Code détecté sur ce Mac";
+"cli_sync.status_unavailable_detail" = "Connectez-vous avec la commande claude, puis réessayez";
+"cli_sync.status_failed" = "Échec de la synchronisation";
+"cli_sync.last_synced" = "Dernière synchronisation il y a %@";
+"cli_sync.access_token" = "Access Token";
+"cli_sync.subscription" = "Subscription";
+"cli_sync.scopes" = "Scopes";
+"cli_sync.resync" = "Resynchroniser";
+"cli_sync.remove" = "Remove";
+"cli_sync.sync_now" = "Sync from Claude Code";
+"cli_sync.refresh" = "Actualiser";
+"cli_sync.advanced_title" = "Credentials source";
+"cli_sync.keychain_entry" = "Élément du trousseau";
+"cli_sync.automatic" = "Automatique (par défaut)";
+"cli_sync.advanced_hint" = "Leave this on Automatic unless you use several CLAUDE_CONFIG_DIRs and want to pin one of them.";
+"cli_sync.error_no_credentials" = "Impossible de lire la session Claude Code. Connectez-vous avec la commande claude, puis réessayez.";
+"cli_sync.error_no_refresh_token" = "La session Claude Code est incomplète. Reconnectez-vous avec la commande claude.";
+"cli_sync.default_account_name" = "Claude Code";
+
+/* MARK: - Credentials Navigation */
+"credentials_nav.section_credentials" = "CREDENTIALS";
+"credentials_nav.section_tools" = "TOOLS";
+"credentials_nav.claude_ai" = "Claude";
+"credentials_nav.codex" = "Codex";
+"credentials_nav.diagnostics" = "Diagnostics";
+"credentials_nav.connected" = "Connected";
+"credentials_nav.not_connected" = "Not Connected";
+"credentials_nav.cli_pane_title" = "CLI Account";
+"credentials_nav.cli_pane_subtitle" = "Sync the account Claude Code is signed in to";
+"credentials_nav.claude_pane_title" = "Claude";
+"credentials_nav.claude_pane_subtitle" = "Le compte dont l'usage est affiché";
+"credentials_nav.codex_pane_title" = "Codex Usage";
+"credentials_nav.codex_pane_subtitle" = "Track your Codex usage and limits";
+"credentials_nav.diagnostics_subtitle" = "Check credentials and API connectivity";
+"icon_style.monochrome_toggle_hint" = "Uses adaptive color that matches the menu bar, instead of the green, orange and red status colors.";
+
+/* MARK: - API Console */
+"credentials_nav.api_console" = "API Console";
+"api_console.pane_title" = "API Billing";
+"api_console.pane_subtitle" = "Monitor API usage and spending";
+"api_console.configuration" = "Configuration";
+"api_console.step_enter_key" = "Enter Key";
+"api_console.step_select_org" = "Organization";
+"api_console.step_confirm" = "Confirm";
+"api_console.sign_in_hint" = "Sign in to the Anthropic Console, then copy your session key from it.";
+"api_console.open_console" = "Ouvrir Anthropic Console";
+"api_console.row_hint" = "Le coût de votre usage de l'API";
+"api_console.or" = "OR";
+"api_console.manual_key_title" = "API Session Key";
+"api_console.manual_key_hint" = "Collez votre clé de session de console.anthropic.com";
+"api_console.fetch_organizations" = "Fetch Organizations";
+"api_console.select_org_hint" = "Choisissez l'organisation à suivre.";
+"api_console.organization" = "Organization";
+"api_console.back" = "Back";
+"api_console.connect" = "Connecter";
+"api_console.current_period" = "Billing Period";
+"api_console.current_spend" = "Dépenses en cours";
+"api_console.prepaid_credits" = "Crédits prépayés";
+"api_console.error_invalid_key" = "Cette clé a été refusée. Copiez-en une nouvelle depuis console.anthropic.com et réessayez.";
+"api_console.error_no_organizations" = "Cette clé est valide mais ne voit aucune organisation.";
+"api_console.about_title" = "About API Billing";
+"api_console.about_point_1" = "Shows pay as you go spend and prepaid credits, which subscription limits do not cover.";
+"api_console.about_point_2" = "Independent of the other login methods, so it can be connected on its own.";
+"api_console.about_point_3" = "Console session keys expire, so expect to paste a new one occasionally.";
+
+/* MARK: - Claude.ai pane */
+"claude_ai_pane.sign_in" = "Sign in to Claude.ai";
+"claude_ai_pane.sign_in_hint" = "Sign in to extract your session key automatically.";
+"claude_ai_pane.manual_key_hint" = "Collez votre cookie sessionKey de claude.ai";
+"claude_ai_pane.test_connection" = "Test Connection";
+"claude_ai_pane.error_invalid_key" = "Cette clé de session a été refusée. Copiez-en une nouvelle depuis claude.ai et réessayez.";
+
+/* MARK: - Claude account */
+"claude_account.use_another" = "Utiliser un autre compte";
+"claude_account.cli_available_hint" = "Utilise la session %@ déjà ouverte sur ce Mac.";
+"claude_account.source_cli" = "Connexion %@";
+"claude_account.source_browser" = "Connexion navigateur";
+"claude_account.browser" = "Navigateur";
+"claude_account.sign_in_again" = "Session expirée, ajoutez-le à nouveau";
+"claude_account.expired" = "%@ expirée, ajoutez-la à nouveau";
+"claude_account.local_added" = "Connexion %@ (ajoutée)";
+"claude_account.local_resync" = "Resynchroniser la connexion %@";
+"claude_account.local_missing" = "Connexion %@ (introuvable)";
+"claude_account.sign_in_claude" = "Se connecter à Claude";
+"claude_account.sign_in_codex" = "Se connecter à Codex";
+"claude_account.log_out" = "Se déconnecter";
+"claude_account.log_out_hint" = "Déconnecte uniquement cette app. %@ reste connecté.";
+"claude_account.advanced" = "Avancé";
+
+/* MARK: - CLI Account extras */
+"cli_sync.account_details" = "Account Details";
+"cli_sync.account_details_subtitle" = "Your synced CLI credentials";
+"cli_sync.configuration" = "Configuration";
+"cli_sync.ready_hint" = "Claude Code is signed in on this Mac. Sync it to use that account here, with nothing to paste.";
+"cli_sync.not_found_hint" = "No Claude Code credentials were found. Sign in with the claude command in Terminal, then refresh.";
+"cli_sync.about_title" = "About CLI Account Sync";
+"cli_sync.about_point_1" = "Reuses the login Claude Code already holds, so there is no key to paste.";
+"cli_sync.about_point_2" = "The token stays in your keychain and is re-read on every refresh.";
+"cli_sync.about_point_3" = "Removing the sync here leaves your Claude Code login untouched.";
+"account.switch_to" = "Utiliser";
+"cli_sync.advanced_subtitle" = "Pin this app to a specific Claude Code keychain entry (multi account setups).";
+"claude_ai_pane.accounts_subtitle" = "Your claude.ai logins";
+"api_console.current_period_subtitle" = "Spend so far this billing period";
+
+// MARK: - History tab
+"history.api_billing" = "Facturation API";
+"history.range.7d" = "7 jours";
+"history.range.30d" = "30 jours";
+
+/* Insights */
+"settings.tab.insights" = "Analyse";
+"insights.usage" = "Utilisation";
+"insights.sessions" = "Sessions";
+"insights.waste" = "Gaspillage";
+"insights.today" = "Aujourd'hui";
+"insights.limits" = "Limites de Claude";
+"insights.highest" = "Maximum";
+"insights.reading" = "Lecture de vos sessions...";
+"insights.no_usage" = "Aucune session sur cette période";
+"insights.tokens" = "%@ tokens";
+"insights.about_tokens" = "environ %@ tokens";
+"insights.price_hint" = "Ce que cela coûterait aux tarifs de l'API. Votre abonnement n'est pas facturé ainsi.";
+"insights.activity" = "Activité en tokens";
+"insights.daily" = "Par jour";
+"insights.weekly" = "Par semaine";
+"insights.last_year" = "tokens sur un an";
+"insights.week_of" = "Semaine du %@";
+"insights.activity_less" = "Moins";
+"insights.activity_more" = "Plus";
+"insights.project" = "Projet";
+"insights.all_projects" = "Tous les projets";
+"insights.branch" = "Branche";
+"insights.model" = "Modèle";
+"insights.no_branches" = "Aucune branche sur cette période";
+"insights.show_all" = "Tout afficher (%d)";
+"insights.show_less" = "Afficher moins";
+"insights.search_sessions" = "Rechercher";
+"insights.clear_search" = "Effacer la recherche";
+"insights.no_results" = "Aucune session trouvée";
+"insights.most_expensive" = "Les plus chères";
+"insights.newest" = "Les plus récentes";
+"insights.untitled" = "Session sans titre";
+"insights.subagents" = "Dont sous-agents";
+"insights.input" = "Entrée";
+"insights.output" = "Sortie";
+"insights.cache_read" = "Lecture du cache";
+"insights.cache_write" = "Écriture du cache";
+"insights.replies" = "Réponses";
+"insights.started" = "Début";
+"insights.from_cache" = "Depuis le cache";
+"insights.home_folder" = "Dossier de départ";
+"insights.days90" = "90 jours";
+"insights.daily_average" = "Moyenne par jour";
+"insights.kind" = "Travail";
+"insights.tools" = "Outils";
+"insights.commands" = "Commandes";
+"insights.changes" = "Ce qui a changé";
+"insights.compared_days" = "Par rapport aux %d jours précédents.";
+"insights.compared_yesterday" = "Par rapport à hier à la même heure.";
+"insights.busy_hours" = "Heures les plus actives";
+"insights.work" = "Déroulement du travail";
+"insights.prompts" = "Prompts";
+"insights.first_try" = "Du premier coup";
+"insights.first_try.help" = "Prompts avec modifications où aucun fichier n'a été repris après une vérification.";
+"insights.first_edit" = "Avant 1re modif.";
+"insights.first_edit.help" = "Du premier prompt d'une session au premier fichier modifié, la moitié des sessions vont plus vite.";
+"insights.per_commit" = "Par commit";
+"insights.per_commit.help" = "Toute l'utilisation divisée par les %d commits de ces sessions.";
+"insights.most_edited" = "Fichiers les plus modifiés";
+"insights.file_edits" = "%1$d modifs · %2$d sessions";
+"insights.active_days" = "%d jours actifs";
+"insights.streak" = "%d d'affilée";
+"insights.kind.chat" = "Discussion";
+"insights.kind.coding" = "Code";
+"insights.kind.feature" = "Nouvelles fonctions";
+"insights.kind.debugging" = "Débogage";
+"insights.kind.refactoring" = "Refactorisation";
+"insights.kind.testing" = "Tests";
+"insights.kind.git" = "Git";
+"insights.kind.build" = "Build et déploiement";
+"insights.kind.research" = "Recherche";
+"insights.kind.planning" = "Planification";
+"insights.kind.delegation" = "Avec sous-agents";
+"insights.kind.ideas" = "Idées";
+"insights.no_waste" = "Aucun gaspillage visible";
+"insights.more" = "%d de plus";
+"insights.copy_command" = "Copier la commande";
+"insights.copy_prompt" = "Copier le prompt";
+"insights.waste.rereads" = "Fichiers lus deux fois";
+"insights.waste.rereads.detail" = "Relus dans la même session sans aucun changement.";
+"insights.waste.generatedFolders" = "Dossiers générés lus";
+"insights.waste.generatedFolders.detail" = "Fichiers de build et paquets, pas votre propre code.";
+"insights.waste.unusedServers" = "Serveurs MCP inutilisés";
+"insights.waste.unusedServers.detail" = "Chargés dans chaque session, jamais appelés.";
+"insights.waste.unusedSkills" = "Skills inutilisés";
+"insights.waste.unusedSkills.detail" = "Listés dans chaque session, jamais utilisés.";
+"insights.waste.unusedAgents" = "Agents inutilisés";
+"insights.waste.unusedAgents.detail" = "Listés dans chaque session, jamais utilisés.";
+"insights.waste.longInstructions" = "CLAUDE.md trop long";
+"insights.waste.longInstructions.detail" = "Chargé dans chaque session du projet.";
+"insights.results" = "Résultats";
+"insights.month" = "Ce mois-ci";
+"insights.compared_month" = "Par rapport au mois dernier, jusqu'au même jour.";
+"insights.agents" = "Sous-agents";
+"insights.agent_without_type" = "Sans type";
+"insights.none_in_period" = "Aucun sur cette période";
+"insights.skills" = "Skills";
+"insights.token_cost" = "Coût des tokens";
+"insights.flow" = "Du modèle au projet";
+"insights.by_provider" = "Par fournisseur";
+"insights.by_model" = "Par modèle";
+"insights.other" = "Autres";
+"insights.most_tokens" = "Le plus de tokens";
+"insights.most_prompts" = "Le plus de prompts";
+"insights.duration" = "Durée";
+"insights.usual" = "vs. d'habitude";
+"insights.usual.help" = "Par rapport à la session médiane de la période.";
+"insights.top_prompts" = "Prompts les plus chers";
+"insights.redone" = "Refait";
+"insights.redone.help" = "Dépensé pour modifier à nouveau un fichier après une vérification.";
+"insights.per_prompt" = "Par prompt";
+"insights.grade.help" = "Le premier coup compte le plus, puis le cache, puis le peu de travail refait.";
+"insights.notes" = "Bon à savoir";
+"insights.outcomes" = "Ce que le travail est devenu";
+"insights.outcome.main" = "Sur la branche principale";
+"insights.outcome.main.help" = "Un fichier modifié ici a ensuite été commité sur la branche principale.";
+"insights.outcome.branch" = "Sur une autre branche";
+"insights.outcome.branch.help" = "Commité, mais pas encore sur la branche principale.";
+"insights.outcome.uncommitted" = "Non commité";
+"insights.outcome.uncommitted.help" = "Aucun des fichiers modifiés ici n'a été commité depuis.";
+"insights.outcome.reverted" = "Annulé";
+"insights.outcome.reverted.help" = "Commité, puis annulé avec git revert.";
+"insights.outcome.noEdits" = "Rien modifié";
+"insights.outcome.noEdits.help" = "Questions, recherches et commandes.";
+"insights.outcome.noGit" = "Hors de Git";
+"insights.outcome.noGit.help" = "Les fichiers modifiés ne sont dans aucun dépôt git.";
+"insights.session_count_one" = "1 session";
+"insights.session_count" = "%d sessions";
+"insights.one_prompt" = "Le prompt %1$d a coûté %2$@ à lui seul, %3$@ de la session.";
+"insights.rereading" = "%1$@ (%2$@) ont servi à relire la conversation à chaque réponse. Une nouvelle session repart de zéro.";
+"insights.note.today" = "Aujourd'hui, c'est %1$@ un jour habituel (%2$@).";
+"insights.note.session" = "Une seule session représente %2$@ du total : %1$@";
+"insights.note.cache" = "Seulement %@ venait du cache. Les longues pauses et les instructions modifiées le vident.";
+"insights.note.again" = "Après %@ des prompts avec modifications, un fichier a dû être repris.";
+"insights.note.simple" = "Discussion, Git et recherche sur les grands modèles ont coûté %1$@. Avec %3$@, les mêmes tokens coûtent %2$@.";
+"insights.waste.unusedCommands" = "Commandes inutilisées";
+"insights.waste.unusedCommands.detail" = "Listées dans chaque session, jamais utilisées.";
+"insights.waste.fullContext" = "Conversations très longues";
+"insights.waste.fullContext.detail" = "Réponses qui ont relu plus de 200K tokens. Utilisez /⁠clear pour une nouvelle tâche, ou /⁠compact.";
+"insights.waste.longBreaks" = "Reprises après une longue pause";
+"insights.waste.longBreaks.detail" = "Après une heure, le cache est vide et toute la conversation est repayée. Utilisez /⁠compact avant de partir.";
+"insights.waste.longPrompts" = "Au-delà du tarif long contexte";
+"insights.waste.longPrompts.detail" = "Envoyer autant d'un coup coûte plus cher par token. Une conversation plus courte reste en dessous.";
+
+/* Service status and live sessions */
+"service_status.title" = "État du service";
+"service_status.slow" = "%@ est lent";
+"service_status.down" = "%@ est en panne";
+"service_status.since" = "depuis %@";
+"live_sessions.title" = "Sessions en cours";
+"live_sessions.limits_tab" = "Limites";
+"live_sessions.working" = "En cours";
+"live_sessions.waiting" = "Vous attend";
+"live_sessions.idle" = "Inactif";
+"live_sessions.minutes" = "%d min";
+"live_sessions.hours" = "%d h";
+"live_sessions.days" = "%d j";
+
+/* Desktop widgets and the share card */
+"widget.empty" = "Ouvrez TokenWatch";
+"widget.credits_left" = "Crédits restants";
+"widget.over_pace" = "%d%% au-dessus du rythme";
+"widget.under_pace" = "%d%% sous le rythme";
+"widget.on_pace" = "Dans le rythme";
+"share.title" = "Partager en image";
+"share.tokens" = "tokens";
+"share.cost" = "%@ aux tarifs de l’API";
+"share.prompts" = "%@ prompts";
+"share.streak" = "%d jours d’affilée";
+"share.models" = "Modèles";
+"share.cost_option" = "Coût";
+"share.dark" = "Sombre";
+"share.copy" = "Copier l’image";
+"share.copied" = "Copié";
+"share.save" = "Enregistrer…";
+"share.close" = "Fermer";
+
+/* Usage in the panel, and the logins the welcome window finds */
+"panel_usage.title" = "Coût et cache";
+"panel_usage.all" = "Tous";
+"panel_usage.yesterday" = "Hier";
+"panel_usage.cache" = "Cache";
+"panel_usage.cache_hint" = "Tant qu'une session est chaude, le prochain message coûte peu. Une fois froide, toute la conversation est relue au plein tarif.";
+"panel_usage.warm" = "Chaud jusqu'à %@";
+"panel_usage.cold" = "Froid, relit %@";
+"panel_usage.from_cache" = "%@ depuis le cache";
+"welcome.found" = "%d trouvés sur ce Mac";
+"welcome.signed_in_with" = "Connecté avec %@";
+"welcome.track" = "Suivre %d comptes";
+"welcome.track_one" = "Suivre 1 compte";
+"welcome.track_none" = "Choisir un compte";
+"tools.title" = "Autres outils";
+"tools.hint" = "Utilise la connexion que chaque app a déjà sur ce Mac.";
+"tools.signed_in" = "Connecté sur ce Mac";
+"tools.not_signed_in" = "Non connecté sur ce Mac";
+"tools.expired" = "Session expirée, ouvrez %@ pour la renouveler";
+"tools.unavailable" = "Impossible de charger l'utilisation";
+"tools.no_limits" = "Ce forfait n'a pas de limite à afficher";
+"tools.included" = "Usage inclus";
+"tools.daily" = "%@ par jour";
+"tools.premium" = "Requêtes premium";
+"provider.show" = "Afficher %@";
+"provider.updated" = "Mis à jour : %@";
+"provider.off" = "Désactivé";
+"provider.active" = "Actifs";
+"provider.inactive" = "Inactifs";
+"provider.not_signed_in" = "Non connecté";
+"provider.account_count" = "%d comptes";
+"provider.last_one" = "L'un d'eux doit rester activé.";
+"provider.smart_hint" = "La barre des menus montre les limites entamées, le panneau les montre toutes.";
+"provider.auto_limits" = "Afficher les limites automatiquement";

@@ -1,0 +1,8 @@
+/* The features pages, on top of site.css */
+.hero{padding-bottom:0}
+.part{margin-top:72px;padding-top:40px;border-top:1px solid var(--line);font-size:20px;text-align:center}
+section.feature{margin-top:56px}.part+section.feature{margin-top:32px}
+h3{font-size:16px;font-weight:600}.what{font-weight:500}.doc{margin-top:2px;color:var(--soft)}
+.stage{margin-top:20px;padding:32px 20px}
+.source{margin-top:72px;color:var(--soft);font-size:13px;text-align:center;text-wrap:balance}
+@media(max-width:560px){.stage{padding:20px 10px}}

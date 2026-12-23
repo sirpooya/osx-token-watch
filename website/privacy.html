@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Privacy Policy | TokenWatch</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="css/custom.css" rel="stylesheet">
+</head>
+<body class="font-sans antialiased bg-gray-50">
+
+  <div class="container mx-auto px-6 py-12 max-w-4xl">
+    <div class="mb-8 text-center">
+      <a href="index.html" id="home-link" class="inline-flex items-center text-gray-900 hover:text-gray-500 transition-colors mb-6">
+        <svg class="w-5 h-5 me-2 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        <span data-i18n="privacy.back">Back to Home</span>
+      </a>
+      <h1 class="text-3xl font-bold text-gray-800" data-i18n="privacy.title">Privacy Policy</h1>
+    </div>
+
+    <div class="flex justify-center mb-8 border-b border-gray-300 flex-wrap">
+      <button onclick="switchLanguage('en')" data-lang="en" class="lang-btn px-4 py-3 font-medium border-b-2 text-sm">English</button>
+      <button onclick="switchLanguage('ja')" data-lang="ja" class="lang-btn px-4 py-3 font-medium border-b-2 text-sm">日本語</button>
+      <button onclick="switchLanguage('zh-CN')" data-lang="zh-CN" class="lang-btn px-4 py-3 font-medium border-b-2 text-sm">简体中文</button>
+      <button onclick="switchLanguage('zh-TW')" data-lang="zh-TW" class="lang-btn px-4 py-3 font-medium border-b-2 text-sm">繁體中文</button>
+      <button onclick="switchLanguage('fa')" data-lang="fa" class="lang-btn px-4 py-3 font-medium border-b-2 text-sm">فارسی</button>
+    </div>
+
+    <div class="space-y-8">
+      <section class="bg-blue-50 border-s-4 border-blue-500 p-6 rounded">
+        <h2 class="text-2xl font-bold text-blue-900 mb-3" data-i18n="privacy.core.title">Core Principle</h2>
+        <p class="text-lg font-semibold text-blue-800" data-i18n="privacy.core.main">
+          We do not collect any user data.
+        </p>
+        <p class="text-blue-700 mt-2" data-i18n="privacy.core.desc">
+          TokenWatch runs entirely on your Mac, and all data stays there.
+        </p>
+      </section>
+
+      <section class="bg-white p-6 rounded-lg shadow-sm">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4" data-i18n="privacy.storage.title">Data Storage</h2>
+
+        <h3 class="text-lg font-medium text-gray-700 mb-2" data-i18n="privacy.storage.local.title">Local Storage</h3>
+        <ul class="list-disc list-inside text-gray-600 space-y-2 mb-4">
+          <li data-i18n="privacy.storage.local.item1">Usage percentages: stored on your Mac after being fetched from each service</li>
+          <li data-i18n="privacy.storage.local.item2">App settings: stored in the user preferences on this Mac</li>
+          <li data-i18n="privacy.storage.local.item3">No data is sent to any other server</li>
+        </ul>
+
+        <h3 class="text-lg font-medium text-gray-700 mb-2" data-i18n="privacy.storage.keychain.title">Keychain Encryption</h3>
+        <ul class="list-disc list-inside text-gray-600 space-y-2">
+          <li data-i18n="privacy.storage.keychain.item1">Login details: encrypted in the macOS Keychain</li>
+          <li data-i18n="privacy.storage.keychain.item2">Encryption: AES-256 with hardware protection (T2 or Secure Enclave)</li>
+          <li data-i18n="privacy.storage.keychain.item3">Access: macOS keeps other apps from reading it</li>
+        </ul>
+      </section>
+
+      <section class="bg-white p-6 rounded-lg shadow-sm">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4" data-i18n="privacy.network.title">Network Requests</h2>
+
+        <h3 class="text-lg font-medium text-gray-700 mb-2" data-i18n="privacy.network.api.title">Contact with the Services</h3>
+        <ul class="list-disc list-inside text-gray-600 space-y-2">
+          <li data-i18n="privacy.network.api.item1">Purpose: fetch how much is used and how much is left</li>
+          <li data-i18n="privacy.network.api.item2">Frequency: as set in the settings, every 3 to 15 minutes in adaptive mode</li>
+          <li data-i18n="privacy.network.api.item3">Content: only your login details, nothing else</li>
+          <li data-i18n="privacy.network.api.item5">Cursor, Gemini and GitHub Copilot: only for a tool you switch on, the app also contacts cursor.com, Google (cloudcode-pa.googleapis.com, daily-cloudcode-pa.googleapis.com, oauth2.googleapis.com) or api.github.com. It uses the login already on your Mac and does not store it</li>
+          <li data-i18n="privacy.network.api.item4">Service status: every 5 minutes the app also reads the public status pages of Claude and OpenAI. Nothing about you is sent, and you can turn it off</li>
+        </ul>
+      </section>
+
+      <section class="bg-white p-6 rounded-lg shadow-sm">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4" data-i18n="privacy.tracking.title">No Tracking, No Analytics</h2>
+        <ul class="text-gray-600 space-y-2">
+          <li><svg class="inline-block align-[-4px] w-5 h-5 me-1.5 text-gray-400" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M14.395 9.595L9.603 14.387" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.397 14.39L9.601 9.593" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.334 2.75L7.665 2.75C4.644 2.75 2.75 4.889 2.75 7.916L2.75 16.084C2.75 19.111 4.635 21.25 7.665 21.25L16.333 21.25C19.364 21.25 21.25 19.111 21.25 16.084L21.25 7.916C21.25 4.889 19.364 2.75 16.334 2.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span data-i18n="privacy.tracking.item1">No Google Analytics</span></li>
+          <li><svg class="inline-block align-[-4px] w-5 h-5 me-1.5 text-gray-400" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M14.395 9.595L9.603 14.387" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.397 14.39L9.601 9.593" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.334 2.75L7.665 2.75C4.644 2.75 2.75 4.889 2.75 7.916L2.75 16.084C2.75 19.111 4.635 21.25 7.665 21.25L16.333 21.25C19.364 21.25 21.25 19.111 21.25 16.084L21.25 7.916C21.25 4.889 19.364 2.75 16.334 2.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span data-i18n="privacy.tracking.item2">No other analytics tools</span></li>
+          <li><svg class="inline-block align-[-4px] w-5 h-5 me-1.5 text-gray-400" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M14.395 9.595L9.603 14.387" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.397 14.39L9.601 9.593" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.334 2.75L7.665 2.75C4.644 2.75 2.75 4.889 2.75 7.916L2.75 16.084C2.75 19.111 4.635 21.25 7.665 21.25L16.333 21.25C19.364 21.25 21.25 19.111 21.25 16.084L21.25 7.916C21.25 4.889 19.364 2.75 16.334 2.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span data-i18n="privacy.tracking.item3">No ad tracking</span></li>
+          <li><svg class="inline-block align-[-4px] w-5 h-5 me-1.5 text-gray-400" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M14.395 9.595L9.603 14.387" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.397 14.39L9.601 9.593" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.334 2.75L7.665 2.75C4.644 2.75 2.75 4.889 2.75 7.916L2.75 16.084C2.75 19.111 4.635 21.25 7.665 21.25L16.333 21.25C19.364 21.25 21.25 19.111 21.25 16.084L21.25 7.916C21.25 4.889 19.364 2.75 16.334 2.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span data-i18n="privacy.tracking.item4">No advertising or analytics SDKs</span></li>
+          <li><svg class="inline-block align-[-4px] w-5 h-5 me-1.5 text-green-600" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M21 12C21 7.029 16.971 3 12 3 7.029 3 3 7.029 3 12 3 16.97 7.029 21 12 21 16.971 21 21 16.97 21 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.535 12L10.845 14.309 15.463 9.691" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span data-i18n="privacy.tracking.item5">Completely zero tracking</span></li>
+        </ul>
+      </section>
+
+      <section class="bg-white p-6 rounded-lg shadow-sm">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4" data-i18n="privacy.opensource.title">Open Source Transparency</h2>
+        <ul class="list-disc list-inside text-gray-600 space-y-2">
+          <li data-i18n="privacy.opensource.item1">Source Code: <a href="https://github.com/sirpooya/osx-token-watch" class="text-gray-900 underline">GitHub Repository</a></li>
+          <li data-i18n="privacy.opensource.item2">License: MIT License</li>
+          <li data-i18n="privacy.opensource.item3">Audit: Anyone can review and audit the code</li>
+          <li data-i18n="privacy.opensource.item4">No Obfuscation: Fully transparent, no hidden features</li>
+        </ul>
+      </section>
+
+      <section class="bg-white p-6 rounded-lg shadow-sm">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4" data-i18n="privacy.security.title">Data Security</h2>
+        <ul class="text-gray-600 space-y-2">
+          <li><svg class="inline-block align-[-4px] w-5 h-5 me-1.5 text-green-600" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M21 12C21 7.029 16.971 3 12 3 7.029 3 3 7.029 3 12 3 16.97 7.029 21 12 21 16.971 21 21 16.97 21 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.535 12L10.845 14.309 15.463 9.691" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span data-i18n="privacy.security.item1">Reads the logins of Claude Code, Codex and the other tools you switch on from this Mac, which is why the app runs outside the App Sandbox</span></li>
+          <li><svg class="inline-block align-[-4px] w-5 h-5 me-1.5 text-green-600" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M21 12C21 7.029 16.971 3 12 3 7.029 3 3 7.029 3 12 3 16.97 7.029 21 12 21 16.971 21 21 16.97 21 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.535 12L10.845 14.309 15.463 9.691" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span data-i18n="privacy.security.item2">Hardware-level Keychain encryption for sensitive information</span></li>
+          <li><svg class="inline-block align-[-4px] w-5 h-5 me-1.5 text-green-600" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M21 12C21 7.029 16.971 3 12 3 7.029 3 3 7.029 3 12 3 16.97 7.029 21 12 21 16.971 21 21 16.97 21 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.535 12L10.845 14.309 15.463 9.691" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span data-i18n="privacy.security.item3">Asks macOS for no extra permissions</span></li>
+          <li><svg class="inline-block align-[-4px] w-5 h-5 me-1.5 text-green-600" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g id="Shape"><path d="M21 12C21 7.029 16.971 3 12 3 7.029 3 3 7.029 3 12 3 16.97 7.029 21 12 21 16.971 21 21 16.97 21 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.535 12L10.845 14.309 15.463 9.691" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span data-i18n="privacy.security.item4">Claude Code and Codex session logs are read only for Insights, the widgets and the list of live sessions, and only on this Mac</span></li>
+        </ul>
+      </section>
+
+      <section class="bg-white p-6 rounded-lg shadow-sm">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4" data-i18n="privacy.rights.title">Your Rights</h2>
+        <ul class="list-disc list-inside text-gray-600 space-y-2">
+          <li data-i18n="privacy.rights.item1">Delete app and data anytime</li>
+          <li data-i18n="privacy.rights.item2">View/delete credentials via "Keychain Access" app</li>
+          <li data-i18n="privacy.rights.item3">No data residue concerns - all data stored locally only</li>
+        </ul>
+      </section>
+
+      <section class="bg-white p-6 rounded-lg shadow-sm">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4" data-i18n="privacy.changes.title">Policy Changes</h2>
+        <p class="text-gray-600" data-i18n="privacy.changes.desc">
+          If this policy changes, the new version will be posted here.
+        </p>
+      </section>
+
+      <section class="bg-white p-6 rounded-lg shadow-sm">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4" data-i18n="privacy.contact.title">Contact Us</h2>
+        <p class="text-gray-600" data-i18n="privacy.contact.desc">
+          If you have any privacy-related questions, please contact us via:
+        </p>
+        <ul class="list-disc list-inside text-gray-600 mt-2 space-y-1">
+          <li>GitHub Issues: <a href="https://github.com/sirpooya/osx-token-watch/issues" class="text-gray-900 underline">sirpooya/osx-token-watch/issues</a></li>
+        </ul>
+      </section>
+
+      <p class="text-center text-sm text-gray-500 mt-8" data-i18n="privacy.updated">Last Updated: December 24, 2026</p>
+    </div>
+  </div>
+
+  <script src="js/translations-privacy.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

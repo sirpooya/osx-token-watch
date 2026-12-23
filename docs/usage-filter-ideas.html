@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شش مدل برای جدا دیدن Claude و Codex</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#1d1d1f;--soft:#6e6e73;--fill:#f5f5f7;--claude:#e07a55;--codex:#2f88ff;--g:#808080}
+body{background:#fff;color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"SF Pro Text",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1120px;margin:auto;padding:56px 20px 80px}
+h1{font-size:28px;line-height:1.4;font-weight:600}h1+p{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:44px 24px;margin-top:36px}
+h2{font-size:17px;font-weight:600}h2 small{font-size:12px;font-weight:500;background:var(--ink);color:#fff;border-radius:99px;padding:3px 10px;margin-inline-start:8px;vertical-align:2px}
+section>p{color:var(--soft);font-size:14px;min-height:72px}
+.stage{direction:ltr;text-align:left;background:var(--fill);border-radius:16px;padding:20px;display:flex;justify-content:center;min-height:432px;align-items:flex-start;margin-top:10px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
+:focus-visible{outline:2px solid #007aff;outline-offset:2px}
+.panel{width:290px;background:#fff;border-radius:16px;padding:14px 16px 16px;box-shadow:0 12px 36px rgba(0,0,0,.13);font-size:12px;line-height:15px;font-variant-numeric:tabular-nums;overflow:hidden}
+.row{display:flex;align-items:center;gap:8px}.sp{margin-left:auto}
+.seg{display:inline-flex;background:rgba(0,0,0,.07);border-radius:99px;padding:3px}
+.seg button{line-height:20px;padding:0 10px;border-radius:99px;color:var(--g);font-weight:500;white-space:nowrap}
+.seg .on{background:#fff;color:var(--ink);box-shadow:0 .5px 2px rgba(0,0,0,.18)}
+.seg.wide{display:flex;margin-top:12px}.seg.wide button{flex:1;text-align:center}
+.seg i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff9500;margin-left:4px;vertical-align:1px}
+.sum{margin-top:16px;align-items:baseline;gap:6px;white-space:nowrap}.sum strong{font:600 24px/28px ui-rounded,-apple-system,sans-serif}.sum span{color:var(--g)}
+select{font:inherit;font-size:13px;color:var(--g);border:0;background:none;cursor:pointer;padding:3px 4px;border-radius:7px;text-align:right}select:hover{background:rgba(0,0,0,.06)}
+.chart{display:flex;align-items:flex-end;height:74px;margin-top:12px}
+.chart div{flex:1;text-align:center;color:var(--g);font-size:10px}.chart div:last-child{color:var(--ink)}
+.chart b{display:block;width:24px;margin:0 auto 4px;border-radius:4px 4px 0 0;overflow:hidden;opacity:.35}.chart div:last-child b{opacity:1}
+.chart u{display:block;transition:height .2s}
+.br{margin-top:12px}.br+.br{margin-top:10px}.br p{display:flex;gap:6px;color:var(--g);padding:0 0 0 13px;margin-top:5px}.br p.h{color:var(--ink);font-weight:500;padding:0;margin:0}
+.dot{width:7px;height:7px;border-radius:50%;align-self:center;flex:none}
+.logos{display:flex;gap:6px;align-self:center}.logos img,.hd img{width:18px;height:18px;display:block}.logos button{transition:opacity .15s;padding:3px;border-radius:8px}.logos button:hover{background:rgba(0,0,0,.05)}.logos .no{opacity:.25}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.tiles button{border-radius:11px;padding:9px 11px;background:rgba(0,0,0,.04);transition:.15s}.tiles button:hover{background:rgba(0,0,0,.07)}
+.tiles .on{background:#fff;box-shadow:0 0 0 1.5px var(--c)}.tiles span{display:flex;gap:6px;color:var(--g)}.tiles b{display:block;font:600 17px/22px ui-rounded,-apple-system,sans-serif;margin-top:3px}
+.hd{margin:18px 0 12px}.hd b{font-size:13px;font-weight:600}.hd span{color:var(--g);font-size:13px;margin-left:-4px}
+.go{padding:3px 6px;border-radius:7px;color:var(--g);font-size:17px;line-height:16px}.go:hover{background:rgba(0,0,0,.06);color:var(--ink)}
+.lim{margin-top:12px}.lim p{display:flex;justify-content:space-between}.lim b{font-weight:500}.lim span{color:var(--g)}.tr{height:5px;border-radius:3px;background:rgba(0,0,0,.09);margin-top:5px;overflow:hidden}.tr i{display:block;height:100%;border-radius:3px}
+hr{border:0;border-top:1px solid rgba(0,0,0,.08);margin-top:16px}
+.in{animation:in .22s ease-out}@keyframes in{from{transform:translateX(24px);opacity:0}}
+</style>
+</head>
+<body><main>
+<h1>شش مدل برای جدا دیدن Claude و Codex</h1>
+<p>همه‌شون کار می‌کنن، روی پنل‌ها کلیک کن. عددها ساختگی‌ان.</p>
+<div class="grid" id="grid"></div>
+</main>
+<script>
+const M=b=>`<img src="../website/images/${b}-mark.svg" alt="${b}">`,NAME={claude:'Claude',codex:'Codex'},COL={claude:'var(--claude)',codex:'var(--codex)'};
+const DAYS=[['Thu',.7],['Fri',.9],['Sat',1.1],['Sun',.2],['Mon',.3],['Tue',.8],['Wed',.6]],PER={Today:1,Yesterday:1.33,'30 Days':21.4};
+const MOD={claude:[['Opus 5.6',24.72],['Sonnet 5.6',5.76]],codex:[['GPT-6.2 Sol',8.88]]},TOT={claude:30.48,codex:8.88},TOK={claude:34,codex:9.8};
+const IDEAS=[
+ ['menu','منو کنار Today','یه منوی All، Claude یا Codex کنار Today. خلوت‌ترین مدل، ولی هر بار دو تا کلیک می‌خواد.'],
+ ['tiles','دو تا کارت','هزینه‌ی هر سرویس روی کارت خودشه. روی کارت بزنی فقط همون رو می‌بینی، دوباره بزنی همه برمی‌گردن.','پیشنهاد من'],
+ ['logos','لوگوها','لوگوی هر دو کنار عدده. روی یکی بزنی، اون یکی کمرنگ میشه. کم‌جاترین مدل.'],
+ ['seg','ردیف دکمه','یه ردیف All، Claude و Codex زیر تب‌ها. از همه واضح‌تره، ولی دو ردیف دکمه روی هم میشه.'],
+ ['arrow','فلش از تب Limits','همون ایده‌ی خودت: فلش کنار اسم سرویس رو بزن تا بری تب Usage که فقط همون رو نشون میده.'],
+ ['page','صفحه‌ی جدا','روی فلش کنار هر سرویس بزن. یه صفحه با دکمه‌ی برگشت باز میشه: سقف‌ها و هزینه‌ی همون سرویس با هم.']];
+const money=n=>'$'+(n>=1000?Math.round(n).toLocaleString('en'):n.toFixed(2));
+const has=(s,p)=>!s.only||s.only===p,who=['claude','codex'];
+const sel=(k,list,v)=>`<select data-sel="${k}" aria-label="${k}">${list.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('')}</select>`;
+const tabs=(s,t)=>`<div class="row"><div class="seg">${['Limits','Usage','Sessions 5'].map((n,i)=>`<button data-tab="${n}" class="${n===t?'on':''}">${n}${i===2?'<i></i>':''}</button>`).join('')}</div></div>`;
+const chart=s=>{const v=d=>who.map(p=>has(s,p)?TOT[p]*d:0),m=Math.max(...DAYS.map(d=>v(d[1])[0]+v(d[1])[1]));return`<div class="chart">${DAYS.map(([n,d])=>{const[a,b]=v(d);return`<div><b><u style="height:${b/m*54}px;background:${COL.codex}"></u><u style="height:${a/m*54}px;background:${COL.claude}"></u></b>${n}</div>`}).join('')}</div>`};
+const sum=(s,extra='')=>{const k=PER[s.per],t=who.reduce((n,p)=>n+(has(s,p)?TOT[p]*k:0),0),o=who.reduce((n,p)=>n+(has(s,p)?TOK[p]*k:0),0);return`<div class="row sum"><strong>${money(t)}</strong><span>${Math.round(o)}M${s.id==='menu'||s.id==='arrow'||s.id==='logos'?'':' tokens'}</span><div class="row sp" style="gap:2px">${extra}${sel('per',Object.keys(PER).map(x=>[x,x]),s.per)}</div></div>`};
+const list=(s,head=true)=>who.filter(p=>has(s,p)).map(p=>`<div class="br">${head?`<p class="h"><i class="dot" style="background:${COL[p]}"></i>${NAME[p]}<span class="sp">${money(TOT[p]*PER[s.per])}</span></p>`:''}${MOD[p].map(([n,c])=>`<p${head?'':' style="padding:0"'}>${head?'':`<i class="dot" style="background:${COL[p]}"></i>`}<span>${n}</span><span class="sp">${money(c*PER[s.per])}</span></p>`).join('')}</div>`).join('');
+const LIM={claude:[['5-Hour Limit','1h 36m left',55,'#34c759'],['Weekly All Models','2d left',66,'#c084fc']],codex:[['5-Hour Limit','2h left',42,'#2dd4bf'],['Weekly All Models','3d left',58,'#60a5fa']]};
+const lims=p=>LIM[p].map(([n,t,v,c])=>`<div class="lim"><p><span><b style="color:#272727">${n}</b> · ${t}</span><span>${v}%</span></p><div class="tr"><i style="width:${v}%;background:${c}"></i></div></div>`).join('');
+const limits=()=>who.map((p,i)=>`${i?'<hr>':''}<div class="row hd">${M(p)}<b>${NAME[p]}</b><button class="go sp" data-go="${p}" aria-label="${NAME[p]}">›</button></div>${lims(p)}`).join('');
+const all=s=>sel('only',[['','All'],['claude','Claude'],['codex','Codex']],s.only);
+const draw=s=>{
+ if(s.page==='detail')return`<div class="in"><div class="row"><button class="go" data-back style="margin-left:-6px" aria-label="Back">‹</button>${`<span class="row hd" style="margin:0">${M(s.only)}<b>${NAME[s.only]}</b></span>`}</div>${lims(s.only)}<hr>${sum(s)}${chart(s)}${list(s,false)}</div>`;
+ if(s.tab==='Limits')return tabs(s,'Limits')+limits();
+ if(s.tab!=='Usage')return tabs(s,s.tab)+'<p style="color:#808080;padding:70px 0;text-align:center">Sessions</p>';
+ const t=tabs(s,'Usage');
+ return s.id==='tiles'?t+sum(s)+chart(s)+`<div class="tiles">${who.map(p=>`<button data-only="${p}" class="${s.only===p?'on':''}" style="--c:${COL[p]};opacity:${has(s,p)?1:.55}"><span><i class="dot" style="background:${COL[p]}"></i>${NAME[p]}</span><b>${money(TOT[p]*PER[s.per])}</b></button>`).join('')}</div>`+list(s,false)
+ :s.id==='logos'?t+sum(s,`<div class="logos">${who.map(p=>`<button data-only="${p}" class="${has(s,p)?'':'no'}">${M(p)}</button>`).join('')}</div>`)+chart(s)+list(s)
+ :s.id==='seg'?t+`<div class="seg wide">${[['','All'],['claude','Claude'],['codex','Codex']].map(([v,n])=>`<button data-set="${v}" class="${s.only===v?'on':''}">${n}</button>`).join('')}</div>`+sum(s)+chart(s)+list(s)
+ :t+sum(s,all(s))+chart(s)+list(s)};
+document.getElementById('grid').innerHTML=IDEAS.map(([id,h,p,b],i)=>`<section><h2>${(i+1).toLocaleString('fa')}. ${h}${b?`<small>${b}</small>`:''}</h2><p>${p}</p><div class="stage"><div class="panel" id="${id}"></div></div></section>`).join('');
+IDEAS.forEach(([id])=>{const el=document.getElementById(id),s={id,only:'',per:'Today',tab:id==='arrow'||id==='page'?'Limits':'Usage'},go=()=>el.innerHTML=draw(s);go();
+ el.onchange=e=>{s[e.target.dataset.sel]=e.target.value;go()};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('only'in d)s.only=s.only===d.only?'':d.only;if('set'in d)s.only=d.set;
+  if(d.tab){s.tab=d.tab;s.only=''}
+  if(d.go){s.only=d.go;id==='page'?s.page='detail':s.tab='Usage'}
+  if('back'in d){s.page='';s.only=''}go()}});
+</script></body></html>

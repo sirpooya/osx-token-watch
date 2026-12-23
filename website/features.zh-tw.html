@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenWatch 功能</title>
+<meta name="description" content="TokenWatch 功能：在選單列查看 Claude 與 Codex 的限制，以及用量花在哪裡。">
+<link rel="canonical" href="https://sirpooya.github.io/osx-token-watch/features.zh-tw.html">
+<link rel="alternate" hreflang="en" href="https://sirpooya.github.io/osx-token-watch/features.html">
+<link rel="alternate" hreflang="ja" href="https://sirpooya.github.io/osx-token-watch/features.ja.html">
+<link rel="alternate" hreflang="ko" href="https://sirpooya.github.io/osx-token-watch/features.ko.html">
+<link rel="alternate" hreflang="zh-CN" href="https://sirpooya.github.io/osx-token-watch/features.zh-cn.html">
+<link rel="alternate" hreflang="zh-TW" href="https://sirpooya.github.io/osx-token-watch/features.zh-tw.html">
+<link rel="alternate" hreflang="fa" href="https://sirpooya.github.io/osx-token-watch/features.fa.html">
+<link rel="alternate" hreflang="x-default" href="https://sirpooya.github.io/osx-token-watch/features.html">
+<link rel="icon" type="image/png" href="favicon.ico">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/windows.css">
+<link rel="stylesheet" href="css/features.css">
+</head>
+<body>
+<header>
+<a class="brand" href="index.zh-tw.html"><img src="images/icon.png" alt="">TokenWatch</a>
+<div class="site-nav">
+    <a href="features.zh-tw.html" aria-current="page">功能</a>
+    <details class="lang-menu">
+      <summary aria-label="語言">繁體中文<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 8.5L12 15.5 5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <nav>
+        <a href="features.html" onclick="localStorage.setItem('languageSelected', 'true')">English</a>
+        <a href="features.ja.html" onclick="localStorage.setItem('languageSelected', 'true')">日本語</a>
+        <a href="features.ko.html" onclick="localStorage.setItem('languageSelected', 'true')">한국어</a>
+        <a href="features.zh-cn.html" onclick="localStorage.setItem('languageSelected', 'true')">简体中文</a>
+        <a href="features.zh-tw.html" aria-current="page" onclick="localStorage.setItem('languageSelected', 'true')">繁體中文</a>
+        <a href="features.fa.html" onclick="localStorage.setItem('languageSelected', 'true')">فارسی</a>
+      </nav>
+    </details>
+    </div>
+</header>
+<main>
+<div class="hero">
+<h1>全部功能</h1>
+<p>限制還剩多少，用量花在哪裡。本頁的數字與名稱均為範例。</p>
+</div>
+
+<h2 class="part">限制</h2>
+
+<section class="feature"><h3>選單列</h3><p class="what">離上限還有多遠？</p><p class="doc">在選單列顯示 Claude 與 Codex 的 5 小時與每週限制。圓環、數字或小進度條，由您選擇。</p>
+      <div class="showcase">
+        <div class="tabs" role="group" aria-label="選單列檢視">
+          <button type="button" data-view="limits" data-note="可以顯示任意組合。每種限制都有自己的形狀和顏色。">限制</button>
+          <button type="button" data-view="mono" data-note="只用一種顏色，與選單列融為一體。形狀不同，仍能輕鬆識別。">單色</button>
+          <button type="button" data-view="usage" data-note="餘量充足時為藍色，70% 起為琥珀色，90% 起為紅色。">用量</button>
+          <button type="button" data-view="numbers" data-note="只顯示數字，不顯示圓環。">數字</button>
+          <button type="button" data-view="stacked" data-note="最多三個數字疊成一欄，更省空間。">疊放</button>
+          <button type="button" data-view="bars" data-note="每個帳號最多三條小進度條，上下疊放。">進度條</button>
+          <button type="button" data-view="remaining" data-note="像電池一樣，顯示剩餘量而不是已用量。">剩餘</button>
+          <button type="button" data-view="marker" data-note="小標記表示這個週期已經過去多少。圓環超過標記，代表用得偏快。">時間標記</button>
+        </div>
+        <div class="stage">
+          <ul>
+          <li><span data-rings="five" aria-hidden="true"></span>5 小時</li>
+          <li><span data-rings="weekly" aria-hidden="true"></span>每週</li>
+          <li><span data-rings="extra" aria-hidden="true"></span>額外</li>
+          <li><span data-rings="opus" aria-hidden="true"></span>每週 Opus</li>
+          <li><span data-rings="sonnet" aria-hidden="true"></span>每週 Sonnet</li>
+          </ul>
+        </div>
+        <p class="note" aria-live="polite">可以顯示任意組合。每種限制都有自己的形狀和顏色。</p>
+      </div>
+</section>
+
+<section class="feature"><h3>詳細資訊面板</h3><p class="what">什麼時候恢復？</p><p class="doc">按一下即可查看所有限制與剩餘時間。有多個帳戶時會一起顯示，不必切換。拖曳即可調整順序，也可以不登出就關閉某個帳戶。</p>
+<div class="stage" role="img" aria-label="TokenWatch 面板"><div data-panel="both"></div></div></section>
+
+<section class="feature"><h3>列表樣式</h3><p class="what">能撐到重置嗎？</p><p class="doc">標準、每個限制一行的緊湊，或詳細。詳細樣式顯示已用多少、何時重置，以及按現在的速度到時還剩多少。如果會提前用完，也會告訴您是什麼時候。</p>
+<div class="stage" role="img" aria-label="TokenWatch 面板中的詳細列表"><div data-panel="detailed"></div></div></section>
+
+<section class="feature"><h3>Cursor、Gemini 與 GitHub Copilot</h3><p class="what">其他工具呢？</p><p class="doc">直接使用各工具在這台 Mac 上既有的登入，無需另外登入。打開您使用的工具，它的限制就會加入選單列和面板。需要輸入密碼才能讀取的登入不會使用，例如 VS Code 中的 Copilot。</p>
+<div class="stage" role="img" aria-label="TokenWatch 面板中 Cursor、Gemini 與 GitHub Copilot 的限制"><span data-rings="tools"></span><div data-panel="tools"></div></div></section>
+
+<section class="feature"><h3>服務狀態</h3><p class="what">是我的問題，還是 Claude 故障了？</p><p class="doc">Claude 或 Codex 無法使用時，圓環旁會出現一個紅色小標誌。如果只是變慢，面板會告訴您。可以在設定中關閉。</p>
+<div class="stage"><span data-rings="status" aria-hidden="true"></span><div data-panel="status"></div></div></section>
+
+<section class="feature"><h3>桌面小工具</h3><p class="what">不打開任何東西也能看嗎？</p><p class="doc">八種 Claude 與 Codex 小工具，可放在桌面或通知中心：各項限制、用按鈕切換的單一帳戶、每天的費用、與勻速使用的對比，以及 Token 活動。需要 macOS 14 或以上版本。</p>
+<div class="stage"><div data-widgets></div></div></section>
+
+<section class="feature"><h3>深色模式</h3><p class="what">晚上看起來舒服嗎？</p><p class="doc">面板、設定和小工具會跟隨 Mac 的淺色或深色外觀。可以在這裡切換看看。</p>
+<div data-appearance>
+<div class="tabs" role="group" aria-label="外觀"><button type="button" aria-pressed="false">淺色</button><button type="button" aria-pressed="true">深色</button></div>
+<div class="stage dark"><span data-rings="both" aria-hidden="true"></span><div data-panel="both"></div><div data-widgets="few"></div></div>
+</div></section>
+
+<h2 class="part">用量</h2>
+
+<section class="feature"><h3>用量分頁</h3><p class="what">今天花了多少？</p><p class="doc">今天、昨天或最近 30 天，直接在面板中查看。可以只看 Claude、只看 Codex，或兩者一起看。下方是您的工作階段：快取有效時，下一則訊息很便宜；過期後，整個對話要重新讀取。</p>
+<div class="stage"><div data-usage></div></div></section>
+
+<section class="feature"><h3>費用圖表</h3><p class="what">每天花多少，用的是哪個服務與模型？</p><p class="doc">今天、7 天、30 天、90 天或本月。按一下某一欄即可打開當天的工作階段。價格依 API 費率計算，並非您的訂閱帳單。</p>
+<div class="stage"><div class="win"><div class="card"><div class="row" style="flex-wrap:wrap"><div><span class="big">$84.20</span> <span class="s">197M tokens · +18%</span></div><div class="seg" id="split" style="margin:0"></div></div><div id="chart"></div><hr><div class="tiles"><div class="tile"><b>$12.03</b><span>Daily Average</span></div><div class="tile"><b>38</b><span>Sessions</span></div><div class="tile"><b>412</b><span>Prompts</span></div><div class="tile"><b>5,120</b><span>Replies</span></div></div></div><div class="hint">What this would cost at API prices. Your plan is not billed this way.</div></div></div></section>
+
+<section class="feature"><h3>限額歷史</h3><p class="what">哪幾天差點用完？</p><p class="doc">顯示每項 Claude 限額每天的最高百分比，今天則按小時顯示。儲存在這台 Mac 上，最長 90 天。</p>
+<div class="stage"><div class="win"><div class="t">Claude Limits</div><div class="card" id="limits"></div></div></div></section>
+
+<section class="feature"><h3>明細</h3><p class="what">都花在哪裡了？</p><p class="doc">依專案、分支、模型、工作類型與子代理劃分。橘色是 Claude，藍色是 Codex。每個模型都可以展開查看詳細資訊。</p>
+<div class="stage"><div class="win"><div class="card"><div class="seg" id="groupTabs"></div><div id="groups"></div></div></div></div></section>
+
+<section class="feature"><h3>Token 費用</h3><p class="what">錢花在回答上，還是花在重讀舊對話上？</p><p class="doc">大部分通常是 Cache read：在長的工作階段中，每次回答都會從頭讀取整段對話。</p>
+<div class="stage"><div class="win"><div class="t">What the Tokens Cost</div><div class="card" id="tokens"></div></div></div></section>
+
+<section class="feature"><h3>從模型到專案</h3><p class="what">哪個模型用在哪個專案上？</p><p class="doc">色帶越寬，費用越高。將指標移到色帶上即可查看數字。</p>
+<div class="stage"><div class="win"><div class="t">From Model to Project</div><div class="card" id="flow"></div></div></div></section>
+
+<section class="feature"><h3>有何變化</h3><p class="what">這週為什麼變多了？</p><p class="doc">與上一個週期相比變化最大的專案與模型。如果上一個週期的記錄檔不完整，則不顯示此卡片。</p>
+<div class="stage"><div class="win"><div class="t">What Changed</div><div class="card" id="changes"></div><div class="hint">Compared with the 7 days before.</div></div></div></section>
+
+<section class="feature"><h3>工具、技能與指令</h3><p class="what">用得最多的是什麼？</p><p class="doc">每個工具、MCP 伺服器、技能與終端機指令的使用次數。</p>
+<div class="stage"><div class="win"><div class="card"><div class="seg" id="countTabs"></div><div id="counts"></div></div></div></div></section>
+
+<section class="feature"><h3>繁忙時段</h3><p class="what">哪些時段花費最多？</p><p class="doc">每一格是一週中的一個小時。顏色越深，費用越高。</p>
+<div class="stage"><div class="win"><div class="t">Busy Hours</div><div class="card" id="hours"></div></div></div></section>
+
+<section class="feature"><h3>Token 活動</h3><p class="what">這一年工作了多少天？</p><p class="doc">每一格是一天。這些由應用程式自行保存，因此舊記錄檔刪除後仍會保留。</p>
+<div class="stage"><div class="win"><div class="t">Token Activity</div><div class="card" id="year"></div></div></div></section>
+
+<section class="feature"><h3>以圖片分享</h3><p class="what">怎樣給別人看？</p><p class="doc">把用量做成一張圖片，可以拷貝或儲存。圖片中絕不會出現專案名稱，費用也只有在您打開時才顯示。</p>
+<div class="stage"><div class="win" style="max-width:480px"><div id="share"></div></div></div></section>
+
+<h2 class="part">工作階段</h2>
+
+<section class="feature"><h3>執行中的工作階段</h3><p class="what">哪一個在等我？</p><p class="doc">面板有一個單獨的分頁，列出所有開啟的 Claude Code 與 Codex 工作階段：執行中、閒置或等待確認。有工作階段在等您時，分頁上會出現橘色圓點。按一下工作階段即可前往對應的視窗。</p>
+<div class="stage"><div data-live></div></div></section>
+
+<section class="feature"><h3>高費用工作階段</h3><p class="what">哪段對話花了這麼多，為什麼？</p><p class="doc">可以搜尋或排序。展開工作階段即可查看各時段費用、主要原因、最貴的提示、模型與 token。</p>
+<div class="stage"><div class="win"><div class="card" id="session"></div></div></div></section>
+
+<h2 class="part">結果</h2>
+
+<section class="feature"><h3>工作成效</h3><p class="what">有多少是一次做對的？</p><p class="doc">從 A 到 F 的評分，主要看測試之後檔案是否又被修改。旁邊還有每個提示與每次提交的費用。</p>
+<div class="stage"><div class="win"><div class="t">How the Work Went</div><div class="card" id="work"></div></div></div></section>
+
+<section class="feature"><h3>值得了解</h3><p class="what">有沒有忽略什麼？</p><p class="doc">只在有重要情況時用一兩句話提醒，例如用昂貴的模型做了簡單的工作。</p>
+<div class="stage"><div class="win"><div class="t">Worth Knowing</div><div class="card">Chat, Git and research on the big models cost $21.40. With Sonnet 5.6 the same tokens cost $10.70.</div></div></div></section>
+
+<section class="feature"><h3>工作的去向</h3><p class="what">有多少費用變成了最終程式碼？</p><p class="doc">將每個工作階段的檔案與 git 提交比對：已進入主分支、在其他分支、未提交或已還原。</p>
+<div class="stage"><div class="win"><div class="t">Where the Work Ended Up</div><div class="card" id="ended"></div></div></div></section>
+
+<h2 class="part">浪費</h2>
+
+<section class="feature"><h3>白白消耗的 token</h3><p class="what">可以減少什麼？</p><p class="doc">過長的對話、長時間中斷後繼續的對話、過長的 CLAUDE.md、重複讀取的檔案，以及從未使用的技能與伺服器。應用程式不會自行變更任何內容，只提供可複製的指令。</p>
+<div class="stage"><div class="win" id="waste"></div></div></section>
+
+<p class="source">費用、工作階段、成果與浪費均讀取自這台 Mac 上的 Claude Code 與 Codex 記錄檔，記錄檔不會傳送到任何地方。</p>
+</main>
+
+  <footer>
+    <a href="https://github.com/sirpooya/osx-token-watch">GitHub</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/releases">下載</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/issues">問題回報</a>
+    <a href="https://ko-fi.com/pooya">Ko-fi</a>
+    <a href="legal.html">特定商取引法表記</a>
+    <a href="privacy.html?lang=zh-TW">隱私政策</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/blob/main/LICENSE">MIT 授權</a>
+  </footer>
+
+<script src="js/mock.js"></script>
+<script src="js/features.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

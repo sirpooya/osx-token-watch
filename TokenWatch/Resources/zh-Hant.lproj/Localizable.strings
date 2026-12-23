@@ -1,0 +1,816 @@
+/* 
+  Localizable.strings (Traditional Chinese)
+  TokenWatch
+ 
+*/
+
+// MARK: - Menu Items
+"menu.general_settings" = "一般設定";
+"menu.auth_settings" = "認證資訊";
+"menu.settings" = "設定";
+"menu.check_updates" = "檢查更新";
+"menu.about" = "關於";
+"menu.claude_status" = "Claude 狀態頁面";
+"menu.codex_status" = "OpenAI 狀態頁面";
+"menu.coffee" = "Buy Me A Coffee";
+"menu.quit" = "結束";
+"menu.account" = "帳戶";
+"menu.account_prefix" = "帳戶:";
+
+// MARK: - Usage Detail View
+"usage.title" = "Claude";
+"usage.not_started" = "開始使用後顯示";
+"usage.reset_in" = "距離重設還剩";
+"usage.remaining" = "剩餘時間";
+"usage.available" = "剩餘用量";
+"usage.loading" = "載入中...";
+"usage.not_configured" = "未設定認證資訊";
+"usage.go_to_settings" = "前往設定認證資訊";
+"usage.sign_in_prompt" = "登入後即可查看 Claude 用量";
+"usage.reset_time" = "重設時間";
+"usage.used" = "已使用";
+"usage.five_hour_limit" = "5小時限制";
+"usage.seven_day_limit" = "7天限制";
+"usage.five_hour_limit_short" = "5h";
+"usage.seven_day_limit_short" = "7d";
+"usage.extra_usage_short" = "額外";
+"usage.reset_date" = "重設日期";
+"usage.refresh" = "重新整理";
+"usage.refresh_cooldown" = "請稍後再試";
+"usage.run_diagnostic" = "執行診斷";
+"usage.codex_title" = "Codex";
+"usage.codex_relogin" = "重新登入";
+"usage.login_expired" = "登入已過期";
+"usage.stale_notice" = "重新整理失敗 · 顯示 %@ 的資料";
+"usage.stale_notice_unknown" = "重新整理失敗 · 顯示快取資料";
+
+// MARK: - Settings - Tabs
+"settings.tab.general" = "一般";
+"settings.tab.auth" = "帳戶";
+"settings.tab.about" = "關於";
+
+// MARK: - Settings - General
+"settings.general.launch_section" = "開機啟動";
+"settings.general.launch_at_login" = "登入時啟動";
+"settings.general.launch_hint" = "啟用後，應用程式將在系統登入時自動執行";
+"settings.general.display_section" = "顯示";
+"settings.general.menubar_icon" = "選單列圖示";
+"settings.general.menubar_hint" = "選擇選單列中顯示的內容";
+"settings.general.menubar_theme" = "選單列主題";
+"settings.general.display_content" = "顯示內容";
+"settings.general.monochrome_no_icon_hint" = "單色主題下不支援顯示圖示";
+"settings.general.refresh_section" = "重新整理";
+"settings.general.refresh_mode" = "重新整理模式";
+"settings.general.refresh_interval" = "頻率";
+"settings.general.refresh_hint_smart" = "根據使用狀況自動調整重新整理頻率（活躍時1分鐘，閒置時最长10分鐘）";
+"settings.general.refresh_hint_fixed" = "按照設定的固定時間間隔重新整理資料";
+"settings.general.language_section" = "語言";
+"settings.general.interface_language" = "介面語言";
+"settings.general.language_hint" = "變更介面顯示語言";
+"settings.general.reset_button" = "恢復預設設定";
+"icon_style.color_translucent" = "彩色通透";
+"icon_style.color_with_background" = "彩色背景";
+"icon_style.monochrome" = "單色主題";
+"icon_style.color_translucent_desc" = "彩色圓環，背景透明，適合大部分選單列樣式";
+"icon_style.color_with_background_desc" = "彩色圓環帶半透明白色背景，適合彩色通透主題在深色壁紙表現不佳時";
+"icon_style.monochrome_desc" = "自動適應系統選單列樣式，簡潔優雅";
+
+// MARK: - Settings - Authentication
+"settings.auth.how_to_title" = "如何取得Claude認證資訊";
+"settings.auth.step1" = "1. 在瀏覽器中造訪 claude.ai 並登入";
+"settings.auth.step2" = "2. 開啟瀏覽器開發者工具（F12 或 Cmd+Option+I）";
+"settings.auth.step3" = "3. 切換到 Network（網路）標籤";
+"settings.auth.step4" = "4. 重新整理頁面，找到 usage 請求";
+"settings.auth.step5" = "5. 在 Headers 中的 Cookie 找到 sessionKey";
+"settings.auth.step6" = "6. 複製 sessionKey 的值並貼上到上方";
+"settings.auth.open_browser" = "在瀏覽器中開啟 Claude 用量頁面";
+"settings.auth.session_key_label" = "Session Key";
+"settings.auth.session_key_placeholder" = "貼上 Session Key";
+"settings.auth.session_key_hint" = "貼上完整的 sessionKey Cookie 值（通常以 sk-ant-sid 開頭）";
+"settings.auth.configured" = "認證資訊已設定";
+"settings.auth.not_configured" = "請填寫 Session Key";
+"settings.auth.credentials_title" = "認證資訊";
+"settings.auth.ready_to_use" = "可以開始使用應用程式了";
+"settings.auth.need_credentials" = "需要填寫 Session Key";
+"settings.auth.show_password" = "顯示";
+"settings.auth.hide_password" = "隱藏";
+"settings.auth.manual_input_claude_only_help" = "僅適用於 Claude：Codex 不支援手動輸入 Session Key。";
+
+// MARK: - Settings - About
+"settings.about.version" = "版本 %@";
+"settings.about.developer" = "開發者";
+"settings.about.license" = "授權條款";
+"settings.about.license_value" = "MIT License";
+"settings.about.github" = "造訪 GitHub 儲存庫";
+"settings.about.coffee" = "Buy Me A Coffee";
+"settings.about.report_issue" = "回報問題";
+"settings.about.copyright" = "© 2026 Pooya Kamel";
+
+// MARK: - Welcome View
+"welcome.title" = "歡迎使用 TokenWatch";
+"welcome.subtitle" = "開始之前，請先設定您的認證資訊";
+"welcome.tagline" = "在 Mac 選單列查看 AI 程式開發工具的 token 用量";
+"welcome.sign_in" = "登入";
+"welcome.opens_browser" = "將開啟瀏覽器";
+"welcome.setup_button" = "前往設定認證資訊";
+"welcome.later_button" = "稍後設定";
+
+// MARK: - Update
+"update.ok_button" = "好的";
+
+// MARK: - Update Notification
+"update.notification.available" = "有新版本可用！";
+"update.notification.badge_menu" = "🎉 有新版本可用！";
+"update.notification.badge_short" = "🎉 新!";
+
+// MARK: - Icon Display Mode
+"display.percentage_only" = "僅顯示百分比";
+"display.icon_only" = "僅顯示圖示";
+"display.both" = "圖示和百分比";
+"display.none" = "不顯示";
+"display.show_icon" = "顯示圖示";
+"display.show_percentage" = "顯示百分比";
+"display.show_remaining" = "顯示剩餘";
+"display.show_remaining_desc" = "顯示剩餘額度而不是已用百分比（類似 macOS 電池）";
+"display.pace_aware_colors" = "按使用速度著色";
+"display.pace_aware_colors_desc" = "根據預測速度而不是目前用量為進度條著色，預測在本週期結束前是否會達到上限。";
+"display.show_time_marker" = "顯示時間標記";
+"display.show_time_marker_desc" = "在進度條上顯示一個刻度，標示目前週期已過去多少";
+"display.menu_bar_style" = "選單列樣式";
+"display.menu_bar_style_rings" = "圓環";
+"display.menu_bar_style_inline" = "數字";
+"display.menu_bar_style_stacked" = "數字（疊放）";
+"display.menu_bar_style_bars" = "進度條";
+"display.list_style" = "列表樣式";
+"display.list_style_standard" = "標準";
+"display.list_style_compact" = "緊湊";
+"display.list_style_detailed" = "詳細";
+"display.section_details" = "詳細資訊面板";
+
+/* The three mutually exclusive bar / icon coloring modes */
+"display.color_mode" = "主題";
+"display.color_mode_type" = "多彩";
+"display.color_mode_usage" = "用量";
+"display.color_mode_monochrome" = "單色";
+"display.color_mode_type_desc" = "每個限額保持各自的顏色，因此顏色表示這是哪個限額。";
+"display.color_mode_usage_desc" = "按預計速度顯示藍色、橙色再到紅色，當用量快於時間進度時進度條會提示。";
+"display.color_mode_monochrome_desc" = "使用與功能表列相符的單一自適應顏色，而非狀態顏色。";
+
+// MARK: - Refresh Interval
+"refresh.smart_mode" = "自適應";
+"refresh.fixed_mode" = "固定頻率";
+"refresh.manual" = "手動";
+"refresh.minutes" = "%d分鐘";
+
+// MARK: - Language Names
+"language.chinese" = "中文（简体）";
+"language.chinese_traditional" = "中文（繁體）";
+"language.english" = "English";
+"language.japanese" = "日本語";
+"language.korean" = "한국어";
+"language.french" = "Français";
+"language.german" = "Deutsch";
+
+// MARK: - Window Titles
+"window.settings_title" = "設定";
+"window.welcome_title" = "歡迎";
+"window.login_title" = "登入";
+
+// MARK: - Usage Data Formatting
+"usage_data.not_started_reset" = "使用後顯示重設時間";
+"usage_data.resetting_soon" = "即將重設";
+"usage_data.resets_in_hours" = "剩餘約%d小時%d分";
+"usage_data.resets_in_minutes" = "剩餘約%d分";
+"usage_data.resets_in_days" = "剩餘約%d天%d小時";
+"usage_data.unknown" = "未知";
+"usage_data.today" = "今天";
+"usage_data.detail_today" = "今天";
+"usage_data.tomorrow" = "明天";
+
+// MARK: - Error Messages
+"error.invalid_url" = "無效的 URL";
+"error.no_data" = "未收到資料";
+"error.session_expired" = "工作階段已過期，請在設定中重新設定";
+"error.cloudflare_blocked" = "請求被安全系統攔截。請在瀏覽器中造訪 claude.ai 確認你不是機器人，然後重試。";
+"error.no_credentials" = "請先在設定中設定認證資訊";
+"error.network_failed" = "網路請求失敗，請檢查網路連線";
+"error.decoding_failed" = "解析回應資料失敗，請檢查認證資訊是否正確";
+"error.no_organizations_found" = "未找到組織";
+"error.unauthorized" = "認證失敗，請檢查您的憑據";
+"error.rate_limited" = "請求過於頻繁，請稍後再試";
+
+// MARK: - Launch at Login
+"launch.status.enabled" = "已啟用";
+"launch.status.disabled" = "未啟用";
+"launch.status.requires_approval" = "等待授權";
+"launch.status.not_found" = "未找到";
+"launch.error.title" = "開機啟動錯誤";
+"launch.error.enable" = "啟用開機啟動失敗";
+"launch.error.disable" = "禁用開機啟動失敗";
+
+// MARK: - Diagnostics
+"diagnostic.section_title" = "連線診斷";
+"diagnostic.section_description" = "測試與 API 的連線並診斷問題。報告中的所有敏感資訊都會自動遮罩處理。";
+"diagnostic.test_button" = "測試連線";
+"diagnostic.view_details_button" = "檢視詳情";
+"diagnostic.export_button" = "匯出報告";
+"diagnostic.testing_connection" = "正在測試連線...";
+"diagnostic.test_completed" = "測試完成";
+"diagnostic.test_success" = "連線測試成功";
+"diagnostic.test_failed" = "連線測試失敗";
+"diagnostic.result_success" = "連線成功";
+"diagnostic.result_failed" = "連線失敗";
+"diagnostic.http_status" = "HTTP 狀態";
+"diagnostic.response_time" = "回應時間";
+"diagnostic.response_type" = "回應類型";
+"diagnostic.cloudflare_detected" = "偵測到 Cloudflare 挑戰";
+"diagnostic.diagnosis" = "診斷結果";
+"diagnostic.suggestions" = "建議操作";
+"diagnostic.privacy_notice" = "所有敏感資料都已自動遮罩，可安全分享";
+"diagnostic.detailed_report_title" = "詳細診斷報告";
+"diagnostic.no_report_available" = "暫無報告。請先執行測試。";
+"diagnostic.copy_to_clipboard" = "複製到剪貼簿";
+"diagnostic.export_title" = "匯出診斷報告";
+"diagnostic.export_message" = "此報告不包含任何敏感資訊，可安全分享。";
+"diagnostic.export_success_title" = "匯出成功";
+"diagnostic.export_success_message" = "診斷報告已儲存至:";
+"diagnostic.export_error_title" = "匯出失敗";
+
+// Diagnosis messages
+"diagnostic.diagnosis_success" = "連線正常運作。API 回傳了有效的使用資料。";
+"diagnostic.diagnosis_cloudflare" = "請求被 Cloudflare 安全系統攔截。這可能是由於 IP 信譽或網路設定導致的。";
+"diagnostic.diagnosis_decoding" = "伺服器回傳了資料但無法解析。這通常表示認證資訊不正確或不匹配。";
+"diagnostic.diagnosis_network" = "網路連線失敗。請檢查您的網際網路連線。";
+"diagnostic.diagnosis_no_credentials" = "未設定認證資訊。";
+"diagnostic.diagnosis_invalid_url" = "組織 ID 格式無效。";
+"diagnostic.diagnosis_unknown" = "發生未知錯誤。請匯出此報告並分享給開發者。";
+
+// Suggestion messages
+"diagnostic.suggestion_success" = "一切正常運作。無需任何操作。";
+"diagnostic.suggestion_visit_browser" = "在瀏覽器中造訪 claude.ai 並完成任何安全驗證";
+"diagnostic.suggestion_wait_and_retry" = "等待 5-10 分鐘後重試";
+"diagnostic.suggestion_check_vpn" = "檢查 VPN 或代理是否影響連線";
+"diagnostic.suggestion_use_smart_mode" = "使用智慧重新整理模式以降低請求頻率";
+"diagnostic.suggestion_verify_credentials" = "驗證組織 ID 和工作階段金鑰是否正確";
+"diagnostic.suggestion_update_session_key" = "您的工作階段金鑰可能已過期。請從瀏覽器更新它";
+"diagnostic.suggestion_check_browser" = "驗證您可以在瀏覽器中存取 claude.ai/settings/usage";
+"diagnostic.suggestion_check_internet" = "檢查您的網際網路連線";
+"diagnostic.suggestion_check_firewall" = "檢查防火牆或防毒軟體設定";
+"diagnostic.suggestion_retry_later" = "稍後重試";
+"diagnostic.suggestion_configure_auth" = "請在上方欄位中設定組織 ID 和工作階段金鑰";
+"diagnostic.suggestion_check_org_id" = "檢查組織 ID 格式是否正確(應該是 UUID 格式)";
+"diagnostic.suggestion_export_and_share" = "匯出此診斷報告並在 GitHub Issues 上分享";
+"diagnostic.suggestion_contact_support" = "在 github.com/sirpooya/osx-token-watch/issues 聯絡開發者尋求協助";
+"diagnostic.open_log_folder" = "開啟日誌資料夾";
+
+// MARK: - Limit Types (v2.0.0)
+"five_hour_limit" = "5小時限制";
+"seven_day_limit" = "每週全部模型";
+"opus_weekly_limit" = "每週 Fable";
+"sonnet_weekly_limit" = "每週 Sonnet";
+"extra_usage" = "額外用量";
+"codex_primary_limit" = "Codex 5小時限制";
+"codex_secondary_limit" = "Codex 7天限制";
+"codex_extra_usage" = "Codex 額外用量";
+
+// MARK: - Detail Row Labels
+"detail_row.five_hour_limit" = "5小時限制";
+"detail_row.seven_day_limit" = "每週全部模型";
+"detail_row.opus_weekly_limit" = "每週 Fable";
+"detail_row.sonnet_weekly_limit" = "每週 Sonnet";
+"detail_row.weekly_model" = "每週%@";
+"detail_row.extra_usage" = "額外用量";
+"detail_row.used" = "已用 %d%%";
+"detail_row.left" = "剩餘 %d%%";
+"detail_row.resets_in" = "%@後重置";
+"detail_row.left_at_reset" = "重置時約剩 %d%%";
+"detail_row.spare" = "約餘 %d%%";
+"detail_row.limit_in" = "%@後達到上限";
+"detail_row.limit_reached" = "已達上限";
+
+// MARK: - Display Options (v2.0.0)
+"display_options" = "顯示選項";
+"smart_display" = "智慧顯示";
+"smart_display_description" = "自動顯示所有有資料的限制類型";
+"custom_display" = "自訂限額類型顯示";
+"custom_display_description" = "手動選擇要顯示的限制";
+"display_mode_label" = "顯示的限額";
+"display_mode.smart_short" = "智慧";
+"display_mode.custom_short" = "自訂";
+"select_limit_types" = "選擇要顯示的限制類型";
+"circular_icon_constraint" = "至少必須選擇一個圓形限制";
+"colored_theme_unavailable" = "彩色主題僅在顯示1-2個圓形圖示且無其他類型時可用";
+
+// MARK: - Theme Selection (v2.0.0)
+"theme_selection" = "主題";
+"monochrome_theme" = "單色主題";
+"colored_theme" = "彩色主題";
+"colored_theme_unavailable_reason" = "不可用：僅在顯示2個或更少圓形指示器時支援";
+
+// MARK: - Credentials Configuration (v2.0.0)
+"credentials" = "憑證";
+"session_key_hint" = "在瀏覽器開發者工具 → Application → Cookies → claude.ai 中尋找";
+"session_key_help" = "您的 Session Key 將被安全地儲存在 macOS 鑰匙圈中";
+"session_key_required" = "需要 Session Key";
+"fetching" = "取得中...";
+"refetch" = "重新取得";
+"configuring" = "配置中...";
+"credentials_saved" = "憑證儲存成功";
+"save" = "儲存";
+"back" = "返回";
+"continue" = "繼續";
+
+// MARK: - Welcome Flow (v2.0.0)
+"welcome_credentials_title" = "配置 Claude 存取";
+"welcome_credentials_subtitle" = "輸入您的 Session Key，我們會自動取得您的 Organization ID";
+"welcome_display_title" = "選擇顯示選項";
+"welcome_display_subtitle" = "選擇在選單列中顯示哪些使用限制";
+"preview" = "預覽";
+"welcome.skip" = "跳過";
+"welcome.finish" = "完成";
+"welcome.authentication_setup" = "認證設定";
+"welcome.session_key" = "Session Key";
+"welcome.manual_session_key" = "手動輸入 Session Key";
+"welcome.session_key_placeholder" = "在此貼上您的 Session Key";
+"welcome.session_key_hint" = "貼上完整的 sessionKey Cookie 值";
+"welcome.valid_format" = "格式正確";
+"welcome.invalid_format" = "Session Key 長度應在 20-500 字元之間";
+"welcome.select_limits" = "選擇限制";
+"welcome.smart_mode_recommended" = "智慧模式（推薦）";
+"welcome.custom_selection" = "自訂選擇";
+"welcome.display_title" = "顯示選項";
+"welcome.display_subtitle" = "選擇要顯示的限制類型";
+"welcome.preview" = "預覽";
+"welcome.back" = "返回";
+"welcome.continue" = "繼續";
+"welcome.how_to_get_session_key" = "如何取得 Session Key？";
+"welcome.configuring" = "正在設定...";
+"welcome.fetch_org_id_failed" = "無法取得 Organization ID，請稍後在設定中重試";
+"welcome.menubar_icon_not_visible" = "看不見選單列圖示？";
+"welcome.multi_account_hint" = "需要多帳戶？完成設定後可在設定頁面中新增更多帳戶。";
+
+// MARK: - Detail Window - Date/Time Formats (v2.0.0)
+"today" = "今天";
+"today_time" = "今天 %@";
+"month_day" = "%d月%d日";
+"extra_usage_format" = "$%d/$%d";
+
+// MARK: - Detail Window - Remaining Time (v2.0.0)
+"extra_usage_remaining" = "還可使用$%@";
+"remaining_days_hours" = "還剩%d天%d小時";
+"remaining_hours_minutes" = "還剩%d小時%d分鐘";
+"remaining_minutes" = "還剩%d分鐘";
+
+// MARK: - Settings Window (v2.0.0)
+"settings" = "設定";
+
+// MARK: - General (v2.0.0)
+"unknown" = "未知";
+
+// MARK: - Usage Data - Compact Remaining Formats
+"usage_data.compact_resetting_soon" = "即將重設";
+"usage_data.compact_remaining_minutes" = "還剩 %d分鐘";
+"usage_data.compact_remaining_hours" = "還剩 %d小時%d分鐘";
+"usage_data.compact_remaining_days" = "還剩 %d天%d小時";
+"usage_data.compact_remaining_hours_only" = "還剩 %d小時";
+"usage_data.compact_remaining_days_only" = "還剩 %d天";
+"usage_data.compact_remaining_days_with_minutes" = "還剩 %d天%d小時%d分";
+"usage_data.time_minutes" = "%d分鐘";
+"usage_data.time_hours" = "%d小時%d分";
+"usage_data.time_days" = "%d天%d小時";
+"usage_data.time_hours_only" = "%d小時";
+"usage_data.time_days_only" = "%d天";
+
+// MARK: - Extra Usage
+"extra_usage.not_enabled" = "未啟用";
+"extra_usage.unlimited" = "無限";
+"extra_usage.limit_reached" = "已達上限";
+"extra_usage.usage_amount" = "%@%.2f/%@%.0f";
+"extra_usage.remaining_amount" = "還可使用 %@%.2f";
+"extra_usage.credits_balance" = "餘額 %d 點";
+"extra_usage.credits_remaining" = "還剩 %d 點";
+"extra_usage.detail_credits_balance" = "%d 點";
+"extra_usage.detail_credits_remaining" = "還剩 %d 點";
+
+// MARK: - Loading Animation
+"loading_animation.rainbow" = "彩虹漸變";
+"loading_animation.dashed" = "虛線旋轉";
+"loading_animation.pulse" = "脈衝效果";
+"loading_animation.current" = "載入動畫: %@";
+
+// MARK: - Time Format
+"time_format.system" = "跟隨系統";
+"time_format.twelve_hour" = "12 小時制（下午 2:30）";
+"time_format.twenty_four_hour" = "24 小時制（14:30）";
+"settings.general.time_format_section" = "時間格式";
+"settings.general.time_format_hint" = "選擇應用程式中時間的顯示格式";
+"settings.general.time_format_preview" = "預覽";
+
+// MARK: - Appearance
+"appearance.system" = "跟隨系統";
+"appearance.light" = "淺色";
+"appearance.dark" = "深色";
+"settings.general.appearance_section" = "外觀";
+"settings.general.appearance_hint" = "選擇應用程式的配色方案，或跟隨系統設定";
+
+// MARK: - Account Management
+"account.list_title" = "帳戶列表";
+"account.no_accounts" = "尚未配置帳戶\n請新增帳戶以開始使用";
+"account.add_account" = "新增帳戶";
+"account.add_new_account" = "新增帳戶";
+"account.current_account" = "目前 Claude 帳戶";
+"account.alias" = "別名";
+"account.alias_optional" = "別名（選填）";
+"account.alias_placeholder" = "例如：個人 Pro、工作團隊";
+"account.clear_alias" = "清除別名";
+"account.organization_id" = "Organization ID";
+"account.copy_org_id" = "複製 Organization ID";
+"account.delete_account" = "刪除此帳戶";
+"account.delete_confirm_title" = "刪除帳戶";
+"account.delete_confirm_message" = "確定要刪除此帳戶嗎？此操作無法復原。";
+"account.delete" = "刪除";
+"account.cancel" = "取消";
+"account.validate_and_add" = "驗證並新增";
+"account.multi_org_added" = "發現 %d 個組織，已自動為每個組織建立帳戶。可在帳戶詳情中設定別名。";
+
+// MARK: - Usage Notifications
+"notification.section" = "通知";
+"notification.hint" = "用量達到閾值或重設時發送通知";
+"notification.enable" = "通知";
+"notification.description" = "當任意限制達到 90%，或用量重設時，發送系統通知。";
+"notification.warning_title" = "用量警告";
+"notification.warning_body" = "%@ 已達到 %d%% 用量";
+"notification.reset_title" = "用量已重設";
+"notification.reset_body" = "%@ 用量已重設";
+"notification.codex_session_expired_title" = "Codex 登入已過期";
+"notification.codex_session_expired_body" = "請重新登入以繼續查看 Codex 用量。";
+
+// MARK: - Web Login (v2.2.0)
+"weblogin.window_title" = "登入 Claude";
+"weblogin.browser_login" = "瀏覽器登入";
+"weblogin.browser_login_recommended" = "透過瀏覽器登入";
+"weblogin.manual_input" = "手動輸入";
+"weblogin.or_manual_input" = "或手動輸入 Session Key";
+"weblogin.loading" = "正在載入登入頁面...";
+"weblogin.waiting_for_login" = "請登入您的 Claude 帳戶";
+"weblogin.validating" = "正在驗證憑證...";
+"weblogin.success" = "已成功新增帳戶：%@";
+"weblogin.success_title" = "已成功新增帳戶";
+"weblogin.cloudflare_blocked" = "如果頁面無法載入，請使用手動輸入方式。";
+"weblogin.privacy_notice" = "您的登入資訊僅在本機使用，並安全儲存於系統 Keychain 中。";
+"weblogin.codex_window_title" = "登入 Codex";
+"weblogin.codex_waiting_for_login" = "請登入您的 ChatGPT 帳號";
+
+// MARK: - Codex Account (v2.7.0)
+"account.claude_accounts" = "Claude 帳號";
+"account.codex_accounts" = "Codex 帳號";
+"account.add_codex_account" = "新增 Codex 帳號";
+"account.codex_current_account" = "目前的 Codex 帳號";
+
+/* Codex OAuth Login (system browser) */
+"weblogin.codex_oauth_preparing" = "正在準備登入…";
+"weblogin.codex_oauth_waiting_browser" = "請在瀏覽器中繼續登入";
+"weblogin.codex_oauth_waiting_hint" = "請在瀏覽器中完成登入，完成後會自動返回。";
+"weblogin.codex_oauth_exchanging" = "正在完成登入…";
+"weblogin.codex_oauth_failed" = "登入失敗，請重試。";
+"weblogin.codex_oauth_timeout" = "登入逾時，請重試。";
+"weblogin.codex_oauth_port_busy" = "本機連接埠 1455/1457 已被佔用，無法接收登入回呼。請關閉佔用程式後重試。";
+"weblogin.codex_oauth_reopen_browser" = "重新開啟瀏覽器";
+"weblogin.copy_link" = "複製登入連結";
+"weblogin.link_copied" = "已複製";
+"weblogin.copy_link_hint" = "若要使用其他帳戶，請在其他瀏覽器或無痕視窗中開啟此連結。";
+"weblogin.codex_oauth_retry" = "重試";
+"weblogin.claude_oauth_port_busy" = "無法啟動本機登入回呼服務，請稍後重試。";
+"weblogin.claude_oauth_manual_hint" = "沒有自動返回？";
+"weblogin.claude_oauth_manual_prompt" = "將瀏覽器網址列的連結貼到這裡（以 http://localhost 開頭）";
+"weblogin.claude_oauth_manual_submit" = "以此連結登入";
+"weblogin.claude_oauth_manual_invalid" = "無法從貼上的內容中找到授權碼。請複製瀏覽器網址列的完整連結後重試。";
+
+/* MARK: - CLI Account Sync */
+"cli_sync.title" = "CLI Account";
+"cli_sync.hint" = "Uses the account Claude Code is already signed in to on this Mac. Nothing to paste, and the token stays in your keychain.";
+"cli_sync.status_synced" = "已同步";
+"cli_sync.status_syncing" = "Syncing";
+"cli_sync.status_available" = "未同步";
+"cli_sync.status_unavailable" = "未找到";
+"cli_sync.status_available_detail" = "已在此 Mac 上找到 Claude Code";
+"cli_sync.status_unavailable_detail" = "使用 claude 命令登入後重試";
+"cli_sync.status_failed" = "同步失敗";
+"cli_sync.last_synced" = "%@前同步";
+"cli_sync.access_token" = "Access Token";
+"cli_sync.subscription" = "Subscription";
+"cli_sync.scopes" = "Scopes";
+"cli_sync.resync" = "重新同步";
+"cli_sync.remove" = "Remove";
+"cli_sync.sync_now" = "Sync from Claude Code";
+"cli_sync.refresh" = "重新整理";
+"cli_sync.advanced_title" = "Credentials source";
+"cli_sync.keychain_entry" = "鑰匙圈項目";
+"cli_sync.automatic" = "自動（預設）";
+"cli_sync.advanced_hint" = "Leave this on Automatic unless you use several CLAUDE_CONFIG_DIRs and want to pin one of them.";
+"cli_sync.error_no_credentials" = "無法讀取 Claude Code 登入資訊。請使用 claude 指令登入後重試。";
+"cli_sync.error_no_refresh_token" = "Claude Code 登入資訊不完整。請使用 claude 指令重新登入。";
+"cli_sync.default_account_name" = "Claude Code";
+
+/* MARK: - Credentials Navigation */
+"credentials_nav.section_credentials" = "CREDENTIALS";
+"credentials_nav.section_tools" = "TOOLS";
+"credentials_nav.claude_ai" = "Claude";
+"credentials_nav.codex" = "Codex";
+"credentials_nav.diagnostics" = "Diagnostics";
+"credentials_nav.connected" = "Connected";
+"credentials_nav.not_connected" = "Not Connected";
+"credentials_nav.cli_pane_title" = "CLI Account";
+"credentials_nav.cli_pane_subtitle" = "Sync the account Claude Code is signed in to";
+"credentials_nav.claude_pane_title" = "Claude";
+"credentials_nav.claude_pane_subtitle" = "用於讀取用量的帳戶";
+"credentials_nav.codex_pane_title" = "Codex Usage";
+"credentials_nav.codex_pane_subtitle" = "Track your Codex usage and limits";
+"credentials_nav.diagnostics_subtitle" = "Check credentials and API connectivity";
+"icon_style.monochrome_toggle_hint" = "Uses adaptive color that matches the menu bar, instead of the green, orange and red status colors.";
+
+/* MARK: - API Console */
+"credentials_nav.api_console" = "API Console";
+"api_console.pane_title" = "API Billing";
+"api_console.pane_subtitle" = "Monitor API usage and spending";
+"api_console.configuration" = "Configuration";
+"api_console.step_enter_key" = "Enter Key";
+"api_console.step_select_org" = "Organization";
+"api_console.step_confirm" = "Confirm";
+"api_console.sign_in_hint" = "Sign in to the Anthropic Console, then copy your session key from it.";
+"api_console.open_console" = "開啟 Anthropic Console";
+"api_console.row_hint" = "API 用量費用";
+"api_console.or" = "OR";
+"api_console.manual_key_title" = "API Session Key";
+"api_console.manual_key_hint" = "貼上 console.anthropic.com 的 Session Key";
+"api_console.fetch_organizations" = "Fetch Organizations";
+"api_console.select_org_hint" = "選擇要追蹤的組織。";
+"api_console.organization" = "Organization";
+"api_console.back" = "Back";
+"api_console.connect" = "連接";
+"api_console.current_period" = "Billing Period";
+"api_console.current_spend" = "目前支出";
+"api_console.prepaid_credits" = "預付餘額";
+"api_console.error_invalid_key" = "此金鑰被拒絕。請從 console.anthropic.com 複製新的後重試。";
+"api_console.error_no_organizations" = "此金鑰有效，但沒有可用的組織。";
+"api_console.about_title" = "About API Billing";
+"api_console.about_point_1" = "Shows pay as you go spend and prepaid credits, which subscription limits do not cover.";
+"api_console.about_point_2" = "Independent of the other login methods, so it can be connected on its own.";
+"api_console.about_point_3" = "Console session keys expire, so expect to paste a new one occasionally.";
+
+/* MARK: - Claude.ai pane */
+"claude_ai_pane.sign_in" = "Sign in to Claude.ai";
+"claude_ai_pane.sign_in_hint" = "Sign in to extract your session key automatically.";
+"claude_ai_pane.manual_key_hint" = "貼上 claude.ai 的 sessionKey Cookie";
+"claude_ai_pane.test_connection" = "Test Connection";
+"claude_ai_pane.error_invalid_key" = "此 Session Key 被拒絕。請從 claude.ai 複製新的後重試。";
+
+/* MARK: - Claude account */
+"claude_account.use_another" = "使用其他帳戶";
+"claude_account.cli_available_hint" = "使用此 Mac 上 %@ 的現有登入。";
+"claude_account.source_cli" = "%@ 登入";
+"claude_account.source_browser" = "瀏覽器登入";
+"claude_account.browser" = "瀏覽器";
+"claude_account.sign_in_again" = "登入已過期，請重新加入";
+"claude_account.expired" = "%@已過期，請重新加入";
+"claude_account.local_added" = "%@ 登入（已加入）";
+"claude_account.local_resync" = "重新同步 %@ 登入";
+"claude_account.local_missing" = "%@ 登入（找不到）";
+"claude_account.sign_in_claude" = "登入 Claude";
+"claude_account.sign_in_codex" = "登入 Codex";
+"claude_account.log_out" = "登出";
+"claude_account.log_out_hint" = "僅登出此應用程式，%@ 保持登入。";
+"claude_account.advanced" = "進階";
+
+/* MARK: - CLI Account extras */
+"cli_sync.account_details" = "Account Details";
+"cli_sync.account_details_subtitle" = "Your synced CLI credentials";
+"cli_sync.configuration" = "Configuration";
+"cli_sync.ready_hint" = "Claude Code is signed in on this Mac. Sync it to use that account here, with nothing to paste.";
+"cli_sync.not_found_hint" = "No Claude Code credentials were found. Sign in with the claude command in Terminal, then refresh.";
+"cli_sync.about_title" = "About CLI Account Sync";
+"cli_sync.about_point_1" = "Reuses the login Claude Code already holds, so there is no key to paste.";
+"cli_sync.about_point_2" = "The token stays in your keychain and is re-read on every refresh.";
+"cli_sync.about_point_3" = "Removing the sync here leaves your Claude Code login untouched.";
+"account.switch_to" = "使用";
+"cli_sync.advanced_subtitle" = "Pin this app to a specific Claude Code keychain entry (multi account setups).";
+"claude_ai_pane.accounts_subtitle" = "Your claude.ai logins";
+"api_console.current_period_subtitle" = "Spend so far this billing period";
+
+// MARK: - History tab
+"history.api_billing" = "API 帳單";
+"history.range.7d" = "7 天";
+"history.range.30d" = "30 天";
+
+/* Insights */
+"settings.tab.insights" = "洞察";
+"insights.usage" = "用量";
+"insights.sessions" = "工作階段";
+"insights.waste" = "浪費";
+"insights.today" = "今天";
+"insights.limits" = "Claude 限額";
+"insights.highest" = "最高";
+"insights.reading" = "正在讀取工作階段...";
+"insights.no_usage" = "此期間沒有工作階段";
+"insights.tokens" = "%@ 個 token";
+"insights.about_tokens" = "約 %@ 個 token";
+"insights.price_hint" = "依 API 價格計算的費用，你的訂閱並非這樣計費。";
+"insights.activity" = "Token 活動";
+"insights.daily" = "每日";
+"insights.weekly" = "每週";
+"insights.last_year" = "個 Token（過去一年）";
+"insights.week_of" = "%@ 當週";
+"insights.activity_less" = "少";
+"insights.activity_more" = "多";
+"insights.project" = "專案";
+"insights.all_projects" = "所有專案";
+"insights.branch" = "分支";
+"insights.model" = "模型";
+"insights.no_branches" = "此期間沒有分支";
+"insights.show_all" = "顯示全部 (%d)";
+"insights.show_less" = "收合";
+"insights.search_sessions" = "搜尋";
+"insights.clear_search" = "清除搜尋";
+"insights.no_results" = "找不到工作階段";
+"insights.most_expensive" = "費用最高";
+"insights.newest" = "最新";
+"insights.untitled" = "未命名的工作階段";
+"insights.subagents" = "其中子代理";
+"insights.input" = "輸入";
+"insights.output" = "輸出";
+"insights.cache_read" = "快取讀取";
+"insights.cache_write" = "快取寫入";
+"insights.replies" = "回覆數";
+"insights.started" = "開始時間";
+"insights.from_cache" = "來自快取";
+"insights.home_folder" = "個人專屬資料夾";
+"insights.days90" = "90 天";
+"insights.daily_average" = "日均";
+"insights.kind" = "工作";
+"insights.tools" = "工具";
+"insights.commands" = "指令";
+"insights.changes" = "變化";
+"insights.compared_days" = "與之前 %d 天相比。";
+"insights.compared_yesterday" = "與昨天同一時間相比。";
+"insights.busy_hours" = "繁忙時段";
+"insights.work" = "工作情況";
+"insights.prompts" = "提示";
+"insights.first_try" = "一次成功";
+"insights.first_try.help" = "有修改且檢查後沒有再次修改同一檔案的提示。";
+"insights.first_edit" = "到首次修改";
+"insights.first_edit.help" = "從工作階段的第一個提示到第一次修改檔案，一半的工作階段更快。";
+"insights.per_commit" = "每次提交";
+"insights.per_commit.help" = "全部用量除以這些工作階段中的 %d 次提交。";
+"insights.most_edited" = "修改最多的檔案";
+"insights.file_edits" = "%1$d 次修改 · %2$d 個工作階段";
+"insights.active_days" = "%d 個活躍日";
+"insights.streak" = "連續 %d 天";
+"insights.kind.chat" = "對話";
+"insights.kind.coding" = "編碼";
+"insights.kind.feature" = "新功能";
+"insights.kind.debugging" = "除錯";
+"insights.kind.refactoring" = "重構";
+"insights.kind.testing" = "測試";
+"insights.kind.git" = "Git";
+"insights.kind.build" = "建置與部署";
+"insights.kind.research" = "研究";
+"insights.kind.planning" = "規劃";
+"insights.kind.delegation" = "使用子代理";
+"insights.kind.ideas" = "想法";
+"insights.no_waste" = "沒有發現浪費";
+"insights.more" = "還有 %d 項";
+"insights.copy_command" = "複製指令";
+"insights.copy_prompt" = "複製提示詞";
+"insights.waste.rereads" = "重複讀取的檔案";
+"insights.waste.rereads.detail" = "同一工作階段中未變更卻再次讀取。";
+"insights.waste.generatedFolders" = "讀取了產生的資料夾";
+"insights.waste.generatedFolders.detail" = "建置產物和套件，不是你自己的程式碼。";
+"insights.waste.unusedServers" = "未使用的 MCP 伺服器";
+"insights.waste.unusedServers.detail" = "每個工作階段都會載入，但從未呼叫。";
+"insights.waste.unusedSkills" = "未使用的技能";
+"insights.waste.unusedSkills.detail" = "每個工作階段都會列出，但從未使用。";
+"insights.waste.unusedAgents" = "未使用的代理";
+"insights.waste.unusedAgents.detail" = "每個工作階段都會列出，但從未使用。";
+"insights.waste.longInstructions" = "過長的 CLAUDE.md";
+"insights.waste.longInstructions.detail" = "專案的每個工作階段都會載入。";
+"insights.results" = "成果";
+"insights.month" = "本月";
+"insights.compared_month" = "與上個月截至同一天相比。";
+"insights.agents" = "子代理";
+"insights.agent_without_type" = "無類型";
+"insights.none_in_period" = "此期間沒有";
+"insights.skills" = "技能";
+"insights.token_cost" = "Token 花費構成";
+"insights.flow" = "從模型到專案";
+"insights.by_provider" = "依供應商";
+"insights.by_model" = "依模型";
+"insights.other" = "其他";
+"insights.most_tokens" = "Token 最多";
+"insights.most_prompts" = "提示最多";
+"insights.duration" = "時長";
+"insights.usual" = "與平時相比";
+"insights.usual.help" = "與此期間居中的工作階段相比。";
+"insights.top_prompts" = "費用最高的提示";
+"insights.redone" = "重做";
+"insights.redone.help" = "檢查後再次修改檔案所花的費用。";
+"insights.per_prompt" = "每個提示";
+"insights.grade.help" = "一次成功占比最大，其次是快取，再來是重做多寡。";
+"insights.notes" = "值得留意";
+"insights.outcomes" = "工作的去向";
+"insights.outcome.main" = "已進入主分支";
+"insights.outcome.main.help" = "此處編輯的檔案後來提交到了主分支。";
+"insights.outcome.branch" = "在其他分支";
+"insights.outcome.branch.help" = "已提交，但尚未進入主分支。";
+"insights.outcome.uncommitted" = "未提交";
+"insights.outcome.uncommitted.help" = "此處編輯的檔案此後均未提交。";
+"insights.outcome.reverted" = "已還原";
+"insights.outcome.reverted.help" = "提交後又用 git revert 還原。";
+"insights.outcome.noEdits" = "沒有編輯";
+"insights.outcome.noEdits.help" = "提問、研究和指令。";
+"insights.outcome.noGit" = "不在 Git 中";
+"insights.outcome.noGit.help" = "編輯的檔案不在任何 git 儲存庫中。";
+"insights.session_count_one" = "1 個工作階段";
+"insights.session_count" = "%d 個工作階段";
+"insights.one_prompt" = "僅提示 %1$d 就花費 %2$@，占工作階段的 %3$@。";
+"insights.rereading" = "%1$@（%2$@）用於每次回覆時重新讀取對話。新的工作階段從零開始。";
+"insights.note.today" = "今天是平時%2$@的 %1$@。";
+"insights.note.session" = "單一工作階段占全部的 %2$@：%1$@";
+"insights.note.cache" = "只有 %@ 來自快取。長時間停頓和更改指示會清空快取。";
+"insights.note.again" = "在有編輯的提示中，%@ 需要再次修改檔案。";
+"insights.note.simple" = "用大模型進行對話、Git 和研究花費 %1$@。同樣的 token 用 %3$@ 只需 %2$@。";
+"insights.waste.unusedCommands" = "未使用的指令";
+"insights.waste.unusedCommands.detail" = "每個工作階段都會列出，但從未使用。";
+"insights.waste.fullContext" = "過長的對話";
+"insights.waste.fullContext.detail" = "重新讀取超過 20 萬 token 的回覆。新任務請用 /⁠clear，或用 /⁠compact。";
+"insights.waste.longBreaks" = "長時間停頓後繼續";
+"insights.waste.longBreaks.detail" = "一小時後快取失效，整個對話需重新全額計費。離開前請用 /⁠compact。";
+"insights.waste.longPrompts" = "超出長上下文價格級距";
+"insights.waste.longPrompts.detail" = "一次傳送這麼多，每個 token 更貴。較短的對話不會超出。";
+
+/* Service status and live sessions */
+"service_status.title" = "服務狀態";
+"service_status.slow" = "%@ 變慢";
+"service_status.down" = "%@ 無法使用";
+"service_status.since" = "%@ 起";
+"live_sessions.title" = "執行中的工作階段";
+"live_sessions.limits_tab" = "限額";
+"live_sessions.working" = "執行中";
+"live_sessions.waiting" = "等待確認";
+"live_sessions.idle" = "閒置";
+"live_sessions.minutes" = "%d分鐘";
+"live_sessions.hours" = "%d小時";
+"live_sessions.days" = "%d天";
+
+/* Desktop widgets and the share card */
+"widget.empty" = "請打開 TokenWatch";
+"widget.credits_left" = "剩餘點數";
+"widget.over_pace" = "比勻速多用 %d%%";
+"widget.under_pace" = "比勻速少用 %d%%";
+"widget.on_pace" = "速度正常";
+"share.title" = "以圖片分享";
+"share.tokens" = "Token";
+"share.cost" = "按 API 價格計 %@";
+"share.prompts" = "%@ 則提示";
+"share.streak" = "連續 %d 天";
+"share.models" = "模型";
+"share.cost_option" = "費用";
+"share.dark" = "深色";
+"share.copy" = "拷貝圖片";
+"share.copied" = "已拷貝";
+"share.save" = "儲存…";
+"share.close" = "關閉";
+
+/* Usage in the panel, and the logins the welcome window finds */
+"panel_usage.title" = "費用與快取";
+"panel_usage.all" = "全部";
+"panel_usage.yesterday" = "昨天";
+"panel_usage.cache" = "快取";
+"panel_usage.cache_hint" = "工作階段的快取有效時，下一則訊息很便宜。過期後，整段對話會以全價重新讀取。";
+"panel_usage.warm" = "有效至 %@";
+"panel_usage.cold" = "已過期，需重讀 %@";
+"panel_usage.from_cache" = "%@ 來自快取";
+"welcome.found" = "在這部 Mac 上找到 %d 個";
+"welcome.signed_in_with" = "已透過 %@ 登入";
+"welcome.track" = "追蹤 %d 個帳戶";
+"welcome.track_one" = "追蹤 1 個帳戶";
+"welcome.track_none" = "選擇帳戶";
+"tools.title" = "更多工具";
+"tools.hint" = "使用各 App 在這台 Mac 上已有的登入。";
+"tools.signed_in" = "已在這台 Mac 上登入";
+"tools.not_signed_in" = "未在這台 Mac 上登入";
+"tools.expired" = "登入已過期，打開 %@ 即可更新";
+"tools.unavailable" = "無法載入用量";
+"tools.no_limits" = "此方案沒有可顯示的限制";
+"tools.included" = "方案內用量";
+"tools.daily" = "每日 %@";
+"tools.premium" = "進階請求";
+"provider.show" = "顯示 %@";
+"provider.updated" = "更新：%@";
+"provider.off" = "已關閉";
+"provider.active" = "已啟用";
+"provider.inactive" = "未啟用";
+"provider.not_signed_in" = "未登入";
+"provider.account_count" = "%d 個帳戶";
+"provider.last_one" = "至少要保留一個開啟。";
+"provider.smart_hint" = "選單列顯示已使用的限額，面板顯示全部限額。";
+"provider.auto_limits" = "自動顯示限額";

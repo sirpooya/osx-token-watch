@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenWatch Features</title>
+<meta name="description" content="TokenWatch features: Claude and Codex limits in the menu bar, and where your usage went.">
+<link rel="canonical" href="https://sirpooya.github.io/osx-token-watch/features.html">
+<link rel="alternate" hreflang="en" href="https://sirpooya.github.io/osx-token-watch/features.html">
+<link rel="alternate" hreflang="ja" href="https://sirpooya.github.io/osx-token-watch/features.ja.html">
+<link rel="alternate" hreflang="ko" href="https://sirpooya.github.io/osx-token-watch/features.ko.html">
+<link rel="alternate" hreflang="zh-CN" href="https://sirpooya.github.io/osx-token-watch/features.zh-cn.html">
+<link rel="alternate" hreflang="zh-TW" href="https://sirpooya.github.io/osx-token-watch/features.zh-tw.html">
+<link rel="alternate" hreflang="fa" href="https://sirpooya.github.io/osx-token-watch/features.fa.html">
+<link rel="alternate" hreflang="x-default" href="https://sirpooya.github.io/osx-token-watch/features.html">
+<link rel="icon" type="image/png" href="favicon.ico">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/windows.css">
+<link rel="stylesheet" href="css/features.css">
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><img src="images/icon.png" alt="">TokenWatch</a>
+<div class="site-nav">
+    <a href="features.html" aria-current="page">Features</a>
+    <details class="lang-menu">
+      <summary aria-label="Language">English<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 8.5L12 15.5 5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <nav>
+        <a href="features.html" aria-current="page" onclick="localStorage.setItem('languageSelected', 'true')">English</a>
+        <a href="features.ja.html" onclick="localStorage.setItem('languageSelected', 'true')">日本語</a>
+        <a href="features.ko.html" onclick="localStorage.setItem('languageSelected', 'true')">한국어</a>
+        <a href="features.zh-cn.html" onclick="localStorage.setItem('languageSelected', 'true')">简体中文</a>
+        <a href="features.zh-tw.html" onclick="localStorage.setItem('languageSelected', 'true')">繁體中文</a>
+        <a href="features.fa.html" onclick="localStorage.setItem('languageSelected', 'true')">فارسی</a>
+      </nav>
+    </details>
+    </div>
+</header>
+<main>
+<div class="hero">
+<h1>Every Feature</h1>
+<p>How much of your limit is left, and where your usage went. The figures and names on this page are samples.</p>
+</div>
+
+<h2 class="part">Limits</h2>
+
+<section class="feature"><h3>Menu Bar</h3><p class="what">How close am I?</p><p class="doc">Your 5-hour and weekly limits for Claude and Codex, in the menu bar. Rings, numbers or small bars, you choose.</p>
+      <div class="showcase">
+        <div class="tabs" role="group" aria-label="Menu bar views">
+          <button type="button" data-view="limits" data-note="Show any combination. Each limit has its own shape and color.">Limits</button>
+          <button type="button" data-view="mono" data-note="One color, like the rest of your menu bar. The shapes still tell the limits apart.">Mono</button>
+          <button type="button" data-view="usage" data-note="Blue while there is room, amber from 70% and red from 90%.">Usage</button>
+          <button type="button" data-view="numbers" data-note="Just the figures, without rings.">Numbers</button>
+          <button type="button" data-view="stacked" data-note="Up to three figures on top of each other, so it takes less room.">Stacked</button>
+          <button type="button" data-view="bars" data-note="Up to three small bars per account, on top of each other.">Bars</button>
+          <button type="button" data-view="remaining" data-note="What is left instead of what is used, like the battery.">Remaining</button>
+          <button type="button" data-view="marker" data-note="The small mark shows how much of the period has passed. If the ring is past it, you are using it fast.">Time Marker</button>
+        </div>
+        <div class="stage">
+          <ul>
+          <li><span data-rings="five" aria-hidden="true"></span>5-Hour</li>
+          <li><span data-rings="weekly" aria-hidden="true"></span>Weekly</li>
+          <li><span data-rings="extra" aria-hidden="true"></span>Extra</li>
+          <li><span data-rings="opus" aria-hidden="true"></span>Weekly Opus</li>
+          <li><span data-rings="sonnet" aria-hidden="true"></span>Weekly Sonnet</li>
+          </ul>
+        </div>
+        <p class="note" aria-live="polite">Show any combination. Each limit has its own shape and color.</p>
+      </div>
+</section>
+
+<section class="feature"><h3>Details Panel</h3><p class="what">When does it fill up again?</p><p class="doc">One click shows every limit with the time left. With several accounts you see them all together, no switching. Drag them into the order you like, or switch one off without logging out.</p>
+<div class="stage" role="img" aria-label="The TokenWatch panel"><div data-panel="both"></div></div></section>
+
+<section class="feature"><h3>List Style</h3><p class="what">Will it last until the reset?</p><p class="doc">Standard, Compact with one line per limit, or Detailed. Detailed says how much is used, when it resets, and how much will be left by then at your pace. If it runs out first, it says when.</p>
+<div class="stage" role="img" aria-label="The detailed list in the TokenWatch panel"><div data-panel="detailed"></div></div></section>
+
+<section class="feature"><h3>Cursor, Gemini and GitHub Copilot</h3><p class="what">What about my other tools?</p><p class="doc">Each one uses the login it already has on this Mac, so there is nothing to sign in to. Switch on the ones you use, and their limits join the menu bar and the panel. Logins that macOS guards with a password, like Copilot’s in VS Code, are not used.</p>
+<div class="stage" role="img" aria-label="Limits of Cursor, Gemini and GitHub Copilot in the TokenWatch panel"><span data-rings="tools"></span><div data-panel="tools"></div></div></section>
+
+<section class="feature"><h3>Service Status</h3><p class="what">Is it me, or is Claude down?</p><p class="doc">A small red sign beside the rings tells you when Claude or Codex is down. When one is only slow, the panel says so. You can turn it off in the settings.</p>
+<div class="stage"><span data-rings="status" aria-hidden="true"></span><div data-panel="status"></div></div></section>
+
+<section class="feature"><h3>Desktop Widgets</h3><p class="what">Can I see it without opening anything?</p><p class="doc">Eight widgets for Claude and Codex, on your desktop or in Notification Center: your limits, one account at a time with buttons to switch, what every day cost, whether you are over an even pace, and token activity. For macOS 14 or later.</p>
+<div class="stage"><div data-widgets></div></div></section>
+
+<section class="feature"><h3>Dark Mode</h3><p class="what">Does it look right at night?</p><p class="doc">The panel, the settings and the widgets follow your Mac, light or dark. Try both here.</p>
+<div data-appearance>
+<div class="tabs" role="group" aria-label="Appearance"><button type="button" aria-pressed="false">Light</button><button type="button" aria-pressed="true">Dark</button></div>
+<div class="stage dark"><span data-rings="both" aria-hidden="true"></span><div data-panel="both"></div><div data-widgets="few"></div></div>
+</div></section>
+
+<h2 class="part">Usage</h2>
+
+<section class="feature"><h3>Usage Tab</h3><p class="what">What did today cost?</p><p class="doc">Today, yesterday or the last 30 days, right in the panel. Choose Claude, Codex or both together. Below it are your sessions: while one is warm the next message is cheap, once it is cold the whole conversation is read again.</p>
+<div class="stage"><div data-usage></div></div></section>
+
+<section class="feature"><h3>Cost Chart</h3><p class="what">How much each day, with which service and model?</p><p class="doc">Today, 7, 30 or 90 days, or this month. Click a column to open that day’s sessions. Prices are API rates, your plan is not billed this way.</p>
+<div class="stage"><div class="win"><div class="card"><div class="row" style="flex-wrap:wrap"><div><span class="big">$84.20</span> <span class="s">197M tokens · +18%</span></div><div class="seg" id="split" style="margin:0"></div></div><div id="chart"></div><hr><div class="tiles"><div class="tile"><b>$12.03</b><span>Daily Average</span></div><div class="tile"><b>38</b><span>Sessions</span></div><div class="tile"><b>412</b><span>Prompts</span></div><div class="tile"><b>5,120</b><span>Replies</span></div></div></div><div class="hint">What this would cost at API prices. Your plan is not billed this way.</div></div></div></section>
+
+<section class="feature"><h3>Limit History</h3><p class="what">Which days did I almost run out?</p><p class="doc">The highest percentage of every day, or of every hour of today, for each of your Claude limits. Kept on this Mac for up to 90 days.</p>
+<div class="stage"><div class="win"><div class="t">Claude Limits</div><div class="card" id="limits"></div></div></div></section>
+
+<section class="feature"><h3>Breakdown</h3><p class="what">Where did it go?</p><p class="doc">By project, branch, model, kind of work and subagent. Orange is Claude, blue is Codex. Every model opens to show its details.</p>
+<div class="stage"><div class="win"><div class="card"><div class="seg" id="groupTabs"></div><div id="groups"></div></div></div></div></section>
+
+<section class="feature"><h3>Token Costs</h3><p class="what">Am I paying for answers, or for reading old messages again?</p><p class="doc">Mostly it is Cache read: in a long session, every reply reads the whole conversation from the start.</p>
+<div class="stage"><div class="win"><div class="t">What the Tokens Cost</div><div class="card" id="tokens"></div></div></div></section>
+
+<section class="feature"><h3>From Model to Project</h3><p class="what">Which model was spent on which project?</p><p class="doc">The wider the band, the higher the cost. Point at a band to see its figure.</p>
+<div class="stage"><div class="win"><div class="t">From Model to Project</div><div class="card" id="flow"></div></div></div></section>
+
+<section class="feature"><h3>What Changed</h3><p class="what">Why was this week more?</p><p class="doc">The projects and models that moved most against the period before. Without complete logs for that period, this card stays hidden.</p>
+<div class="stage"><div class="win"><div class="t">What Changed</div><div class="card" id="changes"></div><div class="hint">Compared with the 7 days before.</div></div></div></section>
+
+<section class="feature"><h3>Tools, Skills and Commands</h3><p class="what">What is used most?</p><p class="doc">How often each tool, MCP server, skill and terminal command was used.</p>
+<div class="stage"><div class="win"><div class="card"><div class="seg" id="countTabs"></div><div id="counts"></div></div></div></div></section>
+
+<section class="feature"><h3>Busy Hours</h3><p class="what">Which hours cost the most?</p><p class="doc">Each square is an hour of the week. Darker means a higher cost.</p>
+<div class="stage"><div class="win"><div class="t">Busy Hours</div><div class="card" id="hours"></div></div></div></section>
+
+<section class="feature"><h3>Token Activity</h3><p class="what">How many days did I work this year?</p><p class="doc">Each square is a day. The app keeps these itself, so they stay when old logs are deleted.</p>
+<div class="stage"><div class="win"><div class="t">Token Activity</div><div class="card" id="year"></div></div></div></section>
+
+<section class="feature"><h3>Share as Image</h3><p class="what">How do I show this to others?</p><p class="doc">A picture of your usage, to copy or save. It never shows project names, and the cost only if you turn it on.</p>
+<div class="stage"><div class="win" style="max-width:480px"><div id="share"></div></div></div></section>
+
+<h2 class="part">Sessions</h2>
+
+<section class="feature"><h3>Live Sessions</h3><p class="what">Which one is waiting for me?</p><p class="doc">Every open Claude Code and Codex session, in its own tab of the panel: working, idle or waiting for you. An orange dot on the tab means one needs you. Click a session to go to its window.</p>
+<div class="stage"><div data-live></div></div></section>
+
+<section class="feature"><h3>Expensive Sessions</h3><p class="what">Which conversation cost this much, and why?</p><p class="doc">Search or sort them. Each session opens: cost over time, the main reason in plain words, the most expensive prompts, models and tokens.</p>
+<div class="stage"><div class="win"><div class="card" id="session"></div></div></div></section>
+
+<h2 class="part">Results</h2>
+
+<section class="feature"><h3>How the Work Went</h3><p class="what">How much was right the first time?</p><p class="doc">A grade from A to F, mostly from whether files changed again after a test. Next to it, the cost per prompt and per commit.</p>
+<div class="stage"><div class="win"><div class="t">How the Work Went</div><div class="card" id="work"></div></div></div></section>
+
+<section class="feature"><h3>Worth Knowing</h3><p class="what">Is there something I missed?</p><p class="doc">A sentence or two, only when something matters, such as simple work done with an expensive model.</p>
+<div class="stage"><div class="win"><div class="t">Worth Knowing</div><div class="card">Chat, Git and research on the big models cost $21.40. With Sonnet 5.6 the same tokens cost $10.70.</div></div></div></section>
+
+<section class="feature"><h3>Where the Work Ended Up</h3><p class="what">How much of the cost reached the final code?</p><p class="doc">The files of each session are compared with your git commits: on the main branch, on another branch, not committed or reverted.</p>
+<div class="stage"><div class="win"><div class="t">Where the Work Ended Up</div><div class="card" id="ended"></div></div></div></section>
+
+<h2 class="part">Waste</h2>
+
+<section class="feature"><h3>What Burns Tokens for Nothing</h3><p class="what">What can I cut?</p><p class="doc">Very long conversations, carrying on after a long break, a long CLAUDE.md, files read again, and skills and servers that are never used. The app changes nothing itself, it only gives you a command to copy.</p>
+<div class="stage"><div class="win" id="waste"></div></div></section>
+
+<p class="source">Cost, sessions, results and waste are read from the Claude Code and Codex logs on your Mac, which are never sent anywhere.</p>
+</main>
+
+  <footer>
+    <a href="https://github.com/sirpooya/osx-token-watch">GitHub</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/releases">Download</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/issues">Issues</a>
+    <a href="https://ko-fi.com/pooya">Ko-fi</a>
+    <a href="legal.html">Legal Notice</a>
+    <a href="privacy.html?lang=en">Privacy Policy</a>
+    <a href="https://github.com/sirpooya/osx-token-watch/blob/main/LICENSE">MIT License</a>
+  </footer>
+
+<script src="js/mock.js"></script>
+<script src="js/features.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
