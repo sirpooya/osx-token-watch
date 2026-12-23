@@ -412,12 +412,12 @@ struct UsageDetailView: View {
     /// An account of Claude or Codex, or one of the tools
     private enum PanelSection: Identifiable {
         case account(AccountSection)
-        case tool(Tool)
+        case tool(ToolSource)
 
         var id: String {
             switch self {
             case .account(let section): return section.id.uuidString
-            case .tool(let tool): return tool.rawValue
+            case .tool(let source): return source.id
             }
         }
     }
@@ -427,7 +427,7 @@ struct UsageDetailView: View {
         let accounts = isToolsOnly ? [] : accountSections
         let tools = shownTools
         return settings.providerOrder.flatMap { provider -> [PanelSection] in
-            if case .tool(let tool) = provider { return tools.contains(tool) ? [.tool(tool)] : [] }
+            if case .tool(let tool) = provider { return tools.filter { $0.tool == tool }.map(PanelSection.tool) }
             return accounts.filter { $0.account.provider == provider.type }.map(PanelSection.account)
         }
     }
@@ -447,9 +447,9 @@ struct UsageDetailView: View {
                                    account: isMultiAccountActive ? section.account : nil,
                                    showsStatus: firstOfService.contains(section.id))
                         accountContent(section)
-                    case .tool(let tool):
-                        toolTitleRow(tool, showsControls: index == 0 && !hasTabs)
-                        toolContent(tool)
+                    case .tool(let source):
+                        toolTitleRow(source, showsControls: index == 0 && !hasTabs)
+                        toolContent(source)
                     }
                 }
             }
@@ -521,12 +521,12 @@ struct UsageDetailView: View {
     // MARK: - Cursor, Gemini, Copilot
 
     /// One whose data holds none of the ticked limits would be a bare header, so it is left out
-    private var shownTools: [Tool] {
+    private var shownTools: [ToolSource] {
         let hasAccounts = settings.hasValidCredentials || settings.hasValidCodexCredentials
-        return tools.tracked.filter { tool in
+        return tools.tracked.flatMap(tools.sources).filter { source in
             // Without an account the panel would have nothing left but a sign in prompt
-            guard hasAccounts, let all = tools.states[tool]?.usage?.limits, !all.isEmpty else { return true }
-            return !tools.limits(of: tool).isEmpty
+            guard hasAccounts, let all = tools.states[source]?.usage?.limits, !all.isEmpty else { return true }
+            return !tools.limits(of: source).isEmpty
         }
     }
 
@@ -536,43 +536,55 @@ struct UsageDetailView: View {
             && usageData == nil && codexUsageData == nil
     }
 
-    private func toolTitleRow(_ tool: Tool, showsControls: Bool) -> some View {
+    private func toolTitleRow(_ source: ToolSource, showsControls: Bool) -> some View {
         HStack(spacing: 8) {
-            ToolMark(tool: tool, size: 18)
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(tool.displayName).font(.headline)
-                if let plan = tools.states[tool]?.usage?.plan {
-                    Text(plan)
-                        .font(.headline)
-                        .fontWeight(.regular)
+            ToolMark(tool: source.tool, size: 18)
+            VStack(alignment: .leading, spacing: 1) {
+                HStack(spacing: 8) {
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text(source.tool.displayName).font(.headline)
+                        if let plan = tools.states[source]?.usage?.plan {
+                            Text(plan)
+                                .font(.headline)
+                                .fontWeight(.regular)
+                                .foregroundColor(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
+                    Spacer()
+                    if showsControls {
+                        refreshButton
+                        settingsButton
+                    }
+                }
+                .frame(height: 20)
+                // Which one this is, only needed when there are several
+                if tools.sources(of: source.tool).count > 1, let name = tools.name(of: source) {
+                    Text(name)
+                        .font(.system(size: 11))
                         .foregroundColor(.secondary)
                         .lineLimit(1)
+                        .truncationMode(.middle)
                 }
             }
-            Spacer()
-            if showsControls {
-                refreshButton
-                settingsButton
-            }
         }
-        .frame(height: 20)
         .padding(.horizontal)
         .padding(.top, 18)
     }
 
     @ViewBuilder
-    private func toolContent(_ tool: Tool) -> some View {
-        let state = tools.states[tool]
+    private func toolContent(_ source: ToolSource) -> some View {
+        let state = tools.states[source]
         if let usage = state?.usage {
             LimitRowStack {
-                ForEach(tools.limits(of: tool)) { limit in
+                ForEach(tools.limits(of: source)) { limit in
                     ToolLimitRow(limit: limit, showRemainingMode: showRemainingMode, isRefreshing: state?.isFetching == true)
                 }
                 if usage.limits.isEmpty { toolNote(L.Tools.noLimits) }
                 // Only what the user can do something about gets its own words, the rest is just old figures
                 switch state?.error {
                 case .none: EmptyView()
-                case .loginExpired?, .notSignedIn?: toolNote(state?.error?.message(for: tool) ?? "")
+                case .loginExpired?, .notSignedIn?: toolNote(state?.error?.message(for: source) ?? "")
                 case .some: staleNotice(updatedAt: state?.updatedAt)
                 }
             }
@@ -580,7 +592,7 @@ struct UsageDetailView: View {
             .contentShape(Rectangle())
             .onTapGesture { toggleRemainingMode() }
         } else if let error = state?.error {
-            toolNote(error.message(for: tool))
+            toolNote(error.message(for: source))
                 .padding(.horizontal, PopoverMetrics.horizontalPadding)
         } else {
             ProgressView()

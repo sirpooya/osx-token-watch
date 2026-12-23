@@ -62,7 +62,8 @@ struct ClaudeAIPane: View {
             isBusy: cliSync.isSyncing,
             onLocal: { Task { await cliSync.sync() } },
             onResync: { Task { await cliSync.sync() } },
-            onBrowser: { WebLoginWindowManager.shared.showLoginWindow() }
+            onBrowser: { BrowserLogin.shared.signIn(.claude) },
+            onCopyLink: { BrowserLogin.shared.signIn(.claude, copiesLink: true) }
         )
     }
 

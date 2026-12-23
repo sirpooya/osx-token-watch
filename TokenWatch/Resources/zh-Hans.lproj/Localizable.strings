@@ -479,6 +479,10 @@
 "weblogin.copy_link" = "复制登录链接";
 "weblogin.link_copied" = "已复制";
 "weblogin.copy_link_hint" = "要使用其他账户，请在其他浏览器或无痕窗口中打开此链接。";
+"weblogin.link_copied_title" = "已复制登录链接";
+"weblogin.tool_window_title" = "登录 %@";
+"weblogin.code_hint" = "请在页面上输入此代码";
+"weblogin.copy_code" = "复制代码";
 "weblogin.codex_oauth_retry" = "重试";
 "weblogin.claude_oauth_port_busy" = "无法启动本地登录回调服务，请稍后重试。";
 "weblogin.claude_oauth_manual_hint" = "没有自动返回？";

@@ -65,8 +65,8 @@ struct SignInOptions: View {
 
     private func openBrowser() {
         switch provider {
-        case .claude: WebLoginWindowManager.shared.showLoginWindow { _ in onSignedIn() }
-        case .codex: WebLoginWindowManager.shared.showCodexLoginWindow { _ in onSignedIn() }
+        case .claude: BrowserLogin.shared.signIn(.claude) { _ in onSignedIn() }
+        case .codex: BrowserLogin.shared.signIn(.codex) { _ in onSignedIn() }
         }
     }
 }

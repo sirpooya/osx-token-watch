@@ -479,6 +479,10 @@
 "weblogin.copy_link" = "Copy login link";
 "weblogin.link_copied" = "Copied";
 "weblogin.copy_link_hint" = "For another account, open the link in another browser or a private window.";
+"weblogin.link_copied_title" = "Login link copied";
+"weblogin.tool_window_title" = "Sign in to %@";
+"weblogin.code_hint" = "Enter this code on the page";
+"weblogin.copy_code" = "Copy code";
 "weblogin.codex_oauth_retry" = "Try again";
 "weblogin.claude_oauth_port_busy" = "Unable to start the local sign-in callback server. Please try again in a moment.";
 "weblogin.claude_oauth_manual_hint" = "Didn't come back automatically?";

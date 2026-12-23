@@ -479,6 +479,10 @@
 "weblogin.copy_link" = "Login-Link kopieren";
 "weblogin.link_copied" = "Kopiert";
 "weblogin.copy_link_hint" = "Für ein anderes Konto den Link in einem anderen Browser oder privaten Fenster öffnen.";
+"weblogin.link_copied_title" = "Login-Link kopiert";
+"weblogin.tool_window_title" = "Bei %@ anmelden";
+"weblogin.code_hint" = "Diesen Code auf der Seite eingeben";
+"weblogin.copy_code" = "Code kopieren";
 "weblogin.codex_oauth_retry" = "Erneut versuchen";
 "weblogin.claude_oauth_port_busy" = "Der lokale Anmelde-Callback-Server konnte nicht gestartet werden. Bitte erneut versuchen.";
 "weblogin.claude_oauth_manual_hint" = "Nicht automatisch zurückgekehrt?";

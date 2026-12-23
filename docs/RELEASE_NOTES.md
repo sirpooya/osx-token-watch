@@ -13,6 +13,15 @@
 > 版本号权威源仍是 CHANGELOG.md（与 Xcode `MARKETING_VERSION` 校验一致）。
 > 发版时本文件必须有对应的 `## [X.Y.Z]` 段落，否则 Sparkle / Release 正文会为空。
 
+## [Unreleased]
+
+### Added
+- **Copy login link**: A third way under Add Account. It copies the link instead of opening your default browser, so an account you use in another browser is one paste away. No window opens and nothing has to stay open: the account joins the list by itself
+- **More accounts of Cursor and GitHub Copilot**: Sign in with the browser, beside the login the tool already has on your Mac. Each account has its own limits in the panel and the menu bar
+
+### Changed
+- **Browser login without a window**: Only the browser opens. The app waits in the background for up to 15 minutes, and the page in the browser says how the login really went
+
 ## [2.1.0] - 2026-12-24
 
 ### Added

@@ -219,6 +219,20 @@ class KeychainManager {
         storage.delete(key: "accounts_codex")
     }
 
+    // MARK: - Logins of Cursor and GitHub Copilot made in the browser
+
+    @discardableResult
+    func saveToolLogins(_ logins: [ToolLogin]) -> Bool {
+        guard !logins.isEmpty else { return storage.delete(key: "tool_logins") }
+        guard let data = try? JSONEncoder().encode(logins) else { return false }
+        return storage.save(key: "tool_logins", value: String(decoding: data, as: UTF8.self))
+    }
+
+    func loadToolLogins() -> [ToolLogin] {
+        guard let text = storage.load(key: "tool_logins") else { return [] }
+        return (try? JSONDecoder().decode([ToolLogin].self, from: Data(text.utf8))) ?? []
+    }
+
     // MARK: - JSON coding wrappers for the account list
 
     @discardableResult

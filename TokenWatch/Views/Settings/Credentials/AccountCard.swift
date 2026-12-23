@@ -32,13 +32,16 @@ struct AccountRow: View {
     var source = ""
     /// The login stopped working
     var needsSignIn = false
+    /// Something else to say about it, in its own words
+    var problem: String?
     var logOutHelp = ""
-    let onLogOut: () -> Void
+    /// nil when there is nothing to log out of
+    let onLogOut: (() -> Void)?
 
     var body: some View {
         HStack(spacing: 10) {
             Circle()
-                .fill(needsSignIn ? Color.orange : .green)
+                .fill(needsSignIn || problem != nil ? Color.orange : .green)
                 .frame(width: 8, height: 8)
 
             VStack(alignment: .leading, spacing: 2) {
@@ -47,9 +50,9 @@ struct AccountRow: View {
                     .lineLimit(1)
                     .truncationMode(.middle)
 
-                if needsSignIn {
+                if needsSignIn || problem != nil {
                     // Says which login, because that is the one to renew
-                    Text(source.isEmpty ? L.ClaudeAccount.signInAgain : L.ClaudeAccount.expired(source))
+                    Text(problem ?? (source.isEmpty ? L.ClaudeAccount.signInAgain : L.ClaudeAccount.expired(source)))
                         .font(.system(size: 11))
                         .foregroundColor(.orange)
                         .fixedSize(horizontal: false, vertical: true)
@@ -64,14 +67,16 @@ struct AccountRow: View {
             .contentShape(Rectangle())
             .help([name, source].filter { !$0.isEmpty }.joined(separator: "\n"))
 
-            DestructiveTextButton(title: L.ClaudeAccount.logOut, action: onLogOut)
-                .fixedSize()
-                .help(logOutHelp)
+            if let onLogOut {
+                DestructiveTextButton(title: L.ClaudeAccount.logOut, action: onLogOut)
+                    .fixedSize()
+                    .help(logOutHelp)
+            }
         }
     }
 }
 
-/// The way to one more account, at the end of a section's title. Both ways in are always listed:
+/// The way to one more account, at the end of a section's title. All ways in are always listed:
 /// hiding the local one once it was used read as if the browser were the only way.
 struct AddAccountMenu: View {
     enum LocalLogin { case ready, added, missing }
@@ -84,8 +89,12 @@ struct AddAccountMenu: View {
     /// Takes the login on this Mac again, after its own app was signed in to another account
     var onResync: (() -> Void)?
     let onBrowser: () -> Void
+    /// The same login without opening the default browser, for an account that is signed in in another one
+    /// - Returns: whether there was a link to copy
+    let onCopyLink: () -> Bool
 
     @State private var isHovering = false
+    @State private var isCopied = false
 
     /// The card's own inset, so the capsule ends on the card's edge and the text where the card's contents end
     private static let inset: CGFloat = 12
@@ -99,16 +108,25 @@ struct AddAccountMenu: View {
                     .disabled(local != .ready || isBusy)
             }
             Button(L.ClaudeAccount.sourceBrowser, action: onBrowser)
+            Button(L.WebLogin.copyLink, action: copyLink)
         } label: {
             // The shape of SettingMenu, in blue: it is the one thing to do on the page
             HStack(spacing: 4) {
-                Text(L.Account.addAccount)
+                // Nothing else happens on a copy, so the button itself says it for a moment
+                if isCopied {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 9, weight: .semibold))
+                        .accessibilityHidden(true)
+                }
+                Text(isCopied ? L.WebLogin.linkCopiedTitle : L.Account.addAccount)
                     .font(.system(size: 12))
-                Image(systemName: "chevron.down")
-                    .font(.system(size: 9, weight: .semibold))
-                    .accessibilityHidden(true)
+                if !isCopied {
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 9, weight: .semibold))
+                        .accessibilityHidden(true)
+                }
             }
-            .foregroundColor(.blue)
+            .foregroundColor(isCopied ? .green : .blue)
             .padding(.horizontal, Self.inset)
             .padding(.vertical, 4)
             .background(Capsule().fill(Color.blue.opacity(isHovering ? 0.12 : 0)))
@@ -124,6 +142,12 @@ struct AddAccountMenu: View {
         .padding(.trailing, -Self.inset)
         // Keeps the title row its own height
         .padding(.vertical, -4)
+    }
+
+    private func copyLink() {
+        guard onCopyLink() else { return }
+        isCopied = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { isCopied = false }
     }
 
     /// Why the local item is off, said by the item itself

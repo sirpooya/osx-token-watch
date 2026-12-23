@@ -50,7 +50,7 @@ enum DevSettingsWindow {
         let gap: CGFloat = 20
         let screen = NSScreen.main?.visibleFrame ?? .zero
         for (index, state) in states.enumerated() {
-            let window = WebLoginWindowManager.shared.makeCompactWindow(
+            let window = BrowserLogin.shared.makeCompactWindow(
                 title: L.WebLogin.codexWindowTitle,
                 content: CodexOAuthLoginView(coordinator: .preview(state)).capsuleButtons(),
                 width: 440, height: 300

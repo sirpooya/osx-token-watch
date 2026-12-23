@@ -47,7 +47,7 @@ struct WebLoginView: View {
             if case .success = newState {
                 // Close automatically 1.5s after a successful login
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                    WebLoginWindowManager.shared.closeLoginWindow()
+                    NSApp.keyWindow?.close()
                 }
             }
         }

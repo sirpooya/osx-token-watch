@@ -479,6 +479,10 @@
 "weblogin.copy_link" = "ログインリンクをコピー";
 "weblogin.link_copied" = "コピーしました";
 "weblogin.copy_link_hint" = "別のアカウントを使う場合は、別のブラウザまたはプライベートウインドウでリンクを開いてください。";
+"weblogin.link_copied_title" = "ログインリンクをコピーしました";
+"weblogin.tool_window_title" = "%@ にサインイン";
+"weblogin.code_hint" = "ページでこのコードを入力してください";
+"weblogin.copy_code" = "コードをコピー";
 "weblogin.codex_oauth_retry" = "再試行";
 "weblogin.claude_oauth_port_busy" = "ローカルのサインインコールバックサーバーを起動できませんでした。しばらくしてからもう一度お試しください。";
 "weblogin.claude_oauth_manual_hint" = "自動的に戻らない場合";

@@ -153,13 +153,16 @@ struct MenuBarPreviewCard: View {
     }
 
     private var toolSamples: [[ToolLimit]] {
-        tools.tracked.map { tool in
-            let real = tools.states[tool]?.usage?.limits ?? []
+        tools.tracked.flatMap(tools.sources).map { source in
+            let tool = source.tool
+            let real = tools.states[source]?.usage?.limits ?? []
+            // Turned down a little like the other accounts above
+            let scale = source == tools.sources(of: tool).first ? 1 : 0.7
             return tools.kinds(of: tool).filter { kind in
                 if settings.displayMode(of: .tool(tool)) == .custom { return !tools.hidden.contains(kind) }
                 return real.first { $0.kind == kind }.map { !settings.isLeftOutOfMenuBar(percentage: $0.percentage, of: .tool(tool)) } ?? true
             }
-            .map { ToolLimit(kind: $0, percentage: $0.samplePercentage, resetsAt: Date().addingTimeInterval(86400 * 2), window: 86400 * 7) }
+            .map { ToolLimit(kind: $0, percentage: ($0.samplePercentage * scale).rounded(), resetsAt: Date().addingTimeInterval(86400 * 2), window: 86400 * 7) }
         }
         .filter { !$0.isEmpty }
     }

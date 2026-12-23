@@ -40,7 +40,7 @@ struct CodexWebLoginView: View {
         .onChange(of: coordinator.loginState) { newState in
             if case .success = newState {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                    WebLoginWindowManager.shared.closeCodexLoginWindow()
+                    NSApp.keyWindow?.close()
                 }
             }
         }

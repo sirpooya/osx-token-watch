@@ -41,14 +41,20 @@ struct LoginLinkButtons: View {
 
     private func copy() {
         guard let url else { return }
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(url.absoluteString, forType: .string)
+        LoginBrowser.copy(url)
         isCopied = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { isCopied = false }
     }
 }
 
 enum LoginBrowser {
+    static func copy(_ url: URL) { copy(url.absoluteString) }
+
+    static func copy(_ text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+    }
+
     static func open(_ url: URL) {
         #if DEBUG
         // Made-up figures means a demo run: show the window, leave the real browser alone

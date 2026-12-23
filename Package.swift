@@ -61,6 +61,7 @@ let package = Package(
                 "Services/Insights/OutcomeFinder.swift",
                 "Services/Insights/InsightsNotes.swift",
                 "Services/Tools/Tool.swift",
+                "Services/Tools/ToolSignIn.swift",
                 "Services/Tools/ForeignKeychainItem.swift",
                 "Services/Tools/CursorClient.swift",
                 "Services/Tools/GeminiClient.swift",

@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Copy login link**: A third way under Add Account. It copies the link instead of opening your default browser, so an account you use in another browser is one paste away. No window opens and nothing has to stay open: the account joins the list by itself
+- **More accounts of Cursor and GitHub Copilot**: Sign in with the browser, beside the login the tool already has on your Mac. Each account has its own limits in the panel and the menu bar
+
+### Changed
+- **Browser login without a window**: Only the browser opens. The app waits in the background for up to 15 minutes, and the page in the browser says how the login really went
+
 ## [2.1.0] - 2026-12-24
 
 ### Added

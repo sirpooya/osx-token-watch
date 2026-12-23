@@ -12,7 +12,8 @@ import SwiftUI
 struct ClaudeOAuthLoginView: View {
     @StateObject private var coordinator = ClaudeOAuthCoordinator()
     var onAccountCreated: ((Account) -> Void)?
-    /// Set when it is a page inside the welcome window instead of a window of its own. Called after a login.
+    /// Called after a login. Set in the welcome window, the only place that shows this: everywhere else the login runs
+    /// without a window (`BrowserLogin`).
     var onFinished: (() -> Void)?
 
     @State private var showManualInput = false
@@ -30,7 +31,7 @@ struct ClaudeOAuthLoginView: View {
         .onChange(of: coordinator.loginState) { state in
             if case .success = state {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-                    if let onFinished { onFinished() } else { WebLoginWindowManager.shared.closeLoginWindow() }
+                    onFinished?()
                 }
             }
         }

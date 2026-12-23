@@ -33,15 +33,17 @@ final class ClaudeOAuthCoordinator: ObservableObject {
     private var pkce: PKCECodes?
     private var redirectURI = ""
     private(set) var authorizeURL: URL?
-    private var onAccountCreated: ((Account) -> Void)?
+    var onAccountCreated: ((Account) -> Void)?
     private var timeoutTask: Task<Void, Never>?
     private var finished = false
 
-    private let loginTimeout: TimeInterval = 5 * 60
+    /// Nothing is on screen meanwhile, so it can be long
+    private let loginTimeout: TimeInterval = 15 * 60
 
     // MARK: - Public
 
-    func start(onAccountCreated: ((Account) -> Void)? = nil) {
+    /// - Parameter copiesLink: puts the link on the clipboard instead of opening the default browser
+    func start(copiesLink: Bool = false, onAccountCreated: ((Account) -> Void)? = nil) {
         self.onAccountCreated = onAccountCreated
         finished = false
         loginState = .starting
@@ -82,10 +84,19 @@ final class ClaudeOAuthCoordinator: ObservableObject {
             return
         }
         authorizeURL = url
-        LoginBrowser.open(url)
         loginState = .waitingForBrowser
-        Logger.settings.notice("ClaudeOAuth: opened the system browser and is waiting for authorization (callback port \(port))")
+        handOut(copiesLink: copiesLink)
+        Logger.settings.notice("ClaudeOAuth: handed out the login page and is waiting for authorization (callback port \(port))")
+    }
 
+    /// The page is out there and nobody has finished it yet
+    var isWaiting: Bool { loginState == .waitingForBrowser && !finished }
+
+    /// Opens the page or copies its link. Asked again, the same page is handed out and the time starts anew.
+    func handOut(copiesLink: Bool) {
+        guard let url = authorizeURL else { return }
+        if copiesLink { LoginBrowser.copy(url) } else { LoginBrowser.open(url) }
+        timeoutTask?.cancel()
         timeoutTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: UInt64((self?.loginTimeout ?? 300) * 1_000_000_000))
             guard !Task.isCancelled else { return }
@@ -245,6 +256,7 @@ final class ClaudeOAuthCoordinator: ObservableObject {
         }
 
         loginState = .success(accountName: account.displayName)
+        server.finish(success: true)
         onAccountCreated?(account)
         Logger.settings.notice("ClaudeOAuth: account created - \(account.displayName)")
         finishCleanup()
@@ -268,6 +280,8 @@ final class ClaudeOAuthCoordinator: ObservableObject {
     private func cleanup() {
         timeoutTask?.cancel()
         timeoutTask = nil
+        // Only counts when there was no success
+        server.finish(success: false)
         server.stop()
     }
 }

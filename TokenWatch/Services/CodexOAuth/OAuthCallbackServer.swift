@@ -10,8 +10,8 @@ import OSLog
 /// Local OAuth callback server (built on Network.framework, no third party dependency)
 ///
 /// Listens on a localhost port, catches the
-/// `/auth/callback?code=...&state=...` the system browser redirects back, returns a success page to the browser
-/// and hands the query parameters up through onCallback.
+/// `/auth/callback?code=...&state=...` the system browser redirects back and hands the query parameters up through
+/// onCallback. The browser waits for `finish`, so its page says how the login really went.
 final class OAuthCallbackServer {
 
     private var listener: NWListener?
@@ -19,6 +19,9 @@ final class OAuthCallbackServer {
     private(set) var port: UInt16 = 0
     private var onCallback: (([String: String]) -> Void)?
     private var didDeliver = false
+    /// Browser tabs waiting for the result, and the result once there is one. Only touched on `queue`.
+    private var waiting: [NWConnection] = []
+    private var result: Bool?
 
     /// Tries the port list in order, binding the first one available
     /// - Returns: the port it bound, or nil when they all fail
@@ -27,11 +30,23 @@ final class OAuthCallbackServer {
         // Reset the deliver once flag: the coordinator reuses the same server instance for a retried login,
         // and without the reset a retry after a first failure would silently drop the callback even when the browser really did get a code.
         self.didDeliver = false
+        queue.sync { result = nil }
         for p in ports where startListener(on: p) {
             self.port = p
             return p
         }
         return nil
+    }
+
+    /// Shows the result in the browser, the first one it is told. Call it before `stop`.
+    func finish(success: Bool) {
+        // Holds on to the server until the page is sent: the login is over and nobody else may
+        queue.async { [self] in
+            guard result == nil else { return }
+            result = success
+            waiting.forEach { Self.send(Self.responseHTML(success: success), status: "200 OK", to: $0) }
+            waiting = []
+        }
     }
 
     func stop() {
@@ -108,31 +123,13 @@ final class OAuthCallbackServer {
             // request from the browser, say) should semantically be a 404 rather than a success or failure page.
             let isOAuthCallback = query["code"] != nil || query["error"] != nil
 
-            let response: String
-            if isOAuthCallback {
-                let body = Self.responseHTML(success: query["code"] != nil)
-                response = """
-                HTTP/1.1 200 OK\r
-                Content-Type: text/html; charset=utf-8\r
-                Content-Length: \(body.utf8.count)\r
-                Connection: close\r
-                \r
-                \(body)
-                """
+            if !isOAuthCallback {
+                Self.send(Self.notFoundHTML(), status: "404 Not Found", to: connection)
+            } else if let result = self.result {
+                Self.send(Self.responseHTML(success: result), status: "200 OK", to: connection)
             } else {
-                let body = Self.notFoundHTML()
-                response = """
-                HTTP/1.1 404 Not Found\r
-                Content-Type: text/html; charset=utf-8\r
-                Content-Length: \(body.utf8.count)\r
-                Connection: close\r
-                \r
-                \(body)
-                """
+                self.waiting.append(connection)
             }
-            connection.send(content: response.data(using: .utf8), completion: .contentProcessed { _ in
-                connection.cancel()
-            })
 
             // Deliver only the first valid callback (code or error)
             if !self.didDeliver, isOAuthCallback {
@@ -140,6 +137,12 @@ final class OAuthCallbackServer {
                 DispatchQueue.main.async { self.onCallback?(query) }
             }
         }
+    }
+
+    private static func send(_ body: String, status: String, to connection: NWConnection) {
+        let response = "HTTP/1.1 \(status)\r\nContent-Type: text/html; charset=utf-8\r\n"
+            + "Content-Length: \(body.utf8.count)\r\nConnection: close\r\n\r\n" + body
+        connection.send(content: Data(response.utf8), completion: .contentProcessed { _ in connection.cancel() })
     }
 
     /// Parse the query parameters out of an HTTP request line

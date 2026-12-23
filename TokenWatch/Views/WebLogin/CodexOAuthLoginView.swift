@@ -13,7 +13,8 @@ import SwiftUI
 struct CodexOAuthLoginView: View {
     @StateObject private var coordinator: CodexOAuthCoordinator
     var onAccountCreated: ((Account) -> Void)?
-    /// Set when it is a page inside the welcome window instead of a window of its own. Called after a login.
+    /// Called after a login. Set in the welcome window, the only place that shows this: everywhere else the login runs
+    /// without a window (`BrowserLogin`).
     var onFinished: (() -> Void)?
 
     @MainActor init(
@@ -37,7 +38,7 @@ struct CodexOAuthLoginView: View {
         .onChange(of: coordinator.loginState) { state in
             if case .success = state {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-                    if let onFinished { onFinished() } else { WebLoginWindowManager.shared.closeCodexLoginWindow() }
+                    onFinished?()
                 }
             }
         }

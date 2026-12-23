@@ -67,9 +67,10 @@ fixed = {"debugModeEnabled": True, "cliSync.userLoggedOut": True, "codexCLI.user
          "hasLaunched": True, "notificationsEnabled": False, "SUEnableAutomaticChecks": False, "SUHasLaunchedBefore": True,
          "DEBUG_accounts": json.dumps(claude[:1] if one else claude), "DEBUG_accounts_codex": json.dumps(codex[:1] if one else codex),
          "DEBUG_currentAccountId": claude[0]["id"], "DEBUG_currentCodexAccountId": codex[0]["id"],
+         "DEBUG_tool_logins": json.dumps([] if one else [{"id": str(uuid.UUID(int=5)).upper(), "tool": "cursor", "token": "fake", "name": "home@example.com"}]),
          "account.plans": json.dumps({a["id"]: p for a, p in zip(claude + codex, plans)}).encode()}
 if welcome:
-    fixed |= {"hasLaunched": False, "isFirstLaunch": True, "DEBUG_accounts": "[]", "DEBUG_accounts_codex": "[]", "tools.tracked": []}
+    fixed |= {"hasLaunched": False, "isFirstLaunch": True, "DEBUG_accounts": "[]", "DEBUG_accounts_codex": "[]", "DEBUG_tool_logins": "[]", "tools.tracked": []}
     for key in ("DEBUG_currentAccountId", "DEBUG_currentCodexAccountId"):
         fixed.pop(key)
         saved.pop(key, None)

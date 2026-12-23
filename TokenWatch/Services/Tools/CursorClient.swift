@@ -12,17 +12,21 @@ nonisolated struct CursorClient: ToolClient {
 
     private static let cliLogin = ForeignKeychainItem(service: "cursor-access-token", account: "cursor-user")
 
+    /// Of a login made in the browser. Then nothing on this Mac is read.
+    private let token: String?
     private let database: URL
     private let cliIsFound: @Sendable () -> Bool
     private let cliToken: @Sendable () -> String?
     private let send: Send
 
     init(
+        token: String? = nil,
         home: URL = URL(fileURLWithPath: NSHomeDirectory()),
         cliIsFound: @escaping @Sendable () -> Bool = { Self.cliLogin.isReadable },
         cliToken: @escaping @Sendable () -> String? = { Self.cliLogin.secret() },
         send: @escaping Send = { try await ToolRequest.send($0) }
     ) {
+        self.token = token
         database = home.appendingPathComponent("Library/Application Support/Cursor/User/globalStorage/state.vscdb")
         self.cliIsFound = cliIsFound
         self.cliToken = cliToken
@@ -33,7 +37,8 @@ nonisolated struct CursorClient: ToolClient {
 
     func fetch() async throws -> ToolUsage {
         var error = ToolError.notSignedIn
-        for read in [appToken, cliToken] {
+        let given = token
+        for read in given == nil ? [appToken, cliToken] : [{ given }] {
             // Off the caller's actor: this waits for a file or for another program
             guard let token = await Task.detached(operation: { read() }).value else { continue }
             error = .loginExpired

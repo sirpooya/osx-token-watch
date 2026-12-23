@@ -22,7 +22,7 @@ English | [日本語](docs/README.ja.md) | [简体中文](docs/README.zh-CN.md) 
 
 - **Every limit**: 5-hour, weekly, weekly per model and extra usage. Each has its own shape and color.
 - **Claude and Codex together**: The figures come from the services themselves, so web and mobile usage counts too. Several accounts show side by side, in the order you like, and any can be switched off without logging out.
-- **Cursor, Gemini and GitHub Copilot too**: Switch them on and their limits join the others, with the login each tool already has on your Mac.
+- **Cursor, Gemini and GitHub Copilot too**: Switch them on and their limits join the others, with the login each tool already has on your Mac, or for Cursor and Copilot one from the browser.
 - **No setup**: Uses the Claude Code and Codex logins already on your Mac, or sign in with the browser.
 - **Insights**: Usage by project, branch, model and kind of work, with your most expensive sessions and waste. Read from the logs on your own Mac.
 - **Cost and cache**: What today, yesterday and the last 30 days would cost at API prices, for Claude and Codex together or just one, and which sessions are still cheap to continue.

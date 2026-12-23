@@ -236,7 +236,7 @@ class MenuBarManager: ObservableObject {
             }
         case .codexRelogin:
             closePopover()
-            WebLoginWindowManager.shared.showCodexLoginWindow()
+            BrowserLogin.shared.signIn(.codex)
         case .quit:
             quitApp()
         }

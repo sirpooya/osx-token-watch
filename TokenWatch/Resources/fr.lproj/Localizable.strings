@@ -479,6 +479,10 @@
 "weblogin.copy_link" = "Copier le lien de connexion";
 "weblogin.link_copied" = "Copié";
 "weblogin.copy_link_hint" = "Pour un autre compte, ouvrez le lien dans un autre navigateur ou une fenêtre privée.";
+"weblogin.link_copied_title" = "Lien de connexion copié";
+"weblogin.tool_window_title" = "Se connecter à %@";
+"weblogin.code_hint" = "Saisissez ce code sur la page";
+"weblogin.copy_code" = "Copier le code";
 "weblogin.codex_oauth_retry" = "Réessayer";
 "weblogin.claude_oauth_port_busy" = "Impossible de démarrer le serveur de rappel de connexion local. Veuillez réessayer dans un instant.";
 "weblogin.claude_oauth_manual_hint" = "Pas de retour automatique ?";

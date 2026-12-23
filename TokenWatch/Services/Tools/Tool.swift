@@ -5,8 +5,8 @@
 
 import Foundation
 
-/// The coding tools beside Claude and Codex. They are simpler than those two: one login each, the one the tool
-/// itself already has on this Mac, and a few limits that are only a percentage. So they are not `ProviderType`s.
+/// The coding tools beside Claude and Codex. They are simpler than those two: a few limits that are only a percentage.
+/// So they are not `ProviderType`s. The login is the one the tool itself has on this Mac, or one made in the browser.
 nonisolated enum Tool: String, Codable, CaseIterable, Identifiable, Sendable {
     case cursor, gemini, copilot
 
@@ -21,11 +21,14 @@ nonisolated enum Tool: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    var client: ToolClient {
+    var client: ToolClient { client(token: nil) }
+
+    /// - Parameter token: of a login made in the browser. nil uses the one the tool has on this Mac.
+    func client(token: String?) -> ToolClient {
         switch self {
-        case .cursor: return CursorClient()
+        case .cursor: return CursorClient(token: token)
         case .gemini: return GeminiClient()
-        case .copilot: return CopilotClient()
+        case .copilot: return CopilotClient(token: token)
         }
     }
 }
@@ -82,8 +85,8 @@ nonisolated enum ToolError: Error, Equatable {
     case unreadable
 }
 
-/// Reads the login a tool has on this Mac, at the moment it is needed, and asks the tool's own service.
-/// It never stores, renews, changes or logs a token.
+/// Reads the login a tool has on this Mac, at the moment it is needed, or takes the one it is given, and asks the
+/// tool's own service. It never stores, renews, changes or logs a token.
 nonisolated protocol ToolClient: Sendable {
     /// Whether the tool is signed in here. Quick, silent (no Keychain prompt) and without the network.
     var isFound: Bool { get }

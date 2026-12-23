@@ -36,12 +36,12 @@ final class CodexOAuthCoordinator: ObservableObject {
     private var pkce: PKCECodes?
     private var redirectURI = ""
     private(set) var authorizeURL: URL?
-    private var onAccountCreated: ((Account) -> Void)?
+    var onAccountCreated: ((Account) -> Void)?
     private var timeoutTask: Task<Void, Never>?
     private var finished = false
 
-    /// The overall timeout while the user has not finished signing in
-    private let loginTimeout: TimeInterval = 5 * 60
+    /// The overall timeout while the user has not finished signing in. Nothing is on screen meanwhile, so it can be long.
+    private let loginTimeout: TimeInterval = 15 * 60
 
     #if DEBUG
     /// Shows one state and does nothing else: no server, no browser, no sign in. For `scripts/dev.sh --login`.
@@ -59,7 +59,8 @@ final class CodexOAuthCoordinator: ObservableObject {
 
     // MARK: - Public
 
-    func start(onAccountCreated: ((Account) -> Void)? = nil) {
+    /// - Parameter copiesLink: puts the link on the clipboard instead of opening the default browser
+    func start(copiesLink: Bool = false, onAccountCreated: ((Account) -> Void)? = nil) {
         #if DEBUG
         if isPreview { return }
         #endif
@@ -104,10 +105,19 @@ final class CodexOAuthCoordinator: ObservableObject {
             return
         }
         authorizeURL = url
-        LoginBrowser.open(url)
         loginState = .waitingForBrowser
-        Logger.settings.notice("CodexOAuth: opened the system browser and is waiting for authorization (callback port \(port))")
+        handOut(copiesLink: copiesLink)
+        Logger.settings.notice("CodexOAuth: handed out the login page and is waiting for authorization (callback port \(port))")
+    }
 
+    /// The page is out there and nobody has finished it yet
+    var isWaiting: Bool { loginState == .waitingForBrowser && !finished }
+
+    /// Opens the page or copies its link. Asked again, the same page is handed out and the time starts anew.
+    func handOut(copiesLink: Bool) {
+        guard let url = authorizeURL else { return }
+        if copiesLink { LoginBrowser.copy(url) } else { LoginBrowser.open(url) }
+        timeoutTask?.cancel()
         timeoutTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: UInt64((self?.loginTimeout ?? 300) * 1_000_000_000))
             guard !Task.isCancelled else { return }
@@ -197,6 +207,7 @@ final class CodexOAuthCoordinator: ObservableObject {
             let stored = UserSettings.shared.addCodexAccount(account)
 
             loginState = .success(accountName: stored.displayName)
+            server.finish(success: true)
             onAccountCreated?(stored)
             Logger.settings.notice("CodexOAuth: account created - \(stored.displayName)")
             finishCleanup()
@@ -221,6 +232,8 @@ final class CodexOAuthCoordinator: ObservableObject {
     private func cleanup() {
         timeoutTask?.cancel()
         timeoutTask = nil
+        // Only counts when there was no success
+        server.finish(success: false)
         server.stop()
     }
 }

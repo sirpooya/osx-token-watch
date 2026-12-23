@@ -86,7 +86,7 @@ private struct ProviderState {
         case .tool(let tool):
             let store = ToolsStore.shared
             isOn = store.tracked.contains(tool)
-            isSignedIn = isOn || store.found.contains(tool)
+            isSignedIn = isOn || store.found.contains(tool) || store.hasLogins(tool)
             // One that is on can always be switched off, and only a login makes it worth switching on
             canToggle = isSignedIn
             let status = store.status(of: tool)
@@ -563,9 +563,9 @@ private struct UpdatedLine: View {
 
     private func load() {
         let date: Date?
-        switch provider {
-        case .tool(let tool): date = tools.states[tool]?.updatedAt
         // With several accounts the oldest, or one that stopped updating would hide behind the others
+        switch provider {
+        case .tool(let tool): date = tools.sources(of: tool).compactMap { tools.states[$0]?.updatedAt }.min()
         case .claude: date = settings.accounts.compactMap { AccountUsageCache.load($0.id)?.fetchedAt }.min()
         case .codex: date = settings.codexAccounts.compactMap { AccountUsageCache.load($0.id)?.fetchedAt }.min()
         }

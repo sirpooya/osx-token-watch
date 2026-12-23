@@ -9,6 +9,8 @@ import Foundation
 /// VS Code and, unless told otherwise, the CLI keep theirs in Keychain items only they may read, so reading those
 /// would raise a password prompt. They are left out on purpose.
 nonisolated struct CopilotClient: ToolClient {
+    /// Of a login made in the browser. Then nothing on this Mac is read.
+    var token: String?
     var home = FileManager.default.homeDirectoryForCurrentUser
     var environment = ProcessInfo.processInfo.environment
     var send: @Sendable (URLRequest) async throws -> Data = { try await ToolRequest.send($0) }
@@ -34,6 +36,7 @@ nonisolated struct CopilotClient: ToolClient {
     // MARK: - Login
 
     private var tokens: [String] {
+        if let token { return [token] }
         let configs = [folder("XDG_CONFIG_HOME"), home.appendingPathComponent(".config")].compactMap { $0 }
         let editors = configs.flatMap { config in
             ["apps.json", "hosts.json"].flatMap { name in

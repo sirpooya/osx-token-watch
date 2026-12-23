@@ -479,6 +479,10 @@
 "weblogin.copy_link" = "로그인 링크 복사";
 "weblogin.link_copied" = "복사됨";
 "weblogin.copy_link_hint" = "다른 계정을 쓰려면 다른 브라우저나 개인정보 보호 창에서 링크를 여세요.";
+"weblogin.link_copied_title" = "로그인 링크가 복사됨";
+"weblogin.tool_window_title" = "%@ 로그인";
+"weblogin.code_hint" = "페이지에 이 코드를 입력하세요";
+"weblogin.copy_code" = "코드 복사";
 "weblogin.codex_oauth_retry" = "다시 시도";
 "weblogin.claude_oauth_port_busy" = "로컬 로그인 콜백 서버를 시작할 수 없습니다. 잠시 후 다시 시도하세요.";
 "weblogin.claude_oauth_manual_hint" = "자동으로 돌아오지 않나요?";

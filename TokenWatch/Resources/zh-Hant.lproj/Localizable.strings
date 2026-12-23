@@ -479,6 +479,10 @@
 "weblogin.copy_link" = "複製登入連結";
 "weblogin.link_copied" = "已複製";
 "weblogin.copy_link_hint" = "若要使用其他帳戶，請在其他瀏覽器或無痕視窗中開啟此連結。";
+"weblogin.link_copied_title" = "已複製登入連結";
+"weblogin.tool_window_title" = "登入 %@";
+"weblogin.code_hint" = "請在頁面上輸入此代碼";
+"weblogin.copy_code" = "複製代碼";
 "weblogin.codex_oauth_retry" = "重試";
 "weblogin.claude_oauth_port_busy" = "無法啟動本機登入回呼服務，請稍後重試。";
 "weblogin.claude_oauth_manual_hint" = "沒有自動返回？";

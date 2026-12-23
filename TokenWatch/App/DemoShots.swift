@@ -21,7 +21,7 @@ enum DemoShots {
                 for tab in 0..<3 {
                     await shoot(SettingsView(initialTab: tab).capsuleButtons(), "settings-\(tab)-\(name)", appearance, directory)
                 }
-                for provider in [ProviderPage.claude, .codex, .tool(.cursor)] {
+                for provider in [ProviderPage.claude, .codex, .tool(.cursor), .tool(.gemini)] {
                     await shoot(ProviderDetail(provider: provider) {}.settingColumn().padding().frame(width: 520).capsuleButtons(),
                                 "provider-\(provider.id)-\(name)", appearance, directory)
                 }
@@ -31,6 +31,8 @@ enum DemoShots {
                 }
                 // Below the fold of the General tab
                 await shoot(GeneralSettingsDisplaySection().frame(width: 380).padding(20), "display-\(name)", appearance, directory)
+                let link = URL(string: "https://example.com/login")!
+                await shoot(ToolCodeView(login: .preview(.waiting(page: link, code: "AB12-CD34"))).capsuleButtons(), "login-code-\(name)", appearance, directory)
                 let found = FoundLogin.all()
                 await shoot(WelcomeView(found: found).capsuleButtons(), "welcome-\(name)", appearance, directory)
             }

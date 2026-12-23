@@ -803,6 +803,10 @@ enum L {
         static var copyLink: String { localized("weblogin.copy_link") }
         static var linkCopied: String { localized("weblogin.link_copied") }
         static var copyLinkHint: String { localized("weblogin.copy_link_hint") }
+        static var linkCopiedTitle: String { localized("weblogin.link_copied_title") }
+        static func toolWindowTitle(_ name: String) -> String { String(format: localized("weblogin.tool_window_title"), name) }
+        static var codeHint: String { localized("weblogin.code_hint") }
+        static var copyCode: String { localized("weblogin.copy_code") }
         static var codexOAuthRetry: String { localized("weblogin.codex_oauth_retry") }
     }
 

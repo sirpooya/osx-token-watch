@@ -55,7 +55,8 @@ struct CodexPane: View {
             localName: "Codex",
             local: settings.codexAccounts.contains(where: isLocalLogin) ? .added : (localLoginFound ? .ready : .missing),
             onLocal: { CodexCLILogin.signIn() },
-            onBrowser: { WebLoginWindowManager.shared.showCodexLoginWindow() }
+            onBrowser: { BrowserLogin.shared.signIn(.codex) },
+            onCopyLink: { BrowserLogin.shared.signIn(.codex, copiesLink: true) }
         )
     }
 

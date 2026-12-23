@@ -22,7 +22,7 @@ Token-Nutzung deiner KI-Coding-Tools in der Mac-Menüleiste.
 
 - **Alle Limits**: 5 Stunden, Woche, Woche pro Modell und zusätzliche Nutzung. Jedes hat eine eigene Form und Farbe.
 - **Claude und Codex zusammen**: Die Zahlen kommen direkt von den Diensten, Web und Mobilgeräte zählen also mit. Mehrere Konten stehen nebeneinander, in deiner Reihenfolge, und jedes lässt sich ohne Abmelden ausschalten.
-- **Auch Cursor, Gemini und GitHub Copilot**: Einschalten, und ihre Limits stehen neben den anderen, mit der Anmeldung, die jedes Tool auf deinem Mac bereits hat.
+- **Auch Cursor, Gemini und GitHub Copilot**: Einschalten, und ihre Limits stehen neben den anderen, mit der Anmeldung, die jedes Tool auf deinem Mac bereits hat, bei Cursor und Copilot auch über den Browser.
 - **Keine Einrichtung**: Nutzt die Claude-Code- und Codex-Anmeldung auf deinem Mac, oder du meldest dich im Browser an.
 - **Einblicke**: Nutzung nach Projekt, Branch, Modell und Art der Arbeit, dazu die teuersten Sitzungen und Verschwendung. Gelesen aus den Protokollen auf deinem Mac.
 - **Kosten und Cache**: Was heute, gestern und die letzten 30 Tage zu API-Preisen kosten würden, für Claude und Codex zusammen oder einzeln, und welche Sitzungen sich noch günstig fortsetzen lassen.

@@ -22,7 +22,7 @@ L'utilisation de tokens de vos outils de code IA, dans la barre des menus du Mac
 
 - **Toutes les limites** : 5 heures, semaine, semaine par modèle et utilisation supplémentaire. Chacune a sa forme et sa couleur.
 - **Claude et Codex ensemble** : Les chiffres viennent des services eux-mêmes, l'utilisation web et mobile est donc comprise. Plusieurs comptes s'affichent côte à côte, dans l'ordre de votre choix, et chacun se désactive sans se déconnecter.
-- **Cursor, Gemini et GitHub Copilot aussi** : Activez-les et leurs limites rejoignent les autres, avec la connexion que chaque outil a déjà sur votre Mac.
+- **Cursor, Gemini et GitHub Copilot aussi** : Activez-les et leurs limites rejoignent les autres, avec la connexion que chaque outil a déjà sur votre Mac ou, pour Cursor et Copilot, via le navigateur.
 - **Aucune configuration** : Utilise les connexions Claude Code et Codex déjà présentes sur votre Mac, ou connectez-vous avec le navigateur.
 - **Analyses** : Utilisation par projet, branche, modèle et type de travail, avec vos sessions les plus chères et le gaspillage. Lues dans les journaux de votre Mac.
 - **Coût et cache** : Ce qu'aujourd'hui, hier et les 30 derniers jours coûteraient aux tarifs de l'API, pour Claude et Codex ensemble ou séparément, et les sessions encore peu chères à poursuivre.
